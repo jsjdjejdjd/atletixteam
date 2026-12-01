@@ -54,25 +54,62 @@ export default async function ProgramasCatalogoPage() {
 
   const trainerId = athlete?.entrenador_id ?? null;
 
-  const { data: programs } = trainerId
-    ? await supabase
-        .from("programs")
-        .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, imagen_url")
-        .eq("activo", true)
-        .or(`entrenador_id.eq.${trainerId},entrenador_id.is.null`)
-        .order("nombre", { ascending: true })
-    : await supabase
-        .from("programs")
-        .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, imagen_url")
-        .eq("activo", true)
-        .is("entrenador_id", null)
-        .order("nombre", { ascending: true });
+  const selectFields =
+    "id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, imagen_url";
+  const selectFieldsFallback =
+    "id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas";
 
-  const { data: mine } = await supabase
-    .from("programs")
-    .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, imagen_url")
-    .eq("created_by", user.id)
-    .order("created_at", { ascending: false });
+  async function fetchPrograms() {
+    const base = trainerId
+      ? supabase
+          .from("programs")
+          .select(selectFields)
+          .eq("activo", true)
+          .or(`entrenador_id.eq.${trainerId},entrenador_id.is.null`)
+          .order("nombre", { ascending: true })
+      : supabase
+          .from("programs")
+          .select(selectFields)
+          .eq("activo", true)
+          .is("entrenador_id", null)
+          .order("nombre", { ascending: true });
+    let res: { data: any[] | null; error: any } = await base;
+    if (res.error) {
+      const fb = trainerId
+        ? supabase
+            .from("programs")
+            .select(selectFieldsFallback)
+            .eq("activo", true)
+            .or(`entrenador_id.eq.${trainerId},entrenador_id.is.null`)
+            .order("nombre", { ascending: true })
+        : supabase
+            .from("programs")
+            .select(selectFieldsFallback)
+            .eq("activo", true)
+            .is("entrenador_id", null)
+            .order("nombre", { ascending: true });
+      res = await fb;
+    }
+    return res.data;
+  }
+
+  async function fetchMine() {
+    let res: { data: any[] | null; error: any } = await supabase
+      .from("programs")
+      .select(selectFields)
+      .eq("created_by", user.id)
+      .order("created_at", { ascending: false });
+    if (res.error) {
+      res = await supabase
+        .from("programs")
+        .select(selectFieldsFallback)
+        .eq("created_by", user.id)
+        .order("created_at", { ascending: false });
+    }
+    return res.data;
+  }
+
+  const [programs, mine] = await Promise.all([fetchPrograms(), fetchMine()]);
 
   const listAll = (programs ?? []) as Program[];
   const misProgramas = (mine ?? []) as Program[];
@@ -320,8 +357,8 @@ export default async function ProgramasCatalogoPage() {
 
       {grupos.length === 0 && familiasAsesorias.length === 0 ? (
         <EmptyState
-          title="Estás desvinculado de tu entrenador"
-          description="Pensá que los programas que vas a ver son los de la biblioteca global. Así que Power Free será un programa de la biblioteca."
+          title="No hay programas disponibles por ahora"
+          description="Pronto vas a ver programas abiertos para entrenar. Mientras tanto, podés explorar la activación o crear tu propio programa."
         />
       ) : (
         <div className="flex flex-col gap-8">
