@@ -10,6 +10,9 @@ const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
 const CALISTENIA_DESDE_CASA_ID = "e5a45fb4-c12e-4962-9515-7b28afb34f6d";
 const VERTICAL_PARADA_ID = "2e68aa8d-b7f3-4851-9ed9-8bfed9dd6870";
 const MUSCLE_UP_ID = "e0a3f50d-e175-4c53-8ff5-1a450ea5e063";
+const BACK_LEVER_ID = "25ce2bab-5c1e-4651-886b-f415e9bd6b1e";
+const FRONT_LEVER_ID = "ac292bb3-3053-4b0a-827c-4c0e647675bd";
+const PLANCHA_ID = "7464b7da-0d56-446f-a7d0-333ad639de33";
 const ACTIVACION_PROGRAM_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
 const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
 const PUBLIC_PROGRAM_IDS = new Set([
@@ -17,8 +20,17 @@ const PUBLIC_PROGRAM_IDS = new Set([
   CALISTENIA_DESDE_CASA_ID,
   VERTICAL_PARADA_ID,
   MUSCLE_UP_ID,
+  BACK_LEVER_ID,
+  FRONT_LEVER_ID,
+  PLANCHA_ID,
 ]);
-const PROXIMAMENTE_IDS = new Set([VERTICAL_PARADA_ID, MUSCLE_UP_ID]);
+const PROXIMAMENTE_IDS = new Set([
+  VERTICAL_PARADA_ID,
+  MUSCLE_UP_ID,
+  BACK_LEVER_ID,
+  FRONT_LEVER_ID,
+  PLANCHA_ID,
+]);
 
 type Program = {
   id: string;
@@ -28,6 +40,7 @@ type Program = {
   nivel: string | null;
   categoria: string | null;
   duracion_semanas: number | null;
+  imagen_url?: string | null;
 };
 
 export default async function ProgramasCatalogoPage() {
@@ -44,20 +57,20 @@ export default async function ProgramasCatalogoPage() {
   const { data: programs } = trainerId
     ? await supabase
         .from("programs")
-        .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas")
+        .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, imagen_url")
         .eq("activo", true)
         .or(`entrenador_id.eq.${trainerId},entrenador_id.is.null`)
         .order("nombre", { ascending: true })
     : await supabase
         .from("programs")
-        .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas")
+        .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, imagen_url")
         .eq("activo", true)
         .is("entrenador_id", null)
         .order("nombre", { ascending: true });
 
   const { data: mine } = await supabase
     .from("programs")
-    .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas")
+    .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, imagen_url")
     .eq("created_by", user.id)
     .order("created_at", { ascending: false });
 
@@ -151,6 +164,13 @@ export default async function ProgramasCatalogoPage() {
                     : "border-zinc-800 bg-zinc-950/40"
                 }`}
               >
+                {o.imagen_url ? (
+                  <img
+                    src={o.imagen_url}
+                    alt={o.nombre}
+                    className="h-24 w-full rounded-lg object-cover sm:h-20 sm:w-32"
+                  />
+                ) : null}
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="rounded-full bg-white px-3 py-1 font-bold text-zinc-950">
                     {o.categoria === "power_free"
@@ -239,6 +259,13 @@ export default async function ProgramasCatalogoPage() {
                       : "border-zinc-800 bg-zinc-900/40 hover:border-zinc-600"
                   }`}
                 >
+                  {p.imagen_url ? (
+                    <img
+                      src={p.imagen_url}
+                      alt={p.nombre}
+                      className="mb-4 h-40 w-full rounded-xl object-cover"
+                    />
+                  ) : null}
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="text-lg font-bold">{p.nombre}</h3>
                     <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs font-semibold text-zinc-300">
@@ -324,6 +351,13 @@ export default async function ProgramasCatalogoPage() {
                               : "border-zinc-800 bg-zinc-900/40 hover:border-zinc-600"
                           }`}
                         >
+                          {p.imagen_url ? (
+                            <img
+                              src={p.imagen_url}
+                              alt={p.nombre}
+                              className="mb-4 h-40 w-full rounded-xl object-cover"
+                            />
+                          ) : null}
                           <div className="flex items-center justify-between gap-3">
                             <h3 className="text-lg font-bold">{p.nombre}</h3>
                             {esMio ? (
