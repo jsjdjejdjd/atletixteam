@@ -13,9 +13,9 @@ export function youtubeVideoId(url: string | null | undefined): string | null {
 }
 
 /**
- * Miniatura clickeable de un video de YouTube.
- * Si el link no es de YouTube (o no se puede extraer el ID), cae a un
- * botón "Ver video" para no perder el acceso al contenido.
+ * Miniatura/ventanita de video de YouTube.
+ * Para links directos, muestra un embed chico al hacer click (o miniatura).
+ * Para búsquedas/referencias, muestra un link.
  */
 export function YouTubeThumb({
   url,
@@ -26,9 +26,8 @@ export function YouTubeThumb({
   title?: string;
   className?: string;
 }) {
-  // Estado para el caso de que YouTube bloquee la miniatura: así el acceso
-  // al video nunca queda invisible.
   const [imgError, setImgError] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   if (!url) return null;
 
@@ -54,13 +53,27 @@ export function YouTubeThumb({
     );
   }
 
+  if (playing) {
+    return (
+      <div className={`overflow-hidden rounded-lg border border-zinc-800 bg-black ${className}`}>
+        <iframe
+          src={`https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0`}
+          title={title ? `Video: ${title}` : "Video de YouTube"}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          className="aspect-video w-full"
+        />
+      </div>
+    );
+  }
+
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
+    <button
+      type="button"
+      onClick={() => setPlaying(true)}
       title={title ? `Ver video: ${title}` : "Ver video"}
-      className={`group relative block w-fit overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950 transition hover:border-zinc-600 ${className}`}
+      className={`group relative block w-fit overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950 text-left transition hover:border-zinc-600 ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -78,6 +91,6 @@ export function YouTubeThumb({
       <span className="absolute bottom-1 left-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold text-white/90">
         ▶ {label}
       </span>
-    </a>
+    </button>
   );
 }
