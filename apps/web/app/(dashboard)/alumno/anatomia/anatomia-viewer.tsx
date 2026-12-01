@@ -34,7 +34,8 @@ const GROUPS: MuscleGroup[] = [
   { id: "pantorrillas", label: "Pantorrillas", keywords: ["pantorrilla", "pantorrillas", "gemelo", "gemelos", "soleo", "sóleo"], hotspot: { position: "0.10m 0.33m -0.07m", normal: "0m 0m -1m" } },
 ];
 
-const MODEL_URL = "https://www.innerscene.com/api/library/full-body-muscular-system-superficial-layer-8e9b43f6/download";
+const MODEL_URL = "/models/muscular-system.glb";
+const MODEL_FALLBACK_URL = "https://www.innerscene.com/api/library/full-body-muscular-system-superficial-layer-8e9b43f6/download";
 
 function norm(s: string) {
   return s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
@@ -56,6 +57,8 @@ function matchesGroup(ex: ExerciseItem, g: MuscleGroup) {
 export function AnatomiaViewer({ exercises }: { exercises: ExerciseItem[] }) {
   const [selected, setSelected] = useState<string>("pecho");
   const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [src, setSrc] = useState(MODEL_URL);
 
   useEffect(() => {
     if (customElements.get("model-viewer")) { setReady(true); return; }
@@ -63,6 +66,7 @@ export function AnatomiaViewer({ exercises }: { exercises: ExerciseItem[] }) {
     s.type = "module";
     s.src = "https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js";
     s.onload = () => setReady(true);
+    s.onerror = () => setLoadError("No se pudo cargar el visor 3D.");
     document.head.appendChild(s);
   }, []);
 
@@ -77,11 +81,16 @@ export function AnatomiaViewer({ exercises }: { exercises: ExerciseItem[] }) {
           <p className="text-xs text-zinc-500">Rotá, hacé zoom y tocá un grupo muscular.</p>
         </div>
         <div className="relative h-[520px] bg-gradient-to-b from-zinc-950 to-zinc-900">
-          {ready ? (
+          {loadError ? (
+            <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center text-sm text-zinc-400">
+              <p>{loadError}</p>
+              <p className="text-xs text-zinc-500">Verificá tu conexión o recargá la página.</p>
+            </div>
+          ) : ready ? (
             createElement(
               "model-viewer" as any,
               {
-                src: MODEL_URL,
+                src,
                 alt: "Modelo anatómico muscular 3D",
                 "camera-controls": true,
                 "auto-rotate": true,
@@ -90,7 +99,17 @@ export function AnatomiaViewer({ exercises }: { exercises: ExerciseItem[] }) {
                 "camera-orbit": "0deg 75deg 2.8m",
                 "min-camera-orbit": "auto auto 1.8m",
                 "max-camera-orbit": "auto auto 4m",
+                loading: "eager",
+                reveal: "auto",
                 style: { width: "100%", height: "100%", background: "transparent" },
+                ref: (el: any) => {
+                  if (!el || (el as any).__atxBound) return;
+                  (el as any).__atxBound = true;
+                  el.addEventListener("error", () => {
+                    if (src !== MODEL_FALLBACK_URL) setSrc(MODEL_FALLBACK_URL);
+                    else setLoadError("No se pudo cargar el modelo 3D.");
+                  });
+                },
               },
               GROUPS.map((g) => g.hotspot ? (
                 <button

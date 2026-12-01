@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
 import { EmptyState } from "@/components/ui";
 import { esProgramaPlanificable, labelSesion } from "@/lib/levels";
+import { UnenrollButton } from "../programas/unenroll-button";
 
 export const dynamic = "force-dynamic";
 
@@ -197,29 +198,27 @@ export default async function ProgramaAlumnoPage() {
             return (
               <section
                 key={programa.id}
-                className="flex flex-col gap-6 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6"
+                className="flex flex-col gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 sm:p-5"
               >
-                <div>
-                  <h2 className="text-2xl font-extrabold tracking-tight">
-                    {programa.nombre}
-                  </h2>
-                  <p className="mt-1 text-sm text-zinc-400">
-                    {programa.objetivo ?? "Objetivo por definir"} ·{" "}
-                    {programa.duracion_semanas ?? "?"} semanas
-                  </p>
-                  {programa.descripcion ? (
-                    <p className="mt-1 text-sm text-zinc-500">
-                      {programa.descripcion}
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="min-w-0">
+                    <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">
+                      {programa.nombre}
+                    </h2>
+                    <p className="mt-1 text-sm text-zinc-400">
+                      {programa.objetivo ?? "Objetivo por definir"} · {programa.duracion_semanas ?? "?"} semanas
                     </p>
-                  ) : null}
-                  {editable ? (
-                    <p className="mt-3 rounded-xl border border-emerald-900/60 bg-emerald-950/20 px-4 py-3 text-sm text-emerald-200">
-                      Este programa es de planificación compartida: los anotados
-                      pueden abrir cada día y armar su rutina con los ejercicios
-                      de la biblioteca (o crear uno nuevo si falta).
-                    </p>
-                  ) : null}
+                    {programa.descripcion ? (
+                      <p className="mt-1 text-sm text-zinc-500">{programa.descripcion}</p>
+                    ) : null}
+                  </div>
+                  <UnenrollButton programId={programa.id} />
                 </div>
+                {editable ? (
+                  <p className="rounded-xl border border-emerald-900/60 bg-emerald-950/20 px-4 py-3 text-sm text-emerald-200">
+                    Este programa es de planificación compartida: los anotados pueden abrir cada día y armar su rutina con los ejercicios de la biblioteca (o crear uno nuevo si falta).
+                  </p>
+                ) : null}
 
                 {semanas.length === 0 ? (
                   <EmptyState

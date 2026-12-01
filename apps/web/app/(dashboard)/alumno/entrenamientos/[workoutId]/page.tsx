@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { LiveWorkout } from "./live-workout";
 
 export const dynamic = "force-dynamic";
@@ -42,10 +43,10 @@ export default async function EntrenamientoAlumnoPage({
 
   const hoy = new Date().toISOString().slice(0, 10);
 
-  const [workoutRes, weRes, libRes, draftRes] = await Promise.all([
+  let [workoutRes, weRes, libRes, draftRes] = await Promise.all([
     supabase
       .from("workouts")
-      .select("id, nombre, dia, week_id, es_combo, week:weeks(program_id)")
+      .select("id, nombre, dia, week_id, es_combo, week:weeks(program_id, program:programs(activo))")
       .eq("id", workoutId)
       .single(),
     supabase
@@ -66,7 +67,28 @@ export default async function EntrenamientoAlumnoPage({
       .maybeSingle(),
   ]);
 
-  const workout = workoutRes.data;
+  let workout = workoutRes.data as any;
+  // Fallback: workouts de programas activos/publicos pueden no estar asignados via athlete_programs.
+  if (!workout) {
+    const admin = createAdminClient();
+    const adminWorkout = await admin
+      .from("workouts")
+      .select("id, nombre, dia, week_id, es_combo, week:weeks(program_id, program:programs(activo))")
+      .eq("id", workoutId)
+      .single();
+    const w = adminWorkout.data as any;
+    const programActivo = Array.isArray(w?.week) ? w.week[0]?.program?.activo : w?.week?.program?.activo;
+    if (w && programActivo) {
+      workout = w;
+      const adminWe = await admin
+        .from("workout_exercises")
+        .select("*")
+        .eq("workout_id", workoutId)
+        .order("orden", { ascending: true });
+      weRes = adminWe as any;
+    }
+  }
+
   if (!workout) {
     return <p className="text-zinc-500">Entrenamiento no encontrado.</p>;
   }

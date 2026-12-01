@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 type NavLink = {
   href: string;
   label: string;
+  badge?: string;
 };
 
 const ADMIN_LINKS: NavLink[] = [
@@ -21,8 +22,8 @@ const ADMIN_LINKS: NavLink[] = [
 const ATHLETE_LINKS: NavLink[] = [
   { href: "/alumno", label: "Entrenar" },
   { href: "/alumno/programa", label: "Mi Programa" },
-  { href: "/alumno/programas", label: "Programas" },
-  { href: "/alumno/anatomia", label: "Anatomía" },
+  { href: "/alumno/programas", label: "Programas", badge: "NUEVO" },
+  { href: "/alumno/anatomia", label: "Anatomía", badge: "NUEVO" },
   { href: "/alumno/progreso", label: "Progreso" },
   { href: "/alumno/carga", label: "Análisis de carga" },
   { href: "/alumno/chat", label: "Chat" },
@@ -69,13 +70,18 @@ export function DashboardShell({
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition sm:px-4 ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition sm:px-4 ${
                     active
                       ? "bg-white text-zinc-950"
                       : "text-zinc-400 hover:bg-zinc-900 hover:text-white"
                   }`}
                 >
                   {link.label}
+                  {link.badge ? (
+                    <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${active ? "bg-lime-400 text-zinc-950" : "bg-lime-400/15 text-lime-300"}`}>
+                      {link.badge}
+                    </span>
+                  ) : null}
                 </Link>
               );
             })}

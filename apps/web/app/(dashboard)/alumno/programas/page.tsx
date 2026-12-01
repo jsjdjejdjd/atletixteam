@@ -313,11 +313,11 @@ export default async function ProgramasCatalogoPage() {
               return (
                 <div
                   key={p.id}
-                  className={`group flex w-64 shrink-0 snap-start flex-col overflow-hidden rounded-2xl border transition sm:w-72 ${
+                  className={`group flex w-52 shrink-0 snap-start flex-col overflow-hidden rounded-xl border transition sm:w-56 ${
                     esMio ? "border-emerald-800/70 bg-emerald-950/20" : "border-zinc-800 bg-zinc-900/40 hover:border-zinc-600"
                   }`}
                 >
-                  <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
+                  <div className="relative h-28 w-full overflow-hidden bg-zinc-950">
                     {p.imagen_url ? (
                       <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
                     ) : (
@@ -325,23 +325,21 @@ export default async function ProgramasCatalogoPage() {
                         <span className="text-[10px] font-semibold tracking-[0.3em] text-zinc-600 uppercase">ATLETIX</span>
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/25 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-3">
-                      <h3 className="line-clamp-2 text-sm font-extrabold leading-tight text-white drop-shadow">{p.nombre}</h3>
-                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent" />
                     {PROXIMAMENTE_IDS.has(p.id) ? (
-                      <span className="absolute right-2 top-2 rounded-full bg-amber-950/90 px-2.5 py-1 text-[11px] font-semibold text-amber-300 backdrop-blur-sm">Próximamente</span>
+                      <span className="absolute right-2 top-2 rounded-full bg-amber-950/90 px-2 py-0.5 text-[10px] font-semibold text-amber-300">Próx.</span>
                     ) : null}
                   </div>
-                  <div className="flex flex-1 flex-col p-3">
-                    <div className="flex flex-wrap gap-1.5 text-[11px]">
-                      <span className="rounded-full bg-white px-2.5 py-1 font-bold text-zinc-950">{p.nivel ?? "—"}</span>
-                      <span className="rounded-full border border-zinc-700 px-2.5 py-1 text-zinc-300">{p.duracion_semanas ?? "?"} sem</span>
-                      {esMio ? <span className="rounded-full bg-emerald-950 px-2.5 py-1 font-semibold text-emerald-300">Inscripto</span> : null}
+                  <div className="flex flex-1 flex-col p-2.5">
+                    <h3 className="line-clamp-2 text-xs font-extrabold leading-tight text-white">{p.nombre}</h3>
+                    <div className="mt-1.5 flex flex-wrap gap-1 text-[10px]">
+                      <span className="rounded-full bg-white px-2 py-0.5 font-bold text-zinc-950">{p.nivel ?? "—"}</span>
+                      <span className="rounded-full border border-zinc-700 px-2 py-0.5 text-zinc-400">{p.duracion_semanas ?? "?"} sem</span>
+                      {esMio ? <span className="rounded-full bg-emerald-950 px-2 py-0.5 font-semibold text-emerald-300">Inscripto</span> : null}
                     </div>
-                    <div className="mt-3 flex justify-end">
+                    <div className="mt-2 flex justify-end">
                       {PROXIMAMENTE_IDS.has(p.id) ? (
-                        <span className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-semibold text-zinc-400">Próximamente</span>
+                        <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-[11px] font-semibold text-zinc-400">Próximamente</span>
                       ) : (
                         <EnrollButton programId={p.id} isCurrent={esMio} />
                       )}
@@ -359,52 +357,42 @@ export default async function ProgramasCatalogoPage() {
           <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">
             Mis programas
           </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {misProgramas.map((p) => {
               const esMio = miProgramaIds.has(p.id);
               return (
                 <div
                   key={p.id}
-                  className={`group flex flex-col overflow-hidden rounded-2xl border transition ${
-                    esMio
-                      ? "border-emerald-800/70 bg-emerald-950/20"
-                      : "border-zinc-800 bg-zinc-900/40 hover:border-zinc-600"
+                  className={`group flex flex-col overflow-hidden rounded-xl border transition ${
+                    esMio ? "border-emerald-800/70 bg-emerald-950/20" : "border-zinc-800 bg-zinc-900/40 hover:border-zinc-600"
                   }`}
                 >
-                  <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
+                  <div className="relative h-28 w-full overflow-hidden bg-zinc-950">
                     {p.imagen_url ? (
                       <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
-                        <span className="text-xs font-semibold tracking-[0.3em] text-zinc-600 uppercase">ATLETIX</span>
+                        <span className="text-[10px] font-semibold tracking-[0.3em] text-zinc-600 uppercase">ATLETIX</span>
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-4">
-                      <h3 className="text-lg font-extrabold leading-tight text-white drop-shadow">{p.nombre}</h3>
-                    </div>
-                    <span className="absolute right-3 top-3 rounded-full bg-zinc-800/90 px-3 py-1 text-xs font-semibold text-zinc-200 backdrop-blur-sm">Propio</span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent" />
+                    <span className="absolute right-2 top-2 rounded-full bg-zinc-800/90 px-2 py-0.5 text-[10px] font-semibold text-zinc-200">Propio</span>
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex flex-wrap gap-2 text-xs">
-                      <span className="rounded-full bg-white px-3 py-1 font-bold text-zinc-950">
-                        {p.categoria === "power_free" ? "POWER FREE · LIBERADO" : (p.nivel ?? "—")}
+                  <div className="flex flex-1 flex-col p-3">
+                    <h3 className="line-clamp-2 text-sm font-extrabold leading-tight text-white">{p.nombre}</h3>
+                    <div className="mt-1.5 flex flex-wrap gap-1 text-[10px]">
+                      <span className="rounded-full bg-white px-2 py-0.5 font-bold text-zinc-950">
+                        {p.categoria === "power_free" ? "POWER FREE" : (p.nivel ?? "—")}
                       </span>
-                      <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">1 semana</span>
-                      {PROXIMAMENTE_IDS.has(p.id) ? <span className="rounded-full bg-amber-950 px-3 py-1 font-semibold text-amber-300">Próximamente</span> : null}
+                      <span className="rounded-full border border-zinc-700 px-2 py-0.5 text-zinc-400">1 sem</span>
                     </div>
-                    {p.objetivo ? <p className="mt-3 text-sm text-zinc-400">{p.objetivo}</p> : null}
-                    <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
+                    {p.objetivo ? <p className="mt-2 line-clamp-2 text-xs text-zinc-400">{p.objetivo}</p> : null}
+                    <div className="mt-3 flex flex-wrap items-center justify-end gap-1.5">
                       {PROXIMAMENTE_IDS.has(p.id) ? (
-                        <span className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-400">Próximamente</span>
+                        <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-[11px] font-semibold text-zinc-400">Próximamente</span>
                       ) : (
                         <>
-                          <a
-                            href="/alumno/programa"
-                            className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-200 transition hover:bg-zinc-800"
-                          >
-                            Continuar
-                          </a>
+                          <a href="/alumno/programa" className="rounded-md border border-zinc-700 px-2.5 py-1 text-[11px] font-semibold text-zinc-200 transition hover:bg-zinc-800">Continuar</a>
                           <UnenrollButton programId={p.id} />
                         </>
                       )}
