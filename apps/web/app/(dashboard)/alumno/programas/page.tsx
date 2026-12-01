@@ -7,8 +7,10 @@ export const dynamic = "force-dynamic";
 
 const ORDER = ["general", "planche", "front_lever", "power_free"] as const;
 const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
+const CALISTENIA_DESDE_CASA_ID = "e5a45fb4-c12e-4962-9515-7b28afb34f6d";
 const ACTIVACION_PROGRAM_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
 const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
+const PUBLIC_PROGRAM_IDS = new Set([CALISTENIA_DESDE_0_ID, CALISTENIA_DESDE_CASA_ID]);
 
 type Program = {
   id: string;
@@ -59,7 +61,7 @@ export default async function ProgramasCatalogoPage() {
   const list = listAll.filter((p) => {
     if (p.id === ACTIVACION_PROGRAM_ID) return false;
     if (p.nombre in FAMILIA_ASESORIAS) return false;
-    if (esUsuarioSinEntrenador) return p.id === CALISTENIA_DESDE_0_ID;
+    if (esUsuarioSinEntrenador) return PUBLIC_PROGRAM_IDS.has(p.id);
     return true;
   });
   const listAsesorias = esUsuarioSinEntrenador
