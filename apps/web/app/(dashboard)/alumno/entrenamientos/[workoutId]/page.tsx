@@ -45,7 +45,7 @@ export default async function EntrenamientoAlumnoPage({
   const [workoutRes, weRes, libRes, draftRes] = await Promise.all([
     supabase
       .from("workouts")
-      .select("id, nombre, dia, week_id, es_combo")
+      .select("id, nombre, dia, week_id, es_combo, week:weeks(program_id)")
       .eq("id", workoutId)
       .single(),
     supabase
@@ -203,6 +203,13 @@ export default async function EntrenamientoAlumnoPage({
   });
 
   const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
+  const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
+  const CALISTENIA_DESDE_CASA_ID = "e5a45fb4-c12e-4962-9515-7b28afb34f6d";
+  const weekRel = (workout as { week?: { program_id?: string } | { program_id?: string }[] | null }).week;
+  const programId = Array.isArray(weekRel) ? weekRel[0]?.program_id : weekRel?.program_id;
+  const allowVideoUpload =
+    programId === CALISTENIA_DESDE_0_ID || programId === CALISTENIA_DESDE_CASA_ID;
+  const activationMode = workoutId === ACTIVACION_WORKOUT_ID;
 
   return (
     <div className="flex flex-col gap-8">
@@ -242,7 +249,7 @@ export default async function EntrenamientoAlumnoPage({
         workoutName={workout.nombre}
         athleteId={user.id}
         exercises={exercises}
-        canEdit
+        canEdit={!activationMode}
         esCombo={Boolean((workout as { es_combo?: boolean }).es_combo)}
         draft={draft}
         library={
@@ -252,6 +259,8 @@ export default async function EntrenamientoAlumnoPage({
             video_url: string | null;
           }[]
         }
+        allowVideoUpload={allowVideoUpload}
+        activationMode={activationMode}
       />
     </div>
   );

@@ -51,7 +51,7 @@ type Draft = { data: DraftData; updatedAt: string };
 
 const DRAFT_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
 
-function initFromExercises(exercises: Exercise[]): DraftData {
+function initFromExercises(exercises: Exercise[], activationMode = false): DraftData {
   const init: DraftData = {};
   for (const ex of exercises) {
     const fromLog = (ex.log?.series ?? []).map((s) => ({
@@ -62,9 +62,12 @@ function initFromExercises(exercises: Exercise[]): DraftData {
       descanso: s.descanso != null ? String(s.descanso) : "",
     }));
     if (fromLog.length > 0) {
-      init[ex.id] = { rows: fromLog, comentario: ex.log?.comentarios ?? "" };
+      init[ex.id] = {
+        rows: activationMode ? [fromLog[0] ?? { done: true, reps: "", peso: "", rir: "", descanso: "" }] : fromLog,
+        comentario: ex.log?.comentarios ?? "",
+      };
     } else {
-      const n = ex.target.series ?? 1;
+      const n = activationMode ? 1 : (ex.target.series ?? 1);
       init[ex.id] = {
         rows: Array.from({ length: n }, () => ({
           done: false,
@@ -169,6 +172,8 @@ export function LiveWorkout({
   esCombo = false,
   draft = null,
   library = [],
+  allowVideoUpload = false,
+  activationMode = false,
 }: {
   workoutId: string;
   workoutName: string;
@@ -178,6 +183,8 @@ export function LiveWorkout({
   esCombo?: boolean;
   draft?: Draft | null;
   library?: { id: string; nombre: string; video_url: string | null }[];
+  allowVideoUpload?: boolean;
+  activationMode?: boolean;
 }) {
   const router = useRouter();
   const supabase = createClient();
@@ -219,8 +226,14 @@ export function LiveWorkout({
   }, []);
 
   const [data, setData] = useState<DraftData>(() => {
-    const base = initFromExercises(exercises);
+    const base = initFromExercises(exercises, activationMode);
     const applied = draft ? aplicarDraft(base, draft.data) : base;
+    if (activationMode) {
+      for (const [k, v] of Object.entries(applied)) {
+        if (k === "combo") continue;
+        if (v?.rows?.length > 1) applied[k] = { ...v, rows: [v.rows[0]] };
+      }
+    }
     if (esCombo) {
       applied.combo = {
         rows: [],
@@ -270,7 +283,16 @@ export function LiveWorkout({
           // Restauramos el borrador una sola vez al montar para no perder
           // lo cargado si el navegador descarta la pestaña.
           // eslint-disable-next-line react-hooks/set-state-in-effect
-          setData((prev) => aplicarDraft(prev, guardado));
+          setData((prev) => {
+            const next = aplicarDraft(prev, guardado);
+            if (activationMode) {
+              for (const [k, v] of Object.entries(next)) {
+                if (k === "combo") continue;
+                if (v?.rows?.length > 1) next[k] = { ...v, rows: [v.rows[0]] };
+              }
+            }
+            return next;
+          });
         } else if (!fresco) {
           localStorage.removeItem(draftKey);
         }
@@ -937,6 +959,9 @@ export function LiveWorkout({
                 onMoveUp={() => moveExercise(i, -1)}
                 onMoveDown={() => moveExercise(i, 1)}
                 onRemove={() => removeExercise(ex)}
+                activationMode={activationMode}
+                allowVideoUpload={allowVideoUpload}
+                athleteId={athleteId}
               />
             );
           })}
@@ -971,14 +996,16 @@ export function LiveWorkout({
       <div
         className={`${typing ? "relative" : "sticky bottom-4"} flex flex-col gap-3 rounded-2xl border border-zinc-800 bg-zinc-950/95 p-3 backdrop-blur`}
       >
-        <RestTimerBar
-          remaining={timerRemaining}
-          running={timerRunning}
-          onStart={startTimer}
-          onToggle={toggleTimer}
-          onStop={stopTimer}
-        />
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 pt-3">
+        {!activationMode ? (
+          <RestTimerBar
+            remaining={timerRemaining}
+            running={timerRunning}
+            onStart={startTimer}
+            onToggle={toggleTimer}
+            onStop={stopTimer}
+          />
+        ) : null}
+        <div className={`flex flex-wrap items-center justify-between gap-3 ${activationMode ? "" : "border-t border-zinc-800 pt-3"}`}>
           <div>
             {anyDone ? (
               <p className="text-sm text-zinc-400">
@@ -1122,6 +1149,9 @@ function ExerciseCard({
   onMoveUp,
   onMoveDown,
   onRemove,
+  activationMode = false,
+  allowVideoUpload = false,
+  athleteId,
 }: {
   index: number;
   exercise: Exercise;
@@ -1137,10 +1167,44 @@ function ExerciseCard({
   onMoveUp?: () => void;
   onMoveDown?: () => void;
   onRemove?: () => void;
+  activationMode?: boolean;
+  allowVideoUpload?: boolean;
+  athleteId?: string;
 }) {
   const t = exercise.target;
 
   const [confirmRemove, setConfirmRemove] = useState(false);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
+  const [videoMsg, setVideoMsg] = useState<string | null>(null);
+  const supabase = createClient();
+
+  async function handleVideoUpload(file: File | null) {
+    if (!file || !athleteId) return;
+    setUploadingVideo(true);
+    setVideoMsg(null);
+    try {
+      const ext = (file.name.split(".").pop() || "mp4").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const path = `${athleteId}/${exercise.id}/${Date.now()}.${ext || "mp4"}`;
+      const { error: upErr } = await supabase.storage.from("videos").upload(path, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType: file.type || undefined,
+      });
+      if (upErr) throw upErr;
+      const { error: insErr } = await supabase.from("videos").insert({
+        athlete_id: athleteId,
+        workout_exercise_id: exercise.id,
+        storage_path: path,
+        estado: "pendiente",
+      });
+      if (insErr) throw insErr;
+      setVideoMsg("Video enviado para corrección ✓");
+    } catch (e) {
+      setVideoMsg((e as { message?: string }).message ?? "No se pudo subir el video.");
+    } finally {
+      setUploadingVideo(false);
+    }
+  }
 
   return (
     <li className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4">
@@ -1208,140 +1272,182 @@ function ExerciseCard({
         />
       ) : null}
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
-        {t.series ? (
-          <span className="rounded-md bg-white px-2.5 py-1 font-bold text-zinc-950">
-            {t.series}× {t.repeticiones || (t.tiempo ? "" : "—")}
-          </span>
-        ) : null}
-        {t.repeticiones ? (
-          <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-300">
-            {t.repeticiones} reps
-          </span>
-        ) : null}
-        {t.tiempo ? (
-          <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-300">
-            {t.tiempo}
-          </span>
-        ) : null}
-        {t.rir != null ? (
-          <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-300">
-            RIR {t.rir}
-          </span>
-        ) : null}
-        {t.peso ? (
-          <span className="rounded-md border border-zinc-700 px-2.5 py-1 font-semibold text-zinc-300">
-            {t.peso}
-          </span>
-        ) : null}
-        {t.tempo ? (
-          <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-400">
-            Tempo {t.tempo}
-          </span>
-        ) : null}
-        {t.asistencia ? (
-          <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-400">
-            Asistencia: {t.asistencia}
-          </span>
-        ) : null}
-      </div>
-
-      {t.sugerencia_progresion ? (
-        <p className="mt-2.5 rounded-lg border border-amber-800/70 bg-amber-950/40 px-3 py-2.5 text-sm text-amber-200">
-          <span className="font-bold">Sugerencia de tu entrenador:</span>{" "}
-          {t.sugerencia_progresion}
-        </p>
-      ) : null}
-
-      {t.notas ? (
-        <p className="mt-2.5 text-sm text-zinc-400">
-          <span className="font-semibold text-zinc-300">Notas:</span> {t.notas}
-        </p>
-      ) : null}
-
-      <div className="mt-3.5 flex flex-col gap-2">
-        <div className="grid grid-cols-[2rem_minmax(5rem,1.2fr)_4rem_3rem_3.5rem] items-center gap-2 rounded-t-xl border border-zinc-800 bg-zinc-950/60 px-2 py-1.5 text-[11px] font-semibold text-zinc-500">
-          <span>✓</span>
-          <span>Reps / Tiempo</span>
-          <span>Peso</span>
-          <span>RIR</span>
-          <span className="text-right">Desc. (min)</span>
-        </div>
-        {rows.map((r, idx) => (
-          <div
-            key={idx}
-            className={`grid grid-cols-[2rem_minmax(5rem,1.2fr)_4rem_3rem_3.5rem] items-center gap-2 rounded-xl border px-2 py-1.5 ${
-              r.done
-                ? "border-emerald-800/70 bg-emerald-950/30"
-                : "border-zinc-800 bg-zinc-950/40"
-            }`}
-          >
-            <input
-              type="checkbox"
-              checked={r.done}
-              onChange={(e) => {
-                onRow(idx, { done: e.target.checked });
-                if (e.target.checked) onRestStart();
-              }}
-              className="h-4 w-4 accent-emerald-500"
-            />
-            <input
-              value={r.reps}
-              onChange={(e) => onRow(idx, { reps: e.target.value })}
-              placeholder={t.repeticiones || "—"}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-2 py-2 text-base text-zinc-100 outline-none focus:border-zinc-500"
-            />
-            <div className="flex items-center gap-1">
-              <input
-                value={r.peso}
-                onChange={(e) => onRow(idx, { peso: e.target.value })}
-                placeholder={t.peso || "0"}
-                className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 outline-none focus:border-zinc-500"
-              />
-            </div>
-            <input
-              type="number"
-              value={r.rir}
-              onChange={(e) => onRow(idx, { rir: e.target.value })}
-              placeholder={t.rir != null ? String(t.rir) : "0"}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 outline-none focus:border-zinc-500"
-            />
-            <div className="flex items-center justify-end gap-1">
-              <input
-                type="number"
-                step="0.5"
-                min="0"
-                value={r.descanso}
-                onChange={(e) => onRow(idx, { descanso: e.target.value })}
-                placeholder="2"
-                className="w-14 rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 outline-none focus:border-zinc-500"
-              />
-              <button
-                onClick={() => onRemoveRow(idx)}
-                className="text-xs text-zinc-600 transition hover:text-red-400"
-                title="Eliminar serie"
-              >
-                ✕
-              </button>
-            </div>
+      {activationMode ? (
+        <div className="mt-3 flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950/40 px-3 py-3">
+          <input
+            type="checkbox"
+            checked={rows[0]?.done ?? false}
+            onChange={(e) => onRow(0, { done: e.target.checked })}
+            className="h-5 w-5 accent-emerald-500"
+          />
+          <div>
+            <p className="text-sm font-semibold text-zinc-200">1 serie</p>
+            <p className="text-xs text-zinc-500">Marcá cuando lo completes</p>
           </div>
-        ))}
-        <button
-          onClick={onAddRow}
-          className="w-fit rounded-md border border-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-200"
-        >
-          + Agregar serie
-        </button>
-      </div>
+        </div>
+      ) : (
+        <>
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+            {t.series ? (
+              <span className="rounded-md bg-white px-2.5 py-1 font-bold text-zinc-950">
+                {t.series}× {t.repeticiones || (t.tiempo ? "" : "—")}
+              </span>
+            ) : null}
+            {t.repeticiones ? (
+              <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-300">
+                {t.repeticiones} reps
+              </span>
+            ) : null}
+            {t.tiempo ? (
+              <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-300">
+                {t.tiempo}
+              </span>
+            ) : null}
+            {t.rir != null ? (
+              <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-300">
+                RIR {t.rir}
+              </span>
+            ) : null}
+            {t.peso ? (
+              <span className="rounded-md border border-zinc-700 px-2.5 py-1 font-semibold text-zinc-300">
+                {t.peso}
+              </span>
+            ) : null}
+            {t.tempo ? (
+              <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-400">
+                Tempo {t.tempo}
+              </span>
+            ) : null}
+            {t.asistencia ? (
+              <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-400">
+                Asistencia: {t.asistencia}
+              </span>
+            ) : null}
+          </div>
 
-      <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
-        <input
-          value={comentario}
-          onChange={(e) => onComentario(e.target.value)}
-          placeholder="Comentario de la sesión (opcional)"
-          className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-sm text-zinc-100 outline-none focus:border-zinc-500 sm:max-w-md"
-        />
-      </div>
+          {t.sugerencia_progresion ? (
+            <p className="mt-2.5 rounded-lg border border-amber-800/70 bg-amber-950/40 px-3 py-2.5 text-sm text-amber-200">
+              <span className="font-bold">Sugerencia de tu entrenador:</span>{" "}
+              {t.sugerencia_progresion}
+            </p>
+          ) : null}
+
+          {t.notas ? (
+            <p className="mt-2.5 text-sm text-zinc-400">
+              <span className="font-semibold text-zinc-300">Notas:</span> {t.notas}
+            </p>
+          ) : null}
+
+          <div className="mt-3.5 flex flex-col gap-2">
+            <div className="grid grid-cols-[2rem_minmax(5rem,1.2fr)_4rem_3rem_3.5rem] items-center gap-2 rounded-t-xl border border-zinc-800 bg-zinc-950/60 px-2 py-1.5 text-[11px] font-semibold text-zinc-500">
+              <span>✓</span>
+              <span>Reps / Tiempo</span>
+              <span>Peso</span>
+              <span>RIR</span>
+              <span className="text-right">Desc. (min)</span>
+            </div>
+            {rows.map((r, idx) => (
+              <div
+                key={idx}
+                className={`grid grid-cols-[2rem_minmax(5rem,1.2fr)_4rem_3rem_3.5rem] items-center gap-2 rounded-xl border px-2 py-1.5 ${
+                  r.done
+                    ? "border-emerald-800/70 bg-emerald-950/30"
+                    : "border-zinc-800 bg-zinc-950/40"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={r.done}
+                  onChange={(e) => {
+                    onRow(idx, { done: e.target.checked });
+                    if (e.target.checked) onRestStart();
+                  }}
+                  className="h-4 w-4 accent-emerald-500"
+                />
+                <input
+                  value={r.reps}
+                  onChange={(e) => onRow(idx, { reps: e.target.value })}
+                  placeholder={t.repeticiones || "—"}
+                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-2 py-2 text-base text-zinc-100 outline-none focus:border-zinc-500"
+                />
+                <div className="flex items-center gap-1">
+                  <input
+                    value={r.peso}
+                    onChange={(e) => onRow(idx, { peso: e.target.value })}
+                    placeholder={t.peso || "0"}
+                    className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 outline-none focus:border-zinc-500"
+                  />
+                </div>
+                <input
+                  type="number"
+                  value={r.rir}
+                  onChange={(e) => onRow(idx, { rir: e.target.value })}
+                  placeholder={t.rir != null ? String(t.rir) : "0"}
+                  className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 outline-none focus:border-zinc-500"
+                />
+                <div className="flex items-center justify-end gap-1">
+                  <input
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    value={r.descanso}
+                    onChange={(e) => onRow(idx, { descanso: e.target.value })}
+                    placeholder="2"
+                    className="w-14 rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 outline-none focus:border-zinc-500"
+                  />
+                  <button
+                    onClick={() => onRemoveRow(idx)}
+                    className="text-xs text-zinc-600 transition hover:text-red-400"
+                    title="Eliminar serie"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+            ))}
+            <button
+              onClick={onAddRow}
+              className="w-fit rounded-md border border-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-200"
+            >
+              + Agregar serie
+            </button>
+          </div>
+
+          <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+            <input
+              value={comentario}
+              onChange={(e) => onComentario(e.target.value)}
+              placeholder="Comentario de la sesión (opcional)"
+              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1.5 text-sm text-zinc-100 outline-none focus:border-zinc-500 sm:max-w-md"
+            />
+          </div>
+        </>
+      )}
+
+      {allowVideoUpload ? (
+        <div className="mt-3.5 rounded-xl border border-zinc-800 bg-zinc-950/40 p-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-zinc-400">Video para corrección</p>
+          <p className="mt-1 text-xs text-zinc-500">Grabá o subí un video del ejercicio para que lo revisen.</p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <label className={`inline-flex cursor-pointer rounded-lg border border-zinc-700 px-3 py-2 text-xs font-semibold text-zinc-200 transition hover:border-zinc-500 ${uploadingVideo ? 'opacity-50 pointer-events-none' : ''}`}>
+              {uploadingVideo ? 'Subiendo…' : 'Grabar / Subir video'}
+              <input
+                type="file"
+                accept="video/*"
+                capture="environment"
+                className="hidden"
+                disabled={uploadingVideo}
+                onChange={(e) => {
+                  const f = e.target.files?.[0] ?? null;
+                  void handleVideoUpload(f);
+                  e.currentTarget.value = '';
+                }}
+              />
+            </label>
+            {videoMsg ? <span className="text-xs text-zinc-400">{videoMsg}</span> : null}
+          </div>
+        </div>
+      ) : null}
     </li>
   );
 }
