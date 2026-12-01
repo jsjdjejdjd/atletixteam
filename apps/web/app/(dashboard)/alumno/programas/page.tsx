@@ -7,6 +7,8 @@ export const dynamic = "force-dynamic";
 
 const ORDER = ["general", "planche", "front_lever", "power_free"] as const;
 const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
+const ACTIVACION_PROGRAM_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
+const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
 
 type Program = {
   id: string;
@@ -53,14 +55,16 @@ export default async function ProgramasCatalogoPage() {
   const misProgramas = (mine ?? []) as Program[];
   const esUsuarioSinEntrenador = !trainerId;
 
+  const activacionProgram = listAll.find((p) => p.id === ACTIVACION_PROGRAM_ID) ?? null;
   const list = listAll.filter((p) => {
+    if (p.id === ACTIVACION_PROGRAM_ID) return false;
     if (p.nombre in FAMILIA_ASESORIAS) return false;
     if (esUsuarioSinEntrenador) return p.id === CALISTENIA_DESDE_0_ID;
     return true;
   });
   const listAsesorias = esUsuarioSinEntrenador
     ? []
-    : listAll.filter((p) => p.nombre in FAMILIA_ASESORIAS);
+    : listAll.filter((p) => p.nombre in FAMILIA_ASESORIAS && p.id !== ACTIVACION_PROGRAM_ID);
 
   let miProgramaIds = new Set<string>();
   if (athlete) {
@@ -177,6 +181,24 @@ export default async function ProgramasCatalogoPage() {
         <LinkButton href="/alumno/programas/nuevo" variant="primary">
           + Crear mi programa
         </LinkButton>
+      </section>
+
+      <section className="rounded-2xl border border-amber-800/60 bg-amber-950/20 p-6">
+        <p className="text-xs font-bold tracking-[0.25em] text-amber-400 uppercase">
+          Para todos
+        </p>
+        <h2 className="mt-2 text-2xl font-extrabold tracking-tight">
+          Activación / Calentamiento
+        </h2>
+        <p className="mt-2 max-w-xl text-sm text-amber-100/80">
+          Rutina general para activar y calentar el cuerpo antes de cualquier entrenamiento o programa.
+        </p>
+        <a
+          href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`}
+          className="mt-4 inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+        >
+          Ver activación →
+        </a>
       </section>
 
       {misProgramas.length > 0 ? (

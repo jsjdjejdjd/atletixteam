@@ -202,6 +202,8 @@ export default async function EntrenamientoAlumnoPage({
     };
   });
 
+  const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
+
   return (
     <div className="flex flex-col gap-8">
       <section>
@@ -215,10 +217,25 @@ export default async function EntrenamientoAlumnoPage({
         <h1 className="mt-2 text-3xl font-black tracking-tight">
           {workout.nombre}
         </h1>
-        {workout.dia ? (
+        {workout.dia && workoutId !== ACTIVACION_WORKOUT_ID ? (
           <p className="mt-1 text-sm text-zinc-400">Día {workout.dia}</p>
         ) : null}
       </section>
+
+      {workoutId !== ACTIVACION_WORKOUT_ID ? (
+        <div className="rounded-2xl border border-amber-800/60 bg-amber-950/20 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold tracking-[0.2em] text-amber-400 uppercase">Antes de empezar</p>
+            <p className="text-sm text-amber-100/80">Hacé la activación/calentamiento antes de esta sesión.</p>
+          </div>
+          <Link
+            href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`}
+            className="rounded-lg bg-white px-4 py-2 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+          >
+            Ir a Activación / Calentamiento
+          </Link>
+        </div>
+      ) : null}
 
       <LiveWorkout
         workoutId={workoutId}
