@@ -2,6 +2,7 @@ import { requireProfile } from "@/lib/auth";
 import { EmptyState, LinkButton } from "@/components/ui";
 import { categoriaLabel, LEVELS, FAMILIA_ASESORIAS } from "@/lib/levels";
 import { EnrollButton } from "./enroll-button";
+import { UnenrollButton } from "./unenroll-button";
 
 export const dynamic = "force-dynamic";
 
@@ -17,13 +18,14 @@ const HIPERTROFIA_PUBLIC_ID = "5da91d6a-7e74-4c6b-a6bf-77f9613cc99d";
 const ACTIVACION_PROGRAM_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
 const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
 const NUEVOS_PROGRAM_IDS = [
+  CALISTENIA_DESDE_0_ID,
   CALISTENIA_DESDE_CASA_ID,
+  HIPERTROFIA_PUBLIC_ID,
   VERTICAL_PARADA_ID,
   MUSCLE_UP_ID,
   BACK_LEVER_ID,
   FRONT_LEVER_ID,
   PLANCHA_ID,
-  HIPERTROFIA_PUBLIC_ID,
 ];
 const NUEVOS_PROGRAM_ID_SET = new Set(NUEVOS_PROGRAM_IDS);
 const PUBLIC_PROGRAM_IDS = new Set([
@@ -392,11 +394,19 @@ export default async function ProgramasCatalogoPage() {
                       {PROXIMAMENTE_IDS.has(p.id) ? <span className="rounded-full bg-amber-950 px-3 py-1 font-semibold text-amber-300">Próximamente</span> : null}
                     </div>
                     {p.objetivo ? <p className="mt-3 text-sm text-zinc-400">{p.objetivo}</p> : null}
-                    <div className="mt-4 flex justify-end">
+                    <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
                       {PROXIMAMENTE_IDS.has(p.id) ? (
                         <span className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-400">Próximamente</span>
                       ) : (
-                        <EnrollButton programId={p.id} isCurrent={esMio} />
+                        <>
+                          <a
+                            href="/alumno/programa"
+                            className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-200 transition hover:bg-zinc-800"
+                          >
+                            Continuar
+                          </a>
+                          <UnenrollButton programId={p.id} />
+                        </>
                       )}
                     </div>
                   </div>
