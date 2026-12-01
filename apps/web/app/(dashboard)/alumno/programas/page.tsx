@@ -16,6 +16,16 @@ const PLANCHA_ID = "7464b7da-0d56-446f-a7d0-333ad639de33";
 const HIPERTROFIA_PUBLIC_ID = "5da91d6a-7e74-4c6b-a6bf-77f9613cc99d";
 const ACTIVACION_PROGRAM_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
 const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
+const NUEVOS_PROGRAM_IDS = [
+  CALISTENIA_DESDE_CASA_ID,
+  VERTICAL_PARADA_ID,
+  MUSCLE_UP_ID,
+  BACK_LEVER_ID,
+  FRONT_LEVER_ID,
+  PLANCHA_ID,
+  HIPERTROFIA_PUBLIC_ID,
+];
+const NUEVOS_PROGRAM_ID_SET = new Set(NUEVOS_PROGRAM_IDS);
 const PUBLIC_PROGRAM_IDS = new Set([
   CALISTENIA_DESDE_0_ID,
   CALISTENIA_DESDE_CASA_ID,
@@ -125,6 +135,10 @@ export default async function ProgramasCatalogoPage() {
     if (esUsuarioSinEntrenador) return PUBLIC_PROGRAM_IDS.has(p.id);
     return true;
   });
+  const nuevos = NUEVOS_PROGRAM_IDS.map((id) => list.find((p) => p.id === id)).filter(
+    (p): p is Program => !!p,
+  );
+  const listSinNuevos = list.filter((p) => !NUEVOS_PROGRAM_ID_SET.has(p.id));
   const listAsesorias = esUsuarioSinEntrenador
     ? []
     : listAll.filter((p) => p.nombre in FAMILIA_ASESORIAS && p.id !== ACTIVACION_PROGRAM_ID);
@@ -145,7 +159,7 @@ export default async function ProgramasCatalogoPage() {
   };
 
   const grupos = ORDER.map((cat) => {
-    const items = list.filter((p) => (p.categoria ?? "general") === cat);
+    const items = listSinNuevos.filter((p) => (p.categoria ?? "general") === cat);
     const familias: Program[][] = [];
     const famIdx = new Map<string, number>();
     for (const p of items) {
@@ -285,6 +299,62 @@ export default async function ProgramasCatalogoPage() {
         </a>
       </section>
 
+      {nuevos.length > 0 ? (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">
+            Nuevos programas
+          </h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {nuevos.map((p) => {
+              const esMio = miProgramaIds.has(p.id);
+              return (
+                <div
+                  key={p.id}
+                  className={`group flex flex-col overflow-hidden rounded-2xl border transition ${
+                    esMio
+                      ? "border-emerald-800/70 bg-emerald-950/20"
+                      : "border-zinc-800 bg-zinc-900/40 hover:border-zinc-600"
+                  }`}
+                >
+                  <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
+                    {p.imagen_url ? (
+                      <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
+                        <span className="text-xs font-semibold tracking-[0.3em] text-zinc-600 uppercase">ATLETIX</span>
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-4">
+                      <h3 className="text-lg font-extrabold leading-tight text-white drop-shadow">{p.nombre}</h3>
+                    </div>
+                    {PROXIMAMENTE_IDS.has(p.id) ? (
+                      <span className="absolute right-3 top-3 rounded-full bg-amber-950/90 px-3 py-1 text-xs font-semibold text-amber-300 backdrop-blur-sm">Próximamente</span>
+                    ) : null}
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      <span className="rounded-full bg-white px-3 py-1 font-bold text-zinc-950">{p.nivel ?? "—"}</span>
+                      <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">{p.duracion_semanas ?? "?"} semanas</span>
+                      {esMio ? <span className="rounded-full bg-emerald-950 px-3 py-1 font-semibold text-emerald-300">Ya estás inscripto</span> : null}
+                    </div>
+                    {p.objetivo ? <p className="mt-3 text-sm text-zinc-400">{p.objetivo}</p> : null}
+                    {p.descripcion ? <p className="mt-1 line-clamp-2 text-sm text-zinc-500">{p.descripcion}</p> : null}
+                    <div className="mt-4 flex justify-end">
+                      {PROXIMAMENTE_IDS.has(p.id) ? (
+                        <span className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-400">Próximamente</span>
+                      ) : (
+                        <EnrollButton programId={p.id} isCurrent={esMio} />
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
       {misProgramas.length > 0 ? (
         <section className="flex flex-col gap-3">
           <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">
@@ -352,7 +422,7 @@ export default async function ProgramasCatalogoPage() {
         </section>
       )}
 
-      {grupos.length === 0 && familiasAsesorias.length === 0 ? (
+      {nuevos.length === 0 && grupos.length === 0 && familiasAsesorias.length === 0 ? (
         <EmptyState
           title="No hay programas disponibles por ahora"
           description="Pronto vas a ver programas abiertos para entrenar. Mientras tanto, podés explorar la activación o crear tu propio programa."
