@@ -1273,17 +1273,26 @@ function ExerciseCard({
       ) : null}
 
       {activationMode ? (
-        <div className="mt-3 flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950/40 px-3 py-3">
-          <input
-            type="checkbox"
-            checked={rows[0]?.done ?? false}
-            onChange={(e) => onRow(0, { done: e.target.checked })}
-            className="h-5 w-5 accent-emerald-500"
-          />
-          <div>
-            <p className="text-sm font-semibold text-zinc-200">1 serie</p>
-            <p className="text-xs text-zinc-500">Marcá cuando lo completes</p>
+        <div className="mt-3 flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            {t.series ? <span className="rounded-md bg-white px-2.5 py-1 font-bold text-zinc-950">{t.series} serie{t.series > 1 ? "s" : ""}</span> : null}
+            {t.repeticiones ? <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-300">{t.repeticiones}</span> : null}
+            {t.tiempo ? <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-300">{t.tiempo}</span> : null}
+            {t.descanso_segundos != null ? <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-zinc-300">Desc. {t.descanso_segundos}s</span> : null}
           </div>
+          {t.notas ? <p className="whitespace-pre-wrap text-sm text-zinc-400">{t.notas}</p> : null}
+          <label className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950/40 px-3 py-3">
+            <input
+              type="checkbox"
+              checked={rows[0]?.done ?? false}
+              onChange={(e) => onRow(0, { done: e.target.checked })}
+              className="h-5 w-5 accent-emerald-500"
+            />
+            <div>
+              <p className="text-sm font-semibold text-zinc-200">Completado</p>
+              <p className="text-xs text-zinc-500">Marcá cuando lo hagas</p>
+            </div>
+          </label>
         </div>
       ) : (
         <>
