@@ -301,19 +301,18 @@ export default async function ProgramasCatalogoPage() {
 
       {nuevos.length > 0 ? (
         <section className="flex flex-col gap-3">
-          <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">
-            Nuevos programas
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">Nuevos programas</h2>
+            <span className="text-xs text-zinc-500">{nuevos.length} programas</span>
+          </div>
+          <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2 snap-x snap-mandatory">
             {nuevos.map((p) => {
               const esMio = miProgramaIds.has(p.id);
               return (
                 <div
                   key={p.id}
-                  className={`group flex flex-col overflow-hidden rounded-2xl border transition ${
-                    esMio
-                      ? "border-emerald-800/70 bg-emerald-950/20"
-                      : "border-zinc-800 bg-zinc-900/40 hover:border-zinc-600"
+                  className={`group flex w-64 shrink-0 snap-start flex-col overflow-hidden rounded-2xl border transition sm:w-72 ${
+                    esMio ? "border-emerald-800/70 bg-emerald-950/20" : "border-zinc-800 bg-zinc-900/40 hover:border-zinc-600"
                   }`}
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
@@ -321,28 +320,26 @@ export default async function ProgramasCatalogoPage() {
                       <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
-                        <span className="text-xs font-semibold tracking-[0.3em] text-zinc-600 uppercase">ATLETIX</span>
+                        <span className="text-[10px] font-semibold tracking-[0.3em] text-zinc-600 uppercase">ATLETIX</span>
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/30 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-4">
-                      <h3 className="text-lg font-extrabold leading-tight text-white drop-shadow">{p.nombre}</h3>
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/25 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-3">
+                      <h3 className="line-clamp-2 text-sm font-extrabold leading-tight text-white drop-shadow">{p.nombre}</h3>
                     </div>
                     {PROXIMAMENTE_IDS.has(p.id) ? (
-                      <span className="absolute right-3 top-3 rounded-full bg-amber-950/90 px-3 py-1 text-xs font-semibold text-amber-300 backdrop-blur-sm">Próximamente</span>
+                      <span className="absolute right-2 top-2 rounded-full bg-amber-950/90 px-2.5 py-1 text-[11px] font-semibold text-amber-300 backdrop-blur-sm">Próximamente</span>
                     ) : null}
                   </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex flex-wrap gap-2 text-xs">
-                      <span className="rounded-full bg-white px-3 py-1 font-bold text-zinc-950">{p.nivel ?? "—"}</span>
-                      <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">{p.duracion_semanas ?? "?"} semanas</span>
-                      {esMio ? <span className="rounded-full bg-emerald-950 px-3 py-1 font-semibold text-emerald-300">Ya estás inscripto</span> : null}
+                  <div className="flex flex-1 flex-col p-3">
+                    <div className="flex flex-wrap gap-1.5 text-[11px]">
+                      <span className="rounded-full bg-white px-2.5 py-1 font-bold text-zinc-950">{p.nivel ?? "—"}</span>
+                      <span className="rounded-full border border-zinc-700 px-2.5 py-1 text-zinc-300">{p.duracion_semanas ?? "?"} sem</span>
+                      {esMio ? <span className="rounded-full bg-emerald-950 px-2.5 py-1 font-semibold text-emerald-300">Inscripto</span> : null}
                     </div>
-                    {p.objetivo ? <p className="mt-3 text-sm text-zinc-400">{p.objetivo}</p> : null}
-                    {p.descripcion ? <p className="mt-1 line-clamp-2 text-sm text-zinc-500">{p.descripcion}</p> : null}
-                    <div className="mt-4 flex justify-end">
+                    <div className="mt-3 flex justify-end">
                       {PROXIMAMENTE_IDS.has(p.id) ? (
-                        <span className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-400">Próximamente</span>
+                        <span className="rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-semibold text-zinc-400">Próximamente</span>
                       ) : (
                         <EnrollButton programId={p.id} isCurrent={esMio} />
                       )}
