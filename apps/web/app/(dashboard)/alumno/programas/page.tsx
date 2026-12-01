@@ -6,6 +6,7 @@ import { EnrollButton } from "./enroll-button";
 export const dynamic = "force-dynamic";
 
 const ORDER = ["general", "planche", "front_lever", "power_free"] as const;
+const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
 
 type Program = {
   id: string;
@@ -50,9 +51,16 @@ export default async function ProgramasCatalogoPage() {
 
   const listAll = (programs ?? []) as Program[];
   const misProgramas = (mine ?? []) as Program[];
+  const esUsuarioSinEntrenador = !trainerId;
 
-  const list = listAll.filter((p) => !(p.nombre in FAMILIA_ASESORIAS));
-  const listAsesorias = listAll.filter((p) => p.nombre in FAMILIA_ASESORIAS);
+  const list = listAll.filter((p) => {
+    if (p.nombre in FAMILIA_ASESORIAS) return false;
+    if (esUsuarioSinEntrenador) return p.id === CALISTENIA_DESDE_0_ID;
+    return true;
+  });
+  const listAsesorias = esUsuarioSinEntrenador
+    ? []
+    : listAll.filter((p) => p.nombre in FAMILIA_ASESORIAS);
 
   let miProgramaIds = new Set<string>();
   if (athlete) {

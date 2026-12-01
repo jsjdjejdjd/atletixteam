@@ -15,7 +15,41 @@ export default async function AlumnoPage() {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  const athlete = athleteRes.data;
+  let athlete = athleteRes.data;
+  const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
+
+  // Auto-asignar CALISTENIA DESDE 0 a usuarios sin entrenador (no son alumnos de un coach)
+  if (athlete && !athlete.entrenador_id) {
+    const { data: existing } = await supabase
+      .from("athlete_programs")
+      .select("id")
+      .eq("athlete_id", athlete.id)
+      .eq("program_id", CALISTENIA_DESDE_0_ID)
+      .eq("estado", "activo")
+      .maybeSingle();
+    if (!existing) {
+      await supabase.from("athlete_programs").insert({
+        athlete_id: athlete.id,
+        program_id: CALISTENIA_DESDE_0_ID,
+        estado: "activo",
+      });
+    }
+  } else if (!athlete) {
+    // Crear athlete y asignar programa inicial para usuarios nuevos sin coach
+    const { data: created } = await supabase
+      .from("athletes")
+      .insert({ user_id: user.id, entrenador_id: null, estado: "activo" })
+      .select("*")
+      .maybeSingle();
+    if (created) {
+      athlete = created;
+      await supabase.from("athlete_programs").insert({
+        athlete_id: created.id,
+        program_id: CALISTENIA_DESDE_0_ID,
+        estado: "activo",
+      });
+    }
+  }
 
   const [programRes, weekRes, draftRes] = await Promise.all([
     supabase
