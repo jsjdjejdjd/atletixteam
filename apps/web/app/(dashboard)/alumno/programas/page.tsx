@@ -8,9 +8,17 @@ export const dynamic = "force-dynamic";
 const ORDER = ["general", "planche", "front_lever", "power_free"] as const;
 const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
 const CALISTENIA_DESDE_CASA_ID = "e5a45fb4-c12e-4962-9515-7b28afb34f6d";
+const VERTICAL_PARADA_ID = "2e68aa8d-b7f3-4851-9ed9-8bfed9dd6870";
+const MUSCLE_UP_ID = "e0a3f50d-e175-4c53-8ff5-1a450ea5e063";
 const ACTIVACION_PROGRAM_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
 const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
-const PUBLIC_PROGRAM_IDS = new Set([CALISTENIA_DESDE_0_ID, CALISTENIA_DESDE_CASA_ID]);
+const PUBLIC_PROGRAM_IDS = new Set([
+  CALISTENIA_DESDE_0_ID,
+  CALISTENIA_DESDE_CASA_ID,
+  VERTICAL_PARADA_ID,
+  MUSCLE_UP_ID,
+]);
+const PROXIMAMENTE_IDS = new Set([VERTICAL_PARADA_ID, MUSCLE_UP_ID]);
 
 type Program = {
   id: string;
@@ -154,13 +162,24 @@ export default async function ProgramasCatalogoPage() {
                   <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">
                     {o.duracion_semanas ?? "?"} semanas
                   </span>
+                  {PROXIMAMENTE_IDS.has(o.id) ? (
+                    <span className="rounded-full bg-amber-950 px-3 py-1 font-semibold text-amber-300">
+                      Próximamente
+                    </span>
+                  ) : null}
                   {esMio ? (
                     <span className="rounded-full bg-emerald-950 px-3 py-1 font-semibold text-emerald-300">
                       Ya estás inscripto
                     </span>
                   ) : null}
                 </div>
-                <EnrollButton programId={o.id} isCurrent={esMio} />
+                {PROXIMAMENTE_IDS.has(o.id) ? (
+                  <span className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-400">
+                    Próximamente
+                  </span>
+                ) : (
+                  <EnrollButton programId={o.id} isCurrent={esMio} />
+                )}
               </div>
             );
           })}
@@ -235,12 +254,23 @@ export default async function ProgramasCatalogoPage() {
                     <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">
                       1 semana
                     </span>
+                    {PROXIMAMENTE_IDS.has(p.id) ? (
+                      <span className="rounded-full bg-amber-950 px-3 py-1 font-semibold text-amber-300">
+                        Próximamente
+                      </span>
+                    ) : null}
                   </div>
                   {p.objetivo ? (
                     <p className="mt-3 text-sm text-zinc-400">{p.objetivo}</p>
                   ) : null}
                   <div className="mt-4 flex justify-end">
-                    <EnrollButton programId={p.id} isCurrent={esMio} />
+                    {PROXIMAMENTE_IDS.has(p.id) ? (
+                      <span className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-400">
+                        Próximamente
+                      </span>
+                    ) : (
+                      <EnrollButton programId={p.id} isCurrent={esMio} />
+                    )}
                   </div>
                 </div>
               );
@@ -309,6 +339,11 @@ export default async function ProgramasCatalogoPage() {
                             <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">
                               {p.duracion_semanas ?? "?"} semanas
                             </span>
+                            {PROXIMAMENTE_IDS.has(p.id) ? (
+                              <span className="rounded-full bg-amber-950 px-3 py-1 font-semibold text-amber-300">
+                                Próximamente
+                              </span>
+                            ) : null}
                           </div>
                           {p.objetivo ? (
                             <p className="mt-3 text-sm text-zinc-400">{p.objetivo}</p>
@@ -319,7 +354,13 @@ export default async function ProgramasCatalogoPage() {
                             </p>
                           ) : null}
                           <div className="mt-4 flex justify-end">
-                            <EnrollButton programId={p.id} isCurrent={esMio} />
+                            {PROXIMAMENTE_IDS.has(p.id) ? (
+                              <span className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-400">
+                                Próximamente
+                              </span>
+                            ) : (
+                              <EnrollButton programId={p.id} isCurrent={esMio} />
+                            )}
                           </div>
                         </div>
                       );
