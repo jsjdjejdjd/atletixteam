@@ -14,6 +14,7 @@ type Program = {
   categoria: string | null;
   duracion_semanas: number | null;
   activo: boolean;
+  imagen_url?: string | null;
 };
 
 const ORDER = ["general", "power_free", "planche", "front_lever"];
@@ -21,11 +22,19 @@ const ORDER = ["general", "power_free", "planche", "front_lever"];
 export default async function ProgramasPage() {
   const { supabase, user } = await requireProfile();
 
-  const { data: programs } = await supabase
+  let { data: programs, error } = await supabase
     .from("programs")
-    .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, activo")
+    .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, activo, imagen_url")
     .eq("entrenador_id", user.id)
     .order("created_at", { ascending: false });
+  if (error) {
+    const fb = await supabase
+      .from("programs")
+      .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, activo")
+      .eq("entrenador_id", user.id)
+      .order("created_at", { ascending: false });
+    programs = fb.data as typeof programs;
+  }
 
   const list = (programs ?? []) as Program[];
   const listAsesorias = list.filter((p) => (p.categoria ?? "general") === "asesoria_online");
@@ -70,34 +79,43 @@ export default async function ProgramasPage() {
                   <Link
                     key={p.id}
                     href={`/entrenador/programas/${p.id}`}
-                    className="group rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 transition hover:border-zinc-600"
+                    className="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40 transition hover:border-zinc-600"
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <h2 className="text-lg font-bold">{p.nombre}</h2>
-                      <span
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
-                          p.activo
-                            ? "bg-emerald-950 text-emerald-300"
-                            : "bg-zinc-800 text-zinc-400"
-                        }`}
-                      >
-                        {p.activo ? "Activo" : "Inactivo"}
-                      </span>
+                    <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
+                      {p.imagen_url ? (
+                        <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
+                          <span className="text-xs font-semibold tracking-widest text-zinc-600 uppercase">ATLETIX</span>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <h2 className="text-lg font-bold leading-tight text-white">{p.nombre}</h2>
+                          <span
+                            className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${
+                              p.activo ? "bg-emerald-950/90 text-emerald-300" : "bg-zinc-800/90 text-zinc-300"
+                            }`}
+                          >
+                            {p.activo ? "Activo" : "Inactivo"}
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-sm text-zinc-500">
-                      {p.objetivo ?? "Objetivo por definir"}
-                    </p>
-                    <div className="mt-4 flex gap-2 text-xs">
-                      <span className="rounded-full bg-white px-3 py-1 font-bold text-zinc-950">
-                        {p.nivel ?? "—"}
-                      </span>
-                      <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">
-                        {p.duracion_semanas ?? "?"} semanas
-                      </span>
+                    <div className="p-5">
+                      <p className="line-clamp-2 text-sm text-zinc-400">
+                        {p.objetivo ?? "Objetivo por definir"}
+                      </p>
+                      <div className="mt-3 flex gap-2 text-xs">
+                        <span className="rounded-full bg-white px-3 py-1 font-bold text-zinc-950">
+                          {p.nivel ?? "—"}
+                        </span>
+                        <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">
+                          {p.duracion_semanas ?? "?"} semanas
+                        </span>
+                      </div>
                     </div>
-                    <p className="mt-4 text-xs font-medium text-zinc-500 transition group-hover:text-zinc-300">
-                      Ver programa →
-                    </p>
                   </Link>
                 ))}
               </div>
@@ -115,34 +133,33 @@ export default async function ProgramasPage() {
                 <Link
                   key={p.id}
                   href={`/entrenador/programas/${p.id}`}
-                  className="group rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 transition hover:border-zinc-600"
+                  className="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40 transition hover:border-zinc-600"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-lg font-bold">{p.nombre}</h2>
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-medium ${
-                        p.activo
-                          ? "bg-emerald-950 text-emerald-300"
-                          : "bg-zinc-800 text-zinc-400"
-                      }`}
-                    >
-                      {p.activo ? "Activo" : "Inactivo"}
-                    </span>
+                  <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
+                    {p.imagen_url ? (
+                      <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
+                        <span className="text-xs font-semibold tracking-widest text-zinc-600 uppercase">ATLETIX</span>
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <h2 className="text-lg font-bold leading-tight text-white">{p.nombre}</h2>
+                        <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${p.activo ? "bg-emerald-950/90 text-emerald-300" : "bg-zinc-800/90 text-zinc-300"}`}>
+                          {p.activo ? "Activo" : "Inactivo"}
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <p className="mt-1 line-clamp-2 text-sm text-zinc-500">
-                    {p.objetivo ?? "Objetivo por definir"}
-                  </p>
-                  <div className="mt-4 flex gap-2 text-xs">
-                    <span className="rounded-full bg-white px-3 py-1 font-bold text-zinc-950">
-                      {p.descripcion ?? p.nivel ?? "—"}
-                    </span>
-                    <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">
-                      {p.duracion_semanas ?? "?"} semanas
-                    </span>
+                  <div className="p-5">
+                    <p className="line-clamp-2 text-sm text-zinc-400">{p.objetivo ?? "Objetivo por definir"}</p>
+                    <div className="mt-3 flex gap-2 text-xs">
+                      <span className="rounded-full bg-white px-3 py-1 font-bold text-zinc-950">{p.descripcion ?? p.nivel ?? "—"}</span>
+                      <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">{p.duracion_semanas ?? "?"} semanas</span>
+                    </div>
                   </div>
-                  <p className="mt-4 text-xs font-medium text-zinc-500 transition group-hover:text-zinc-300">
-                    Ver programa →
-                  </p>
                 </Link>
               ))}
             </div>

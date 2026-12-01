@@ -12,11 +12,19 @@ export default async function EditarProgramaPage({
   const { id } = await params;
   const { supabase } = await requireProfile();
 
-  const { data: program } = await supabase
+  let { data: program } = await supabase
     .from("programs")
-    .select("id, nombre, objetivo, nivel, duracion_semanas, descripcion, categoria")
+    .select("id, nombre, objetivo, nivel, duracion_semanas, descripcion, categoria, imagen_url")
     .eq("id", id)
     .single();
+  if (!program) {
+    const fb = await supabase
+      .from("programs")
+      .select("id, nombre, objetivo, nivel, duracion_semanas, descripcion, categoria")
+      .eq("id", id)
+      .single();
+    program = fb.data as typeof program;
+  }
 
   if (!program) {
     return <p className="text-zinc-500">Programa no encontrado.</p>;
@@ -50,6 +58,7 @@ export default async function EditarProgramaPage({
           duracion_semanas: program.duracion_semanas?.toString() ?? "",
           descripcion: program.descripcion ?? "",
           categoria: program.categoria ?? "general",
+          imagen_url: (program as { imagen_url?: string | null }).imagen_url ?? "",
         }}
       />
     </div>

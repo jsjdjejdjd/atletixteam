@@ -15,11 +15,17 @@ export default async function ProgramaPage({
   const { id } = await params;
   const { supabase } = await requireProfile();
 
-  const { data: program } = await supabase
+  const selectFields = "id, nombre, objetivo, nivel, categoria, duracion_semanas, descripcion, imagen_url";
+  const selectFallback = "id, nombre, objetivo, nivel, categoria, duracion_semanas, descripcion";
+  let { data: program } = await supabase
     .from("programs")
-    .select("id, nombre, objetivo, nivel, categoria, duracion_semanas, descripcion")
+    .select(selectFields)
     .eq("id", id)
     .single();
+  if (!program) {
+    const fb = await supabase.from("programs").select(selectFallback).eq("id", id).single();
+    program = fb.data as typeof program;
+  }
 
   if (!program) {
     return <p className="text-zinc-500">Programa no encontrado.</p>;
@@ -52,8 +58,8 @@ export default async function ProgramaPage({
 
   return (
     <div className="flex flex-col gap-8">
-      <section className="flex items-start justify-between gap-4">
-        <div>
+      <section className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex-1">
           <div className="flex items-center gap-2 text-sm text-zinc-500">
             <Link href="/entrenador/programas" className="hover:text-zinc-300">
               Programas
@@ -100,6 +106,20 @@ export default async function ProgramaPage({
           </p>
         </div>
       </section>
+
+      <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40">
+        {(program as { imagen_url?: string | null }).imagen_url ? (
+          <img
+            src={(program as { imagen_url?: string | null }).imagen_url!}
+            alt={`Portada de ${program.nombre}`}
+            className="aspect-video w-full max-h-80 object-cover"
+          />
+        ) : (
+          <div className="flex aspect-video max-h-80 w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/30 text-sm text-zinc-500">
+            Sin imagen de portada — podés agregarla desde Editar
+          </div>
+        )}
+      </div>
 
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/30 px-6 py-4 text-sm text-zinc-400">
         <p className="font-bold text-zinc-300">Cómo cargar ejercicio:</p>
