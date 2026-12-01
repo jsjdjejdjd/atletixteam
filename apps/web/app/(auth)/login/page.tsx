@@ -40,36 +40,10 @@ export default function LoginPage() {
     router.refresh();
   }
 
-  async function handleGoogle() {
-    setError(null);
-    setLoading(true);
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=/alumno`,
-      },
-    });
-    if (error) {
-      setError("No se pudo iniciar sesión con Google.");
-      setLoading(false);
-    }
-  }
+
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <button
-        type="button"
-        onClick={handleGoogle}
-        disabled={loading}
-        className="rounded-lg border border-zinc-700 bg-zinc-900 py-3 text-sm font-semibold text-zinc-100 transition hover:border-zinc-500 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        Continuar con Google
-      </button>
-      <div className="flex items-center gap-3 text-xs text-zinc-500">
-        <div className="h-px flex-1 bg-zinc-800" />
-        <span>o</span>
-        <div className="h-px flex-1 bg-zinc-800" />
-      </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="email" className="text-sm font-medium text-zinc-300">
           Email
