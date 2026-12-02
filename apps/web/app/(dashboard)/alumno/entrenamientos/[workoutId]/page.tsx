@@ -38,7 +38,6 @@ export default async function EntrenamientoAlumnoPage({
 }: {
   params: Promise<{ workoutId: string }>;
 }) {
-  try {
   const { workoutId } = await params;
   const { supabase, user } = await requireProfile();
 
@@ -70,7 +69,7 @@ export default async function EntrenamientoAlumnoPage({
 
   let workout = workoutRes.data as any;
   // Fallback: workouts de programas activos/publicos pueden no estar asignados via athlete_programs.
-  if (!workout) {
+  if (!workout && process.env.SUPABASE_SERVICE_ROLE_KEY) {
     const admin = createAdminClient();
     const adminWorkout = await admin
       .from("workouts")
