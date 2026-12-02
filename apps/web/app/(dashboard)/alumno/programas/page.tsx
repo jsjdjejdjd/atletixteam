@@ -10,6 +10,7 @@ const ORDER = ["general", "planche", "front_lever", "power_free"] as const;
 const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
 const CALISTENIA_DESDE_CASA_ID = "e5a45fb4-c12e-4962-9515-7b28afb34f6d";
 const ACTIVACION_CALENTAMIENTO_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
+const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
 const VERTICAL_PARADA_ID = "2e68aa8d-b7f3-4851-9ed9-8bfed9dd6870";
 const MUSCLE_UP_ID = "e0a3f50d-e175-4c53-8ff5-1a450ea5e063";
 const BACK_LEVER_ID = "25ce2bab-5c1e-4651-886b-f415e9bd6b1e";
@@ -281,6 +282,24 @@ export default async function ProgramasCatalogoPage() {
         <LinkButton href="/alumno/programas/nuevo" variant="primary">
           + Crear mi programa
         </LinkButton>
+      </section>
+
+      <section className="rounded-2xl border border-amber-800/60 bg-amber-950/20 p-6">
+        <p className="text-xs font-bold tracking-[0.25em] text-amber-400 uppercase">
+          Antes de entrenar
+        </p>
+        <h2 className="mt-2 text-2xl font-extrabold tracking-tight">
+          Activación / Calentamiento
+        </h2>
+        <p className="mt-2 max-w-xl text-sm text-amber-100/80">
+          Hacé esta rutina antes de empezar cualquier sesión. 1 serie por ejercicio, con video.
+        </p>
+        <a
+          href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`}
+          className="mt-4 inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+        >
+          Ver activación →
+        </a>
       </section>
 
       {nuevos.length > 0 ? (
