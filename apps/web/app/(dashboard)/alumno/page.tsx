@@ -17,7 +17,6 @@ export default async function AlumnoPage() {
 
   let athlete = athleteRes.data;
   const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
-  const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
 
   // Auto-asignar CALISTENIA DESDE 0 a usuarios sin entrenador (no son alumnos de un coach)
   if (athlete && !athlete.entrenador_id) {
@@ -168,24 +167,6 @@ export default async function AlumnoPage() {
           </a>
         </section>
       ) : null}
-
-      <section className="rounded-2xl border border-amber-800/60 bg-amber-950/20 p-6">
-        <p className="text-xs font-bold tracking-[0.25em] text-amber-400 uppercase">
-          Antes de entrenar
-        </p>
-        <h2 className="mt-2 text-2xl font-extrabold tracking-tight">
-          Activación / Calentamiento
-        </h2>
-        <p className="mt-2 max-w-xl text-sm text-amber-100/80">
-          Rutina general para activar y calentar el cuerpo antes de cualquier sesión.
-        </p>
-        <a
-          href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`}
-          className="mt-4 inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
-        >
-          Ver activación →
-        </a>
-      </section>
 
       {programs.length > 0 ? (
         <section className="flex flex-col gap-4">

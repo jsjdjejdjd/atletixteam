@@ -15,8 +15,6 @@ const BACK_LEVER_ID = "25ce2bab-5c1e-4651-886b-f415e9bd6b1e";
 const FRONT_LEVER_ID = "ac292bb3-3053-4b0a-827c-4c0e647675bd";
 const PLANCHA_ID = "7464b7da-0d56-446f-a7d0-333ad639de33";
 const HIPERTROFIA_PUBLIC_ID = "5da91d6a-7e74-4c6b-a6bf-77f9613cc99d";
-const ACTIVACION_PROGRAM_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
-const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
 const NUEVOS_PROGRAM_IDS = [
   CALISTENIA_DESDE_0_ID,
   CALISTENIA_DESDE_CASA_ID,
@@ -130,9 +128,7 @@ export default async function ProgramasCatalogoPage() {
   const misProgramas = (mine ?? []) as Program[];
   const esUsuarioSinEntrenador = !trainerId;
 
-  const activacionProgram = listAll.find((p) => p.id === ACTIVACION_PROGRAM_ID) ?? null;
   const list = listAll.filter((p) => {
-    if (p.id === ACTIVACION_PROGRAM_ID) return false;
     if (p.nombre in FAMILIA_ASESORIAS) return false;
     if (esUsuarioSinEntrenador) return PUBLIC_PROGRAM_IDS.has(p.id);
     return true;
@@ -143,7 +139,7 @@ export default async function ProgramasCatalogoPage() {
   const listSinNuevos = list.filter((p) => !NUEVOS_PROGRAM_ID_SET.has(p.id));
   const listAsesorias = esUsuarioSinEntrenador
     ? []
-    : listAll.filter((p) => p.nombre in FAMILIA_ASESORIAS && p.id !== ACTIVACION_PROGRAM_ID);
+    : listAll.filter((p) => p.nombre in FAMILIA_ASESORIAS);
 
   let miProgramaIds = new Set<string>();
   if (athlete) {
@@ -283,24 +279,6 @@ export default async function ProgramasCatalogoPage() {
         </LinkButton>
       </section>
 
-      <section className="rounded-2xl border border-amber-800/60 bg-amber-950/20 p-6">
-        <p className="text-xs font-bold tracking-[0.25em] text-amber-400 uppercase">
-          Para todos
-        </p>
-        <h2 className="mt-2 text-2xl font-extrabold tracking-tight">
-          Activación / Calentamiento
-        </h2>
-        <p className="mt-2 max-w-xl text-sm text-amber-100/80">
-          Rutina general para activar y calentar el cuerpo antes de cualquier entrenamiento o programa.
-        </p>
-        <a
-          href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`}
-          className="mt-4 inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
-        >
-          Ver activación →
-        </a>
-      </section>
-
       {nuevos.length > 0 ? (
         <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
@@ -420,7 +398,7 @@ export default async function ProgramasCatalogoPage() {
       {nuevos.length === 0 && grupos.length === 0 && familiasAsesorias.length === 0 ? (
         <EmptyState
           title="No hay programas disponibles por ahora"
-          description="Pronto vas a ver programas abiertos para entrenar. Mientras tanto, podés explorar la activación o crear tu propio programa."
+          description="Pronto vas a ver programas abiertos para entrenar. Mientras tanto, podés crear tu propio programa."
         />
       ) : (
         <div className="flex flex-col gap-8">

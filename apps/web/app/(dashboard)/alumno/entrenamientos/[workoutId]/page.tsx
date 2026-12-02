@@ -224,14 +224,12 @@ export default async function EntrenamientoAlumnoPage({
     };
   });
 
-  const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
   const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
   const CALISTENIA_DESDE_CASA_ID = "e5a45fb4-c12e-4962-9515-7b28afb34f6d";
   const weekRel = (workout as { week?: { program_id?: string } | { program_id?: string }[] | null }).week;
   const programId = Array.isArray(weekRel) ? weekRel[0]?.program_id : weekRel?.program_id;
   const allowVideoUpload =
     programId === CALISTENIA_DESDE_0_ID || programId === CALISTENIA_DESDE_CASA_ID;
-  const activationMode = workoutId === ACTIVACION_WORKOUT_ID;
 
   return (
     <div className="flex flex-col gap-8">
@@ -246,32 +244,17 @@ export default async function EntrenamientoAlumnoPage({
         <h1 className="mt-2 text-3xl font-black tracking-tight">
           {workout.nombre}
         </h1>
-        {workout.dia && workoutId !== ACTIVACION_WORKOUT_ID ? (
+        {workout.dia ? (
           <p className="mt-1 text-sm text-zinc-400">Día {workout.dia}</p>
         ) : null}
       </section>
-
-      {workoutId !== ACTIVACION_WORKOUT_ID ? (
-        <div className="rounded-2xl border border-amber-800/60 bg-amber-950/20 p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold tracking-[0.2em] text-amber-400 uppercase">Antes de empezar</p>
-            <p className="text-sm text-amber-100/80">Hacé la activación/calentamiento antes de esta sesión.</p>
-          </div>
-          <Link
-            href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`}
-            className="rounded-lg bg-white px-4 py-2 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
-          >
-            Ir a Activación / Calentamiento
-          </Link>
-        </div>
-      ) : null}
 
       <LiveWorkout
         workoutId={workoutId}
         workoutName={workout.nombre}
         athleteId={user.id}
         exercises={exercises}
-        canEdit={!activationMode}
+        canEdit
         esCombo={Boolean((workout as { es_combo?: boolean }).es_combo)}
         draft={draft}
         library={
@@ -282,7 +265,6 @@ export default async function EntrenamientoAlumnoPage({
           }[]
         }
         allowVideoUpload={allowVideoUpload}
-        activationMode={activationMode}
       />
     </div>
   );
