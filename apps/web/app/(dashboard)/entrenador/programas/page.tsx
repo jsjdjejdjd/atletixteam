@@ -19,19 +19,21 @@ type Program = {
 
 const ORDER = ["general", "power_free", "planche", "front_lever"];
 
+const ACTIVACION_CALENTAMIENTO_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
+
 export default async function ProgramasPage() {
   const { supabase, user } = await requireProfile();
 
   let { data: programs, error } = await supabase
     .from("programs")
     .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, activo, imagen_url")
-    .eq("entrenador_id", user.id)
+    .or(`entrenador_id.eq.${user.id},id.eq.${ACTIVACION_CALENTAMIENTO_ID}`)
     .order("created_at", { ascending: false });
   if (error) {
     const fb = await supabase
       .from("programs")
       .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, activo")
-      .eq("entrenador_id", user.id)
+      .or(`entrenador_id.eq.${user.id},id.eq.${ACTIVACION_CALENTAMIENTO_ID}`)
       .order("created_at", { ascending: false });
     programs = fb.data as typeof programs;
   }

@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 const ORDER = ["general", "planche", "front_lever", "power_free"] as const;
 const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
 const CALISTENIA_DESDE_CASA_ID = "e5a45fb4-c12e-4962-9515-7b28afb34f6d";
+const ACTIVACION_CALENTAMIENTO_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
 const VERTICAL_PARADA_ID = "2e68aa8d-b7f3-4851-9ed9-8bfed9dd6870";
 const MUSCLE_UP_ID = "e0a3f50d-e175-4c53-8ff5-1a450ea5e063";
 const BACK_LEVER_ID = "25ce2bab-5c1e-4651-886b-f415e9bd6b1e";
@@ -29,6 +30,7 @@ const NUEVOS_PROGRAM_ID_SET = new Set(NUEVOS_PROGRAM_IDS);
 const PUBLIC_PROGRAM_IDS = new Set([
   CALISTENIA_DESDE_0_ID,
   CALISTENIA_DESDE_CASA_ID,
+  ACTIVACION_CALENTAMIENTO_ID,
   VERTICAL_PARADA_ID,
   MUSCLE_UP_ID,
   BACK_LEVER_ID,
