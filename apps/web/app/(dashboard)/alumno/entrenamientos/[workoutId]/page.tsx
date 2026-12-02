@@ -35,10 +35,13 @@ type Serie = {
 
 export default async function EntrenamientoAlumnoPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ workoutId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { workoutId } = await params;
+  const [{ workoutId }, sp] = await Promise.all([params, searchParams]);
+  const initialPickerOpen = sp?.agregar === "1";
   const { supabase, user } = await requireProfile();
 
   const hoy = new Date().toISOString().slice(0, 10);
@@ -56,7 +59,7 @@ export default async function EntrenamientoAlumnoPage({
       .order("orden", { ascending: true }),
     supabase
       .from("exercises")
-      .select("id, nombre, video_url")
+      .select("id, nombre, categoria, video_url")
       .order("nombre", { ascending: true }),
     // No depende de nada de arriba, por eso viaja en la misma tanda.
     supabase
@@ -278,11 +281,13 @@ export default async function EntrenamientoAlumnoPage({
           (libRes.data ?? []) as {
             id: string;
             nombre: string;
+            categoria: string | null;
             video_url: string | null;
           }[]
         }
         allowVideoUpload={allowVideoUpload}
         activationMode={activationMode}
+        initialPickerOpen={initialPickerOpen}
       />
     </div>
   );

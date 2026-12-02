@@ -188,13 +188,30 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
                               </span>
                             </Link>
                             {editable ? (
-                              <Link
-                                href={`/alumno/programa/sesiones/${s.id}`}
-                                className="mt-1.5 inline-flex w-fit rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white"
-                              >
-                                Editar sesión · armar rutina
-                              </Link>
-                            ) : null}
+                              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                                <Link
+                                  href={`/alumno/entrenamientos/${s.id}?agregar=1`}
+                                  className="inline-flex w-fit rounded-lg border border-emerald-800/70 px-3 py-1.5 text-xs font-medium text-emerald-200 transition hover:border-emerald-500 hover:text-emerald-100"
+                                >
+                                  + Agregar ejercicio
+                                </Link>
+                                <Link
+                                  href={`/alumno/programa/sesiones/${s.id}`}
+                                  className="inline-flex w-fit rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white"
+                                >
+                                  Editar sesión · armar rutina
+                                </Link>
+                              </div>
+                            ) : (
+                              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                                <Link
+                                  href={`/alumno/entrenamientos/${s.id}?agregar=1`}
+                                  className="inline-flex w-fit rounded-lg border border-emerald-800/70 px-3 py-1.5 text-xs font-medium text-emerald-200 transition hover:border-emerald-500 hover:text-emerald-100"
+                                >
+                                  + Agregar ejercicio
+                                </Link>
+                              </div>
+                            )}
                           </li>
                         ))}
                       </ul>

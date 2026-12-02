@@ -7,6 +7,10 @@ import { Button, Field, TextInput } from "@/components/ui";
 import { NuevoEjercicioForm } from "@/components/nuevo-ejercicio-form";
 import { YouTubeThumb } from "@/components/youtube-thumb";
 import {
+  CATEGORIAS_BIBLIOTECA_ESPECIALES,
+  ordenarCategoriasBiblioteca,
+} from "@/lib/levels";
+import {
   iniciarCronometroNotificacion,
   detenerCronometroNotificacion,
 } from "@/lib/rest-notifications";
@@ -174,6 +178,7 @@ export function LiveWorkout({
   library = [],
   allowVideoUpload = false,
   activationMode = false,
+  initialPickerOpen = false,
 }: {
   workoutId: string;
   workoutName: string;
@@ -182,9 +187,15 @@ export function LiveWorkout({
   canEdit?: boolean;
   esCombo?: boolean;
   draft?: Draft | null;
-  library?: { id: string; nombre: string; video_url: string | null }[];
+  library?: {
+    id: string;
+    nombre: string;
+    categoria: string | null;
+    video_url: string | null;
+  }[];
   allowVideoUpload?: boolean;
   activationMode?: boolean;
+  initialPickerOpen?: boolean;
 }) {
   const router = useRouter();
   const supabase = createClient();
@@ -203,9 +214,17 @@ export function LiveWorkout({
   const finishedRef = useRef(false);
 
   const [items, setItems] = useState<Exercise[]>(exercises);
-  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(initialPickerOpen);
   const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
   const [createOpen, setCreateOpen] = useState(false);
+  const pickerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (initialPickerOpen) {
+      pickerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [initialPickerOpen]);
 
   useEffect(() => {
     const onFocusIn = () => {
@@ -368,11 +387,26 @@ export function LiveWorkout({
     });
   }
 
+  const categories = useMemo(() => {
+    const set = new Set<string>(CATEGORIAS_BIBLIOTECA_ESPECIALES);
+    for (const l of library) {
+      if (l.categoria && l.categoria.trim()) set.add(l.categoria.trim());
+    }
+    return ordenarCategoriasBiblioteca(Array.from(set));
+  }, [library]);
+
+  const hasFilter = categoryFilter !== "" || search.trim().length > 0;
+
   const filteredLibrary = useMemo(() => {
+    // Sin categoría ni búsqueda no mostramos la biblioteca completa.
+    if (!hasFilter) return [];
     const q = search.trim().toLowerCase();
-    if (!q) return library;
-    return library.filter((l) => l.nombre.toLowerCase().includes(q));
-  }, [library, search]);
+    return library.filter((l) => {
+      const matchesName = !q || l.nombre.toLowerCase().includes(q);
+      const matchesCat = !categoryFilter || (l.categoria ?? "") === categoryFilter;
+      return matchesName && matchesCat;
+    });
+  }, [library, search, categoryFilter, hasFilter]);
 
   async function addExercise(lib: {
     id: string;
@@ -433,6 +467,7 @@ export function LiveWorkout({
       },
     }));
     setSearch("");
+    setCategoryFilter("");
     setPickerOpen(false);
   }
 
@@ -859,6 +894,7 @@ export function LiveWorkout({
                   onClick={() => {
                     setPickerOpen((v) => !v);
                     setSearch("");
+                    setCategoryFilter("");
                   }}
                 >
                   {pickerOpen ? "Cerrar" : "+ Agregar ejercicio"}
@@ -883,40 +919,62 @@ export function LiveWorkout({
             />
           ) : null}
           {pickerOpen ? (
-            <div>
-              <TextInput
-                autoFocus
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Buscar en la biblioteca…"
-              />
-              <ul className="mt-3 flex max-h-72 flex-col gap-1 overflow-y-auto">
-                {filteredLibrary.length === 0 ? (
-                  <li className="px-2 py-3 text-sm text-zinc-600">
-                    No se encontraron ejercicios. Podés crear uno nuevo con el
-                    botón “+ Crear ejercicio que no existe”.
-                  </li>
-                ) : (
-                  filteredLibrary.map((l) => {
-                    const yaEsta = items.some((i) => i.exercise_id === l.id);
-                    return (
-                      <li key={l.id}>
-                        <button
-                          type="button"
-                          disabled={yaEsta}
-                          onClick={() => addExercise(l)}
-                          className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-zinc-900 disabled:opacity-40"
-                        >
-                          <span className="font-medium">{l.nombre}</span>
-                          {yaEsta ? (
-                            <span className="text-xs text-zinc-500">ya está</span>
-                          ) : null}
-                        </button>
-                      </li>
-                    );
-                  })
-                )}
-              </ul>
+            <div ref={pickerRef}>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <select
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 outline-none transition focus:border-zinc-500 sm:max-w-[240px]"
+                >
+                  <option value="">Elegí una categoría</option>
+                  {categories.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+                <TextInput
+                  autoFocus
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="O buscá por nombre…"
+                />
+              </div>
+              {!hasFilter ? (
+                <p className="mt-3 rounded-lg border border-dashed border-zinc-800 px-3 py-4 text-sm text-zinc-500">
+                  Elegí una categoría (Power Free, Calistenia en casa,
+                  Hipertrofia, Empuje, Tirón…) o escribí un nombre para ver
+                  ejercicios.
+                </p>
+              ) : (
+                <ul className="mt-3 flex max-h-72 flex-col gap-1 overflow-y-auto">
+                  {filteredLibrary.length === 0 ? (
+                    <li className="px-2 py-3 text-sm text-zinc-600">
+                      No se encontraron ejercicios con esos filtros. Podés crear
+                      uno nuevo con el botón “+ Crear ejercicio que no existe”.
+                    </li>
+                  ) : (
+                    filteredLibrary.map((l) => {
+                      const yaEsta = items.some((i) => i.exercise_id === l.id);
+                      return (
+                        <li key={l.id}>
+                          <button
+                            type="button"
+                            disabled={yaEsta}
+                            onClick={() => addExercise(l)}
+                            className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-zinc-900 disabled:opacity-40"
+                          >
+                            <span className="font-medium">{l.nombre}</span>
+                            {yaEsta ? (
+                              <span className="text-xs text-zinc-500">ya está</span>
+                            ) : null}
+                          </button>
+                        </li>
+                      );
+                    })
+                  )}
+                </ul>
+              )}
             </div>
           ) : null}
         </div>

@@ -6,6 +6,10 @@ import { createClient } from "@/lib/supabase/client";
 import { Button, TextInput } from "@/components/ui";
 import { NuevoEjercicioForm } from "@/components/nuevo-ejercicio-form";
 import { YouTubeThumb } from "@/components/youtube-thumb";
+import {
+  CATEGORIAS_BIBLIOTECA_ESPECIALES,
+  ordenarCategoriasBiblioteca,
+} from "@/lib/levels";
 
 type Row = {
   id: string;
@@ -41,26 +45,30 @@ export function SesionEditor({
 
   const [pickerOpen, setPickerOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [categoryFilter, setCategoryFilter] = useState<string>("");
   const [createOpen, setCreateOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const categories = useMemo(() => {
-    const set = new Set<string>();
+    const set = new Set<string>(CATEGORIAS_BIBLIOTECA_ESPECIALES);
     for (const e of library) {
       if (e.categoria && e.categoria.trim()) set.add(e.categoria.trim());
     }
-    return Array.from(set).sort((a, b) => a.localeCompare(b, "es"));
+    return ordenarCategoriasBiblioteca(Array.from(set));
   }, [library]);
 
+  const hasFilter = categoryFilter !== "" || search.trim().length > 0;
+
   const filtered = useMemo(() => {
+    // Sin categoría ni búsqueda no mostramos nada: la biblioteca es muy grande.
+    if (!hasFilter) return [];
     const q = search.trim().toLowerCase();
     return library.filter((e) => {
       const matchesName = !q || e.nombre.toLowerCase().includes(q);
-      const matchesCat = categoryFilter === "all" || (e.categoria ?? "") === categoryFilter;
+      const matchesCat = !categoryFilter || (e.categoria ?? "") === categoryFilter;
       return matchesName && matchesCat;
     });
-  }, [library, search, categoryFilter]);
+  }, [library, search, categoryFilter, hasFilter]);
 
   const nextOrder = Math.max(0, ...rows.map((r) => r.orden)) + 1;
 
@@ -78,6 +86,7 @@ export function SesionEditor({
       return;
     }
     setSearch("");
+    setCategoryFilter("");
     setPickerOpen(false);
     router.refresh();
   }
@@ -223,9 +232,9 @@ export function SesionEditor({
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 outline-none transition focus:border-zinc-500 sm:max-w-[220px]"
+                className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 outline-none transition focus:border-zinc-500 sm:max-w-[240px]"
               >
-                <option value="all">Todas las categorías</option>
+                <option value="">Elegí una categoría</option>
                 {categories.map((c) => (
                   <option key={c} value={c}>{c}</option>
                 ))}
@@ -234,20 +243,28 @@ export function SesionEditor({
                 autoFocus
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Buscar ejercicio..."
+                placeholder="O buscá por nombre..."
                 className="w-full"
               />
               <Button
                 type="button"
                 variant="secondary"
-                onClick={() => { setPickerOpen(false); setSearch(""); setCategoryFilter("all"); }}
+                onClick={() => { setPickerOpen(false); setSearch(""); setCategoryFilter(""); }}
               >
                 Cerrar
               </Button>
             </div>
-            <p className="mt-2 text-xs text-zinc-500">{filtered.length} ejercicio{filtered.length === 1 ? "" : "s"}</p>
+            {!hasFilter ? (
+              <p className="mt-3 rounded-lg border border-dashed border-zinc-800 px-3 py-4 text-sm text-zinc-500">
+                Elegí una categoría (Power Free, Calistenia en casa, Hipertrofia,
+                Empuje, Tirón…) o escribí un nombre para ver ejercicios. Así no
+                tenés que recorrer toda la biblioteca.
+              </p>
+            ) : (
+              <p className="mt-2 text-xs text-zinc-500">{filtered.length} ejercicio{filtered.length === 1 ? "" : "s"}</p>
+            )}
             <ul className="mt-2 flex max-h-80 flex-col gap-1 overflow-y-auto">
-              {filtered.length === 0 ? (
+              {!hasFilter ? null : filtered.length === 0 ? (
                 <li className="px-2 py-3 text-sm text-zinc-600">
                   No se encontraron ejercicios. Podés crear uno nuevo con el
                   botón de arriba.

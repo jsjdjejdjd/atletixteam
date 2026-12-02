@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { DISCIPLINAS } from "@/lib/levels";
+import { DISCIPLINAS, ordenarCategoriasBiblioteca } from "@/lib/levels";
 import {
   Button,
   EmptyState,
@@ -104,7 +104,10 @@ export default function EjerciciosBrowser({
   }, [exercises, pestana, mostrarDuplicados, mostrarRevisar]);
 
   const categorias = useMemo(
-    () => uniqueSorted(porDisciplina.map((e) => e.categoria)),
+    () =>
+      ordenarCategoriasBiblioteca(
+        uniqueSorted(porDisciplina.map((e) => e.categoria))
+      ),
     [porDisciplina]
   );
   const subcategorias = useMemo(

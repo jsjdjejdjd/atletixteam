@@ -277,13 +277,41 @@ export const EJERCICIO_CATEGORIAS = Array.from(
   new Set([...EJERCICIO_CATEGORIAS_CALISTENIA, ...EJERCICIO_CATEGORIAS_MUSCULACION])
 );
 
+// Categorías transversales para ordenar la biblioteca por línea de trabajo.
+// No reemplazan a la categoría de movimiento: conviven con ella.
+export const CATEGORIAS_BIBLIOTECA_ESPECIALES = [
+  "Power Free",
+  "Calistenia en casa",
+  "Hipertrofia",
+] as const;
+
+export const ORDEN_CATEGORIAS_BIBLIOTECA = Array.from(
+  new Set<string>([
+    ...CATEGORIAS_BIBLIOTECA_ESPECIALES,
+    ...EJERCICIO_CATEGORIAS_CALISTENIA,
+    ...EJERCICIO_CATEGORIAS_MUSCULACION,
+    ...EJERCICIO_CATEGORIAS_ACCESORIOS,
+  ])
+);
+
+export function ordenarCategoriasBiblioteca(categorias: string[]): string[] {
+  const orden = new Map(ORDEN_CATEGORIAS_BIBLIOTECA.map((c, i) => [c, i]));
+  return Array.from(new Set(categorias.filter(Boolean))).sort((a, b) => {
+    const oa = orden.get(a) ?? ORDEN_CATEGORIAS_BIBLIOTECA.length;
+    const ob = orden.get(b) ?? ORDEN_CATEGORIAS_BIBLIOTECA.length;
+    return oa - ob || a.localeCompare(b, "es");
+  });
+}
+
 export const DISCIPLINAS = ["Calistenia", "Musculación", "Accesorios Calistenia"] as const;
 export type Disciplina = (typeof DISCIPLINAS)[number];
 
 export function categoriasDe(disciplina: string | null | undefined): string[] {
-  if (disciplina === "Musculación") return EJERCICIO_CATEGORIAS_MUSCULACION;
-  if (disciplina === "Accesorios Calistenia") return EJERCICIO_CATEGORIAS_ACCESORIOS;
-  return EJERCICIO_CATEGORIAS_CALISTENIA;
+  let base: string[];
+  if (disciplina === "Musculación") base = EJERCICIO_CATEGORIAS_MUSCULACION;
+  else if (disciplina === "Accesorios Calistenia") base = EJERCICIO_CATEGORIAS_ACCESORIOS;
+  else base = EJERCICIO_CATEGORIAS_CALISTENIA;
+  return Array.from(new Set([...base, ...CATEGORIAS_BIBLIOTECA_ESPECIALES]));
 }
 
 export const TIPOS_EJERCICIO = [

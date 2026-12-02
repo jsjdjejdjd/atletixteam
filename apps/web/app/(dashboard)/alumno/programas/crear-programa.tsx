@@ -5,7 +5,12 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button, Field, LinkButton, Select, TextInput } from "@/components/ui";
 import { NuevoEjercicioForm } from "@/components/nuevo-ejercicio-form";
-import { LEVELS, CATEGORIAS } from "@/lib/levels";
+import {
+  LEVELS,
+  CATEGORIAS,
+  CATEGORIAS_BIBLIOTECA_ESPECIALES,
+  ordenarCategoriasBiblioteca,
+} from "@/lib/levels";
 
 type LibraryExercise = {
   id: string;
@@ -40,7 +45,7 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
   const [days, setDays] = useState<Day[]>([{ nombre: "", exercises: [] }]);
   const [pickerDay, setPickerDay] = useState<number | null>(null);
   const [pickerSearch, setPickerSearch] = useState("");
-  const [pickerCategory, setPickerCategory] = useState<string>("all");
+  const [pickerCategory, setPickerCategory] = useState<string>("");
   const [createDay, setCreateDay] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -123,21 +128,25 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
   }
 
   const categories = useMemo(() => {
-    const set = new Set<string>();
+    const set = new Set<string>(CATEGORIAS_BIBLIOTECA_ESPECIALES);
     for (const e of exercises) {
       if (e.categoria && e.categoria.trim()) set.add(e.categoria.trim());
     }
-    return Array.from(set).sort((a, b) => a.localeCompare(b, "es"));
+    return ordenarCategoriasBiblioteca(Array.from(set));
   }, [exercises]);
 
+  const hasPickerFilter = pickerCategory !== "" || pickerSearch.trim().length > 0;
+
   const filtered = useMemo(() => {
+    // Sin categoría ni búsqueda no listamos los cientos de ejercicios.
+    if (!hasPickerFilter) return [];
     const q = pickerSearch.trim().toLowerCase();
     return exercises.filter((e) => {
       const matchesName = !q || e.nombre.toLowerCase().includes(q);
-      const matchesCat = pickerCategory === "all" || (e.categoria ?? "") === pickerCategory;
+      const matchesCat = !pickerCategory || (e.categoria ?? "") === pickerCategory;
       return matchesName && matchesCat;
     });
-  }, [exercises, pickerSearch, pickerCategory]);
+  }, [exercises, pickerSearch, pickerCategory, hasPickerFilter]);
 
   const totalExercises = days.reduce((acc, d) => acc + d.exercises.length, 0);
 
@@ -436,9 +445,9 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                   <select
                     value={pickerCategory}
                     onChange={(e) => setPickerCategory(e.target.value)}
-                    className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 outline-none transition focus:border-zinc-500 sm:max-w-[220px]"
+                    className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 outline-none transition focus:border-zinc-500 sm:max-w-[240px]"
                   >
-                    <option value="all">Todas las categorías</option>
+                    <option value="">Elegí una categoría</option>
                     {categories.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
@@ -447,7 +456,7 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                     autoFocus
                     value={pickerSearch}
                     onChange={(e) => setPickerSearch(e.target.value)}
-                    placeholder="Buscar ejercicio..."
+                    placeholder="O buscá por nombre..."
                     className="w-full"
                   />
                   <Button
@@ -456,15 +465,23 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                     onClick={() => {
                       setPickerDay(null);
                       setPickerSearch("");
-                      setPickerCategory("all");
+                      setPickerCategory("");
                     }}
                   >
                     Cerrar
                   </Button>
                 </div>
-                <p className="mt-2 text-xs text-zinc-500">{filtered.length} ejercicio{filtered.length === 1 ? "" : "s"}</p>
+                {!hasPickerFilter ? (
+                  <p className="mt-3 rounded-lg border border-dashed border-zinc-800 px-3 py-4 text-sm text-zinc-500">
+                    Elegí una categoría (Power Free, Calistenia en casa,
+                    Hipertrofia, Empuje, Tirón…) o escribí un nombre para ver
+                    ejercicios.
+                  </p>
+                ) : (
+                  <p className="mt-2 text-xs text-zinc-500">{filtered.length} ejercicio{filtered.length === 1 ? "" : "s"}</p>
+                )}
                 <ul className="mt-2 flex max-h-72 flex-col gap-1 overflow-y-auto">
-                  {filtered.length === 0 ? (
+                  {!hasPickerFilter ? null : filtered.length === 0 ? (
                     <li className="px-2 py-3 text-sm text-zinc-600">
                       No se encontraron ejercicios con esos filtros.
                     </li>
