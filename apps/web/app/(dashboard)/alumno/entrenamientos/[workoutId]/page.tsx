@@ -35,13 +35,10 @@ type Serie = {
 
 export default async function EntrenamientoAlumnoPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ workoutId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const [{ workoutId }, sp] = await Promise.all([params, searchParams]);
-  const initialPickerOpen = sp?.agregar === "1";
+  const { workoutId } = await params;
   const { supabase, user } = await requireProfile();
 
   const hoy = new Date().toISOString().slice(0, 10);
@@ -277,17 +274,8 @@ export default async function EntrenamientoAlumnoPage({
         canEdit={!activationMode}
         esCombo={Boolean((workout as { es_combo?: boolean }).es_combo)}
         draft={draft}
-        library={
-          (libRes.data ?? []) as {
-            id: string;
-            nombre: string;
-            categoria: string | null;
-            video_url: string | null;
-          }[]
-        }
         allowVideoUpload={allowVideoUpload}
         activationMode={activationMode}
-        initialPickerOpen={initialPickerOpen}
       />
     </div>
   );

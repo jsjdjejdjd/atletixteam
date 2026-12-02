@@ -125,11 +125,7 @@ export default async function EditarSesionPage({
         </p>
       </section>
 
-      <SesionEditor
-        workoutId={workoutId}
-        rows={rows}
-        library={(libraryRes.data ?? []) as LibraryExercise[]}
-      />
+      <SesionEditor workoutId={workoutId} rows={rows} />
     </div>
   );
 }

@@ -3,13 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { Button, Field, TextInput } from "@/components/ui";
+import { Button, Field } from "@/components/ui";
 import { NuevoEjercicioForm } from "@/components/nuevo-ejercicio-form";
 import { YouTubeThumb } from "@/components/youtube-thumb";
-import {
-  CATEGORIAS_BIBLIOTECA_ESPECIALES,
-  ordenarCategoriasBiblioteca,
-} from "@/lib/levels";
 import {
   iniciarCronometroNotificacion,
   detenerCronometroNotificacion,
@@ -175,10 +171,8 @@ export function LiveWorkout({
   canEdit = false,
   esCombo = false,
   draft = null,
-  library = [],
   allowVideoUpload = false,
   activationMode = false,
-  initialPickerOpen = false,
 }: {
   workoutId: string;
   workoutName: string;
@@ -187,15 +181,8 @@ export function LiveWorkout({
   canEdit?: boolean;
   esCombo?: boolean;
   draft?: Draft | null;
-  library?: {
-    id: string;
-    nombre: string;
-    categoria: string | null;
-    video_url: string | null;
-  }[];
   allowVideoUpload?: boolean;
   activationMode?: boolean;
-  initialPickerOpen?: boolean;
 }) {
   const router = useRouter();
   const supabase = createClient();
@@ -214,17 +201,7 @@ export function LiveWorkout({
   const finishedRef = useRef(false);
 
   const [items, setItems] = useState<Exercise[]>(exercises);
-  const [pickerOpen, setPickerOpen] = useState(initialPickerOpen);
-  const [search, setSearch] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("");
   const [createOpen, setCreateOpen] = useState(false);
-  const pickerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (initialPickerOpen) {
-      pickerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }, [initialPickerOpen]);
 
   useEffect(() => {
     const onFocusIn = () => {
@@ -385,90 +362,6 @@ export function LiveWorkout({
       const prev = d.combo ?? { rows: [], comentario: "" };
       return { ...d, combo: { ...prev, ...patch } };
     });
-  }
-
-  const categories = useMemo(() => {
-    const set = new Set<string>(CATEGORIAS_BIBLIOTECA_ESPECIALES);
-    for (const l of library) {
-      if (l.categoria && l.categoria.trim()) set.add(l.categoria.trim());
-    }
-    return ordenarCategoriasBiblioteca(Array.from(set));
-  }, [library]);
-
-  const hasFilter = categoryFilter !== "" || search.trim().length > 0;
-
-  const filteredLibrary = useMemo(() => {
-    // Sin categoría ni búsqueda no mostramos la biblioteca completa.
-    if (!hasFilter) return [];
-    const q = search.trim().toLowerCase();
-    return library.filter((l) => {
-      const matchesName = !q || l.nombre.toLowerCase().includes(q);
-      const matchesCat = !categoryFilter || (l.categoria ?? "") === categoryFilter;
-      return matchesName && matchesCat;
-    });
-  }, [library, search, categoryFilter, hasFilter]);
-
-  async function addExercise(lib: {
-    id: string;
-    nombre: string;
-    video_url: string | null;
-  }) {
-    setError(null);
-    const nextOrden = Math.max(0, ...items.map((i) => i.orden)) + 1;
-    const { data: creado, error: insErr } = await supabase
-      .from("workout_exercises")
-      .insert({
-        workout_id: workoutId,
-        exercise_id: lib.id,
-        athlete_id: athleteId,
-        orden: nextOrden,
-        series: 3,
-        descanso_segundos: 90,
-      })
-      .select("id")
-      .single();
-    if (insErr || !creado) {
-      setError(insErr?.message ?? "No se pudo agregar el ejercicio.");
-      return;
-    }
-    const nuevo: Exercise = {
-      id: creado.id,
-      exercise_id: lib.id,
-      athlete_id: athleteId,
-      orden: nextOrden,
-      name: lib.nombre,
-      target: {
-        series: 3,
-        repeticiones: null,
-        tiempo: null,
-        rir: null,
-        descanso_segundos: 90,
-        peso: null,
-        tempo: null,
-        asistencia: null,
-        notas: null,
-        video_url: lib.video_url,
-        sugerencia_progresion: null,
-      },
-      log: null,
-    };
-    setItems((prev) => [...prev, nuevo]);
-    setData((prev) => ({
-      ...prev,
-      [nuevo.id]: {
-        rows: Array.from({ length: 3 }, () => ({
-          done: false,
-          reps: "",
-          peso: "",
-          rir: "",
-          descanso: "",
-        })),
-        comentario: "",
-      },
-    }));
-    setSearch("");
-    setCategoryFilter("");
-    setPickerOpen(false);
   }
 
   async function handleCreateNew(
@@ -883,32 +776,19 @@ export function LiveWorkout({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-zinc-400">
               Ajustá tu rutina mientras entrenás (los cambios son solo para
-              vos): reordená con ↑ ↓, quitá o agregá ejercicios de la
-              biblioteca, o creá uno nuevo si falta.
+              vos): reordená con ↑ ↓, quitá ejercicios o creá uno nuevo si
+              falta.
             </p>
             <div className="flex flex-wrap gap-3">
-              {!createOpen ? (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  onClick={() => {
-                    setPickerOpen((v) => !v);
-                    setSearch("");
-                    setCategoryFilter("");
-                  }}
-                >
-                  {pickerOpen ? "Cerrar" : "+ Agregar ejercicio"}
-                </Button>
-              ) : null}
-              {!pickerOpen ? (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  onClick={() => setCreateOpen((v) => !v)}
-                >
-                  {createOpen ? "← Buscar en la biblioteca" : "+ Crear ejercicio que no existe"}
-                </Button>
-              ) : null}
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => setCreateOpen((v) => !v)}
+              >
+                {createOpen
+                  ? "Cerrar"
+                  : "+ Crear ejercicio que no existe"}
+              </Button>
             </div>
           </div>
           {createOpen ? (
@@ -917,65 +797,6 @@ export function LiveWorkout({
               onCancel={() => setCreateOpen(false)}
               onSave={handleCreateNew}
             />
-          ) : null}
-          {pickerOpen ? (
-            <div ref={pickerRef}>
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <select
-                  value={categoryFilter}
-                  onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 outline-none transition focus:border-zinc-500 sm:max-w-[240px]"
-                >
-                  <option value="">Elegí una categoría</option>
-                  {categories.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-                <TextInput
-                  autoFocus
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="O buscá por nombre…"
-                />
-              </div>
-              {!hasFilter ? (
-                <p className="mt-3 rounded-lg border border-dashed border-zinc-800 px-3 py-4 text-sm text-zinc-500">
-                  Elegí una categoría (Power Free, Calistenia en casa,
-                  Hipertrofia, Empuje, Tirón…) o escribí un nombre para ver
-                  ejercicios.
-                </p>
-              ) : (
-                <ul className="mt-3 flex max-h-72 flex-col gap-1 overflow-y-auto">
-                  {filteredLibrary.length === 0 ? (
-                    <li className="px-2 py-3 text-sm text-zinc-600">
-                      No se encontraron ejercicios con esos filtros. Podés crear
-                      uno nuevo con el botón “+ Crear ejercicio que no existe”.
-                    </li>
-                  ) : (
-                    filteredLibrary.map((l) => {
-                      const yaEsta = items.some((i) => i.exercise_id === l.id);
-                      return (
-                        <li key={l.id}>
-                          <button
-                            type="button"
-                            disabled={yaEsta}
-                            onClick={() => addExercise(l)}
-                            className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-zinc-900 disabled:opacity-40"
-                          >
-                            <span className="font-medium">{l.nombre}</span>
-                            {yaEsta ? (
-                              <span className="text-xs text-zinc-500">ya está</span>
-                            ) : null}
-                          </button>
-                        </li>
-                      );
-                    })
-                  )}
-                </ul>
-              )}
-            </div>
           ) : null}
         </div>
       ) : null}
@@ -987,7 +808,8 @@ export function LiveWorkout({
           </p>
           {canEdit ? (
             <p className="mt-1 text-sm text-zinc-600">
-              Usá “+ Agregar ejercicio” para armar tu rutina.
+              Podés crear un ejercicio nuevo con “+ Crear ejercicio que no
+              existe”.
             </p>
           ) : null}
         </div>
