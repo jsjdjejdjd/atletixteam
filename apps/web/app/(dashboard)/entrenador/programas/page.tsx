@@ -40,7 +40,13 @@ export default async function ProgramasPage() {
 
   const list = (programs ?? []) as Program[];
   const listAsesorias = list.filter((p) => (p.categoria ?? "general") === "asesoria_online");
-  const visibles = list.filter((p) => (p.categoria ?? "general") !== "asesoria_online");
+  const visibles = list
+    .filter((p) => (p.categoria ?? "general") !== "asesoria_online")
+    .sort((a, b) => {
+      if (a.id === ACTIVACION_CALENTAMIENTO_ID) return -1;
+      if (b.id === ACTIVACION_CALENTAMIENTO_ID) return 1;
+      return 0;
+    });
 
   const grupos = ORDER.map((cat) => ({
     cat,
