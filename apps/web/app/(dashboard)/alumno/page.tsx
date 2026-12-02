@@ -16,21 +16,21 @@ export default async function AlumnoPage() {
     .maybeSingle();
 
   let athlete = athleteRes.data;
-  const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
+  const CALISTENIA_DESDE_CASA_ID = "e5a45fb4-c12e-4962-9515-7b28afb34f6d";
 
-  // Auto-asignar "Calistenia desde 0" a usuarios sin entrenador (no son alumnos de un coach)
+  // Auto-asignar "Calistenia desde casa" a usuarios sin entrenador (no son alumnos de un coach)
   if (athlete && !athlete.entrenador_id) {
     const { data: existing } = await supabase
       .from("athlete_programs")
       .select("id")
       .eq("athlete_id", athlete.id)
-      .eq("program_id", CALISTENIA_DESDE_0_ID)
+      .eq("program_id", CALISTENIA_DESDE_CASA_ID)
       .eq("estado", "activo")
       .maybeSingle();
     if (!existing) {
       await supabase.from("athlete_programs").insert({
         athlete_id: athlete.id,
-        program_id: CALISTENIA_DESDE_0_ID,
+        program_id: CALISTENIA_DESDE_CASA_ID,
         estado: "activo",
       });
     }
@@ -45,7 +45,7 @@ export default async function AlumnoPage() {
       athlete = created;
       await supabase.from("athlete_programs").insert({
         athlete_id: created.id,
-        program_id: CALISTENIA_DESDE_0_ID,
+        program_id: CALISTENIA_DESDE_CASA_ID,
         estado: "activo",
       });
     }
