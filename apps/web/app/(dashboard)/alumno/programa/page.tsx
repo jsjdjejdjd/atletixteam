@@ -164,8 +164,17 @@ export default async function ProgramaAlumnoPage() {
     semanas: semanasByProgram.get(p.id) ?? [],
   }));
 
+  const ACTIVACION_WORKOUT_ID = "4381de45-d4bb-4932-a457-bdf59948720c";
+
   return (
     <div className="flex flex-col gap-8">
+      <section className="rounded-2xl border border-amber-800/60 bg-amber-950/20 p-5">
+        <p className="text-xs font-bold tracking-[0.2em] text-amber-400 uppercase">Antes de entrenar</p>
+        <h2 className="mt-2 text-xl font-extrabold tracking-tight">Activación / Calentamiento</h2>
+        <p className="mt-1 text-sm text-amber-100/80">Hacé esta rutina antes de empezar cualquier sesión. 1 serie por ejercicio, con video.</p>
+        <a href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`} className="mt-3 inline-flex rounded-lg bg-white px-4 py-2 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200">Ver activación →</a>
+      </section>
+
       <section className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-zinc-500">Tus programas</p>
