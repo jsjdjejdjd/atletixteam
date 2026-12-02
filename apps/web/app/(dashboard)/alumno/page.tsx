@@ -18,7 +18,7 @@ export default async function AlumnoPage() {
   let athlete = athleteRes.data;
   const CALISTENIA_DESDE_0_ID = "7ca38595-b9d4-4392-a156-605aedef3ce3";
 
-  // Auto-asignar CALISTENIA DESDE 0 a usuarios sin entrenador (no son alumnos de un coach)
+  // Auto-asignar "Calistenia desde 0" a usuarios sin entrenador (no son alumnos de un coach)
   if (athlete && !athlete.entrenador_id) {
     const { data: existing } = await supabase
       .from("athlete_programs")
@@ -59,7 +59,7 @@ export default async function AlumnoPage() {
       .eq("estado", "activo"),
     supabase
       .from("workout_logs")
-      .select("id, fecha, completado")
+      .select("id, fecha, completado", { count: "exact" })
       .eq("athlete_id", user.id)
       .order("fecha", { ascending: false })
       .limit(10),
@@ -115,16 +115,18 @@ export default async function AlumnoPage() {
     objetivo: string | null;
     nivel: string | null;
     duracion_semanas: number | null;
+    imagen_url: string | null;
   }[] = [];
   if (programIds.length > 0) {
     const { data } = await supabase
       .from("programs")
-      .select("id, nombre, objetivo, nivel, duracion_semanas")
+      .select("id, nombre, objetivo, nivel, duracion_semanas, imagen_url")
       .in("id", programIds);
     programs = (data ?? []) as typeof programs;
   }
 
   const ultimosLogs = weekRes.data ?? [];
+  const totalEntrenamientos = weekRes.count ?? ultimosLogs.length;
 
   const nombre = [profile.nombre, profile.apellido].filter(Boolean).join(" ");
 
@@ -169,39 +171,48 @@ export default async function AlumnoPage() {
       ) : null}
 
       {programs.length > 0 ? (
-        <section className="flex flex-col gap-4">
+        <section className="flex flex-col gap-3">
           <p className="text-xs font-bold tracking-[0.25em] text-zinc-500 uppercase">
             Tus programas
           </p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {programs.map((program) => (
-              <div
+              <a
                 key={program.id}
-                className="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6"
+                href={`/alumno/programa/${program.id}`}
+                className="group flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-3 transition hover:border-zinc-600 hover:bg-zinc-900/70"
               >
-                <h2 className="text-xl font-extrabold">{program.nombre}</h2>
-                <p className="mt-1 text-sm text-zinc-400">
-                  {program.objetivo ?? "Objetivo por definir"}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                  <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">
-                    Nivel: {program.nivel ?? "—"}
-                  </span>
-                  <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">
-                    {program.duracion_semanas ?? "?"} semanas
-                  </span>
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+                  {program.imagen_url ? (
+                    <img
+                      src={program.imagen_url}
+                      alt={program.nombre}
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-xl font-black text-zinc-700">
+                      ATX
+                    </div>
+                  )}
                 </div>
-                <p className="mt-6 text-sm text-zinc-500">
-                  Abrí tu programa para ver las semanas y cada sesión de
-                  entrenamiento.
-                </p>
-                <a
-                  href="/alumno/programa"
-                  className="mt-4 inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
-                >
-                  Ver mi programa →
-                </a>
-              </div>
+                <div className="min-w-0 flex-1">
+                  <h2 className="truncate text-base font-extrabold tracking-tight text-white">
+                    {program.nombre}
+                  </h2>
+                  <p className="mt-0.5 line-clamp-2 text-xs text-zinc-400">
+                    {program.objetivo ?? "Objetivo por definir"}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-zinc-400">
+                    <span className="rounded-full border border-zinc-700 px-2 py-0.5">
+                      {program.nivel ?? "—"}
+                    </span>
+                    <span className="rounded-full border border-zinc-700 px-2 py-0.5">
+                      {program.duracion_semanas ?? "?"} sem
+                    </span>
+                  </div>
+                </div>
+                <span className="shrink-0 text-zinc-600 transition group-hover:text-white">→</span>
+              </a>
             ))}
           </div>
         </section>
@@ -223,7 +234,7 @@ export default async function AlumnoPage() {
       )}
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <StatCard label="Entrenamientos registrados" value={ultimosLogs.length} />
+        <StatCard label="Entrenamientos registrados" value={totalEntrenamientos} />
         <StatCard
           label="Último entrenamiento"
           value={ultimosLogs[0]?.completado ? "Completado" : "Sin registrar"}

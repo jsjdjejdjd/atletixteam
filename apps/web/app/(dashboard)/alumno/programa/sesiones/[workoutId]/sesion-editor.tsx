@@ -41,14 +41,26 @@ export function SesionEditor({
 
   const [pickerOpen, setPickerOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [createOpen, setCreateOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const categories = useMemo(() => {
+    const set = new Set<string>();
+    for (const e of library) {
+      if (e.categoria && e.categoria.trim()) set.add(e.categoria.trim());
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b, "es"));
+  }, [library]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return library;
-    return library.filter((e) => e.nombre.toLowerCase().includes(q));
-  }, [library, search]);
+    return library.filter((e) => {
+      const matchesName = !q || e.nombre.toLowerCase().includes(q);
+      const matchesCat = categoryFilter === "all" || (e.categoria ?? "") === categoryFilter;
+      return matchesName && matchesCat;
+    });
+  }, [library, search, categoryFilter]);
 
   const nextOrder = Math.max(0, ...rows.map((r) => r.orden)) + 1;
 
@@ -207,23 +219,34 @@ export function SesionEditor({
 
         {pickerOpen ? (
           <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <select
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 outline-none transition focus:border-zinc-500 sm:max-w-[220px]"
+              >
+                <option value="all">Todas las categorías</option>
+                {categories.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
               <TextInput
                 autoFocus
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Buscar ejercicio de la biblioteca…"
+                placeholder="Buscar ejercicio..."
                 className="w-full"
               />
               <Button
                 type="button"
                 variant="secondary"
-                onClick={() => setPickerOpen(false)}
+                onClick={() => { setPickerOpen(false); setSearch(""); setCategoryFilter("all"); }}
               >
                 Cerrar
               </Button>
             </div>
-            <ul className="mt-3 flex max-h-80 flex-col gap-1 overflow-y-auto">
+            <p className="mt-2 text-xs text-zinc-500">{filtered.length} ejercicio{filtered.length === 1 ? "" : "s"}</p>
+            <ul className="mt-2 flex max-h-80 flex-col gap-1 overflow-y-auto">
               {filtered.length === 0 ? (
                 <li className="px-2 py-3 text-sm text-zinc-600">
                   No se encontraron ejercicios. Podés crear uno nuevo con el

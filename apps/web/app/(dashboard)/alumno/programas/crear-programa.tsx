@@ -40,6 +40,7 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
   const [days, setDays] = useState<Day[]>([{ nombre: "", exercises: [] }]);
   const [pickerDay, setPickerDay] = useState<number | null>(null);
   const [pickerSearch, setPickerSearch] = useState("");
+  const [pickerCategory, setPickerCategory] = useState<string>("all");
   const [createDay, setCreateDay] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -121,11 +122,22 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
     setCreateDay(null);
   }
 
+  const categories = useMemo(() => {
+    const set = new Set<string>();
+    for (const e of exercises) {
+      if (e.categoria && e.categoria.trim()) set.add(e.categoria.trim());
+    }
+    return Array.from(set).sort((a, b) => a.localeCompare(b, "es"));
+  }, [exercises]);
+
   const filtered = useMemo(() => {
     const q = pickerSearch.trim().toLowerCase();
-    if (!q) return exercises;
-    return exercises.filter((e) => e.nombre.toLowerCase().includes(q));
-  }, [exercises, pickerSearch]);
+    return exercises.filter((e) => {
+      const matchesName = !q || e.nombre.toLowerCase().includes(q);
+      const matchesCat = pickerCategory === "all" || (e.categoria ?? "") === pickerCategory;
+      return matchesName && matchesCat;
+    });
+  }, [exercises, pickerSearch, pickerCategory]);
 
   const totalExercises = days.reduce((acc, d) => acc + d.exercises.length, 0);
 
@@ -420,12 +432,22 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
 
             {pickerDay === idx ? (
               <div className="mt-4 rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <select
+                    value={pickerCategory}
+                    onChange={(e) => setPickerCategory(e.target.value)}
+                    className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 outline-none transition focus:border-zinc-500 sm:max-w-[220px]"
+                  >
+                    <option value="all">Todas las categorías</option>
+                    {categories.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
                   <TextInput
                     autoFocus
                     value={pickerSearch}
                     onChange={(e) => setPickerSearch(e.target.value)}
-                    placeholder="Buscar ejercicio de la biblioteca…"
+                    placeholder="Buscar ejercicio..."
                     className="w-full"
                   />
                   <Button
@@ -434,18 +456,20 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                     onClick={() => {
                       setPickerDay(null);
                       setPickerSearch("");
+                      setPickerCategory("all");
                     }}
                   >
                     Cerrar
                   </Button>
                 </div>
-                <ul className="mt-3 flex max-h-72 flex-col gap-1 overflow-y-auto">
+                <p className="mt-2 text-xs text-zinc-500">{filtered.length} ejercicio{filtered.length === 1 ? "" : "s"}</p>
+                <ul className="mt-2 flex max-h-72 flex-col gap-1 overflow-y-auto">
                   {filtered.length === 0 ? (
                     <li className="px-2 py-3 text-sm text-zinc-600">
-                      No se encontraron ejercicios con ese nombre.
+                      No se encontraron ejercicios con esos filtros.
                     </li>
                   ) : (
-                    filtered.slice(0, 40).map((ex) => {
+                    filtered.map((ex) => {
                       const already = day.exercises.some(
                         (e) => e.exercise_id === ex.id
                       );
@@ -487,6 +511,7 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                   onClick={() => {
                     setPickerDay(idx);
                     setPickerSearch("");
+                    setPickerCategory("all");
                   }}
                   className="w-fit rounded-lg border border-zinc-800 px-3 py-2 text-xs font-medium text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-200"
                 >
