@@ -286,10 +286,4 @@ export default async function EntrenamientoAlumnoPage({
       />
     </div>
   );
-  } catch (e) {
-    const err = e as any;
-    if (err && err.digest && String(err.digest).startsWith('NEXT_')) throw err;
-    const msg = err instanceof Error ? (err.stack || err.message) : String(err);
-    return <pre style={{whiteSpace:'pre-wrap',padding:16,color:'#fca5a5',background:'#09090b',fontSize:12}}>{msg}</pre>;
-  }
 }
