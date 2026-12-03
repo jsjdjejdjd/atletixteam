@@ -17,6 +17,11 @@ const BACK_LEVER_ID = "25ce2bab-5c1e-4651-886b-f415e9bd6b1e";
 const FRONT_LEVER_ID = "ac292bb3-3053-4b0a-827c-4c0e647675bd";
 const PLANCHA_ID = "7464b7da-0d56-446f-a7d0-333ad639de33";
 const HIPERTROFIA_PUBLIC_ID = "5da91d6a-7e74-4c6b-a6bf-77f9613cc99d";
+const CALISTENIA_AVANZADO_ID = "ecce13e2-b708-498c-9538-510c4f95e485";
+const CALISTENIA_INTERMEDIO_ID = "fd511f02-5f50-41e3-b3b0-55e881702587";
+const PLANCHA_FRONT_AVANZADO_ID = "ff2e2f49-f632-4a35-bdfe-ca132dfa2adc";
+const PLANCHA_FRONT_INTERMEDIO_ID = "b0d59d23-d53c-4042-a65d-3817bfa453fc";
+const PLANCHA_FRONT_ELITE_ID = "53030a46-2eb2-4dbb-86e8-ebfae7a7b9b6";
 const NUEVOS_PROGRAM_IDS = [
   ACTIVACION_CALENTAMIENTO_ID,
   CALISTENIA_DESDE_CASA_ID,
@@ -39,6 +44,11 @@ const PUBLIC_PROGRAM_IDS = new Set([
   FRONT_LEVER_ID,
   PLANCHA_ID,
   HIPERTROFIA_PUBLIC_ID,
+  CALISTENIA_AVANZADO_ID,
+  CALISTENIA_INTERMEDIO_ID,
+  PLANCHA_FRONT_AVANZADO_ID,
+  PLANCHA_FRONT_INTERMEDIO_ID,
+  PLANCHA_FRONT_ELITE_ID,
 ]);
 const PROXIMAMENTE_IDS = new Set([
   CALISTENIA_DESDE_0_ID,
@@ -77,36 +87,27 @@ export default async function ProgramasCatalogoPage() {
   const selectFieldsFallback =
     "id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas";
 
+  const publicProgramIds = Array.from(PUBLIC_PROGRAM_IDS).join(",");
+  const publicAccessFilter = `entrenador_id.is.null,id.in.(${publicProgramIds})`;
+  // Los programas del catálogo son públicos aunque tengan un entrenador asignado.
+  const accessFilter = trainerId
+    ? `entrenador_id.eq.${trainerId},${publicAccessFilter}`
+    : publicAccessFilter;
+
   async function fetchPrograms() {
-    const base = trainerId
-      ? supabase
-          .from("programs")
-          .select(selectFields)
-          .eq("activo", true)
-          .or(`entrenador_id.eq.${trainerId},entrenador_id.is.null`)
-          .order("nombre", { ascending: true })
-      : supabase
-          .from("programs")
-          .select(selectFields)
-          .eq("activo", true)
-          .is("entrenador_id", null)
-          .order("nombre", { ascending: true });
-    let res: { data: any[] | null; error: any } = await base;
+    let res: { data: any[] | null; error: any } = await supabase
+      .from("programs")
+      .select(selectFields)
+      .eq("activo", true)
+      .or(accessFilter)
+      .order("nombre", { ascending: true });
     if (res.error) {
-      const fb = trainerId
-        ? supabase
-            .from("programs")
-            .select(selectFieldsFallback)
-            .eq("activo", true)
-            .or(`entrenador_id.eq.${trainerId},entrenador_id.is.null`)
-            .order("nombre", { ascending: true })
-        : supabase
-            .from("programs")
-            .select(selectFieldsFallback)
-            .eq("activo", true)
-            .is("entrenador_id", null)
-            .order("nombre", { ascending: true });
-      res = await fb;
+      res = await supabase
+        .from("programs")
+        .select(selectFieldsFallback)
+        .eq("activo", true)
+        .or(accessFilter)
+        .order("nombre", { ascending: true });
     }
     return res.data;
   }
