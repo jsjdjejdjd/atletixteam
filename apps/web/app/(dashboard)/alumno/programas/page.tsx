@@ -198,18 +198,7 @@ export default async function ProgramasCatalogoPage() {
         className="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6"
       >
         <h3 className="text-lg font-bold">{titulo}</h3>
-        {etiqueta === "nivel" ? (
-          <>
-            {fam[0].objetivo ? (
-              <p className="mt-2 text-sm text-zinc-400">{fam[0].objetivo}</p>
-            ) : null}
-            {fam[0].descripcion ? (
-              <p className="mt-1 line-clamp-2 text-sm text-zinc-500">
-                {fam[0].descripcion}
-              </p>
-            ) : null}
-          </>
-        ) : null}
+        {etiqueta === "nivel" ? null : null}
         <div className="mt-4 flex flex-col gap-2">
           {opciones.map((o) => {
             const esMio = miProgramaIds.has(o.id);
@@ -388,7 +377,6 @@ export default async function ProgramasCatalogoPage() {
                       </span>
                       <span className="rounded-full border border-zinc-700 px-2 py-0.5 text-zinc-400">1 sem</span>
                     </div>
-                    {p.objetivo ? <p className="mt-2 line-clamp-2 text-xs text-zinc-400">{p.objetivo}</p> : null}
                     <div className="mt-3 flex flex-wrap items-center justify-end gap-1.5">
                       {PROXIMAMENTE_IDS.has(p.id) ? (
                         <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-[11px] font-semibold text-zinc-400">Próximamente</span>
@@ -476,8 +464,6 @@ export default async function ProgramasCatalogoPage() {
                               <span className="rounded-full border border-zinc-700 px-3 py-1 text-zinc-300">{p.duracion_semanas ?? "?"} semanas</span>
                               {esMio ? <span className="rounded-full bg-emerald-950 px-3 py-1 font-semibold text-emerald-300">Ya estás inscripto</span> : null}
                             </div>
-                            {p.objetivo ? <p className="mt-3 text-sm text-zinc-400">{p.objetivo}</p> : null}
-                            {p.descripcion ? <p className="mt-1 line-clamp-2 text-sm text-zinc-500">{p.descripcion}</p> : null}
                             <div className="mt-4 flex justify-end">
                               {PROXIMAMENTE_IDS.has(p.id) ? (
                                 <span className="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-400">Próximamente</span>

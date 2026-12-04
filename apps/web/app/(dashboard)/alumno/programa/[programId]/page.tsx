@@ -99,11 +99,8 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-black tracking-tight sm:text-3xl">{program.nombre}</h1>
           <p className="mt-1 text-sm text-zinc-400">
-            {program.objetivo ?? "Objetivo por definir"} · {program.duracion_semanas ?? "?"} semanas
+            {program.duracion_semanas ?? "?"} semanas
           </p>
-          {program.descripcion ? (
-            <p className="mt-1 text-sm text-zinc-500">{program.descripcion}</p>
-          ) : null}
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {program.nivel ? (
               <span className="rounded-full border border-zinc-700 px-2.5 py-1 text-xs text-zinc-300">{program.nivel}</span>
