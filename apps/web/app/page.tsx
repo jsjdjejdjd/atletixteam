@@ -194,6 +194,8 @@ export default function Home() {
           </p>
         </section>
 
+        <QuienSoySection />
+
         {/* ===== Método ===== */}
         <section id="metodo" className="border-t border-zinc-900 py-16 sm:py-20">
           <div className="mx-auto w-full max-w-6xl px-6">
@@ -221,37 +223,37 @@ export default function Home() {
               title="Programas para cada etapa"
               sub="Del sedentario al atleta: elegí tu punto de partida, el plan se adapta."
             />
-            <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
+            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {programas.map((c) => (
                 <div key={c.nombre} className="flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-900">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-900">
                     <img
                       src={c.imagen}
                       alt={c.imagenAlt}
                       className="h-full w-full object-cover"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent" />
-                    <p className="absolute bottom-4 left-5 text-sm font-black tracking-[0.2em] text-zinc-200 uppercase">
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/10 to-transparent" />
+                    <p className="absolute bottom-3 left-4 text-[11px] font-black tracking-[0.2em] text-zinc-200 uppercase">
                       {c.kicker}
                     </p>
                   </div>
-                  <div className="flex flex-1 flex-col p-7 sm:p-8">
-                    <h3 className="text-xl font-extrabold">{c.nombre}</h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">{c.desc}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-lg font-extrabold">{c.nombre}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">{c.desc}</p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
                       {c.niveles.map((n) => (
                         <span
                           key={n}
-                          className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300"
+                          className="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] font-semibold text-zinc-300"
                         >
                           {n}
                         </span>
                       ))}
                     </div>
-                    <ul className="mt-6 flex flex-col gap-3">
+                    <ul className="mt-4 flex flex-col gap-2">
                       {c.puntos.map((pt) => (
-                        <li key={pt} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-zinc-300">
+                        <li key={pt} className="flex items-start gap-2 text-sm leading-snug text-zinc-300">
                           <span className="mt-0.5 text-emerald-400">✓</span>
                           {pt}
                         </li>
@@ -261,7 +263,7 @@ export default function Home() {
                       href={"whatsapp" in c && c.whatsapp ? c.whatsapp : linkProgramaWhatsApp(c.nombre)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-8 block w-full rounded-full bg-white px-5 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+                      className="mt-5 block w-full rounded-full bg-white px-4 py-2.5 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
                     >
                       {c.cta}
                     </a>
@@ -271,8 +273,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <QuienSoySection />
 
         {/* ===== Suplementos ===== */}
         <section id="suplementos" className="border-t border-zinc-900 py-16 sm:py-20">

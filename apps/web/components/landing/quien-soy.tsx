@@ -3,11 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 
 const FOTOS = [
-  { src: "/quien-soy/gonza-1.webp", alt: "Gonza, coach de Atletix, entrenando calistenia" },
-  { src: "/quien-soy/gonza-2.webp", alt: "Gonza, coach de Atletix, en entrenamiento de fuerza" },
-  { src: "/quien-soy/gonza-3.webp", alt: "Gonza, coach de Atletix, durante una sesión de calistenia" },
-  { src: "/quien-soy/gonza-4.webp", alt: "Gonza, coach de Atletix, practicando street lifting" },
-  { src: "/quien-soy/gonza-5.webp", alt: "Gonza, coach de Atletix" },
+  { src: "/quien-soy/gonza-01.webp", alt: "Gonza, coach de Atletix" },
+  { src: "/quien-soy/gonza-02.webp", alt: "Gonza, coach de Atletix, entrenando calistenia" },
+  { src: "/quien-soy/gonza-03.webp", alt: "Gonza, coach de Atletix, en entrenamiento" },
+  { src: "/quien-soy/gonza-04.webp", alt: "Gonza, coach de Atletix, en competencia" },
+  { src: "/quien-soy/gonza-05.webp", alt: "Gonza, coach de Atletix, en competencia" },
+  { src: "/quien-soy/gonza-06.webp", alt: "Gonza, coach de Atletix, en la calle" },
+  { src: "/quien-soy/gonza-07.webp", alt: "Gonza, coach de Atletix, entrenamiento de fuerza" },
+  { src: "/quien-soy/gonza-08.webp", alt: "Gonza, coach de Atletix, power free" },
+  { src: "/quien-soy/gonza-09.webp", alt: "Gonza, coach de Atletix, en el gimnasio" },
 ];
 
 type Stat = {
@@ -23,7 +27,7 @@ const STATS: Stat[] = [
   { value: 4, label: "años de experiencia" },
   { value: 30, prefix: "+", label: "alumnos acompañados" },
   { value: 0, valueText: "Coach", label: "certificado" },
-  { value: 0, valueText: "🥈🥈 + 🥇", label: "2 podios en competencias nacionales + 1 en street lifting" },
+  { value: 0, valueText: "🥈🥈 + 🥇", label: "podios nacionales + street lifting" },
 ];
 
 function useInView(threshold = 0.2) {
@@ -78,26 +82,16 @@ export function QuienSoySection() {
   const statsView = useInView(0.3);
 
   return (
-    <section id="quien-soy" className="border-t border-zinc-900 py-16 sm:py-20">
+    <section id="quien-soy" className="border-t border-zinc-900 py-10 sm:py-12">
       <div className="mx-auto w-full max-w-6xl px-6">
         <div
           ref={ref}
           className={`transition-all duration-700 ${visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
         >
-          <div className="flex flex-col items-center text-center">
-            <p className="text-sm font-bold tracking-[0.3em] text-zinc-500 uppercase">Quién soy</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-4xl">
-              Detrás de Atletix
-            </h2>
-            <p className="mt-3 max-w-2xl text-zinc-400">
-              Entrenar con propósito empieza por conocer a quién te guía
-            </p>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
+          <div className="grid grid-cols-1 gap-6 rounded-2xl border border-zinc-800 bg-zinc-900/30 p-5 sm:p-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-8">
             {/* Fotos */}
             <div>
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-[0_8px_30px_rgba(0,0,0,0.25)]">
                 <img
                   src={FOTOS[active].src}
                   alt={FOTOS[active].alt}
@@ -106,14 +100,14 @@ export function QuienSoySection() {
                   decoding="async"
                 />
               </div>
-              <div className="mt-4 grid grid-cols-5 gap-2 sm:gap-3">
+              <div className="mt-3 grid grid-cols-5 gap-2">
                 {FOTOS.map((foto, i) => (
                   <button
                     key={foto.src}
                     type="button"
                     onClick={() => setActive(i)}
                     aria-label={`Ver foto ${i + 1}`}
-                    className={`relative aspect-square overflow-hidden rounded-xl border transition ${
+                    className={`relative aspect-square overflow-hidden rounded-lg border transition ${
                       active === i
                         ? "border-white ring-1 ring-white"
                         : "border-zinc-800 opacity-60 hover:opacity-100"
@@ -131,59 +125,50 @@ export function QuienSoySection() {
               </div>
             </div>
 
-            {/* Texto */}
+            {/* Texto compacto */}
             <div className="flex flex-col">
-              <div className="space-y-4 text-[15px] leading-relaxed text-zinc-300 sm:text-base">
-                <p>
-                  Soy <span className="font-semibold text-white">Gonza</span>, tengo 21 años y soy de Reconquista (Argentina).
-                </p>
-                <p>
-                  Empecé a entrenar en 2021, en plena cuarentena, sin equipamiento: una barra, algunas pesas hechas con cemento y rutinas que buscaba en YouTube. Entrenaba sin rumbo.
-                </p>
-                <p>
-                  Con el tiempo me enfoqué en la calistenia. Pasé casi un año entrenando los básicos y, a la par, me fui metiendo en el street lifting: dominadas y fondos con peso. Ahora estoy en la rama de <span className="font-semibold text-white">power free</span> (en la parte de trucos), donde sigo buscando mi mejor performance.
-                </p>
-                <p>
-                  Durante mucho tiempo entrené sin dirección: no sabía qué ejercicios sumar, cuáles me servían y cuáles no, y me mataba 2 horas por día, 6 días a la semana. Con los años entendí algo que cambió todo: no hace falta entrenar tanto. Con 3 o 4 días por semana, 1 hora por día, constancia y buenos hábitos, se progresa de verdad.
-                </p>
-                <p>
-                  <span className="font-semibold text-white">Atletix nació de ahí</span>: de ver a muchísima gente entrenando fuerte pero sin guía, igual que yo antes. Hoy ayudo a personas a empezar desde cero, a mejorar su rendimiento y a prepararse para competir, con planificaciones reales, seguimiento y ajustes según su evolución, para que cada hora que entrenes cuente.
-                </p>
-              </div>
+              <p className="text-xs font-bold tracking-[0.25em] text-zinc-500 uppercase">Detrás de Atletix</p>
+              <h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
+                Entrenar con propósito empieza por conocer a quién te guía
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-[15px]">
+                Soy <span className="font-semibold text-white">Gonza</span>, tengo 21 años y soy coach de Atletix de Reconquista. Empecé en 2021 en cuarentena, sin equipamiento y sin rumbo. Pasé por calistenia y street lifting, y hoy compito en <span className="font-semibold text-white">power free</span>. Aprendí que no hace falta matarse entrenando: con 3 o 4 días por semana, buena planificación y constancia, se progresa de verdad.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                Creé Atletix para ayudar a personas que entrenan fuerte pero sin guía, con planificaciones reales y seguimiento según su evolución.
+              </p>
 
-              <blockquote className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/40 px-6 py-5">
-                <p className="text-lg font-black tracking-tight text-white sm:text-xl">
-                  “No se trata de entrenar más, se trata de entrenar mejor.”
+              <blockquote className="mt-4 border-l-2 border-emerald-400/60 pl-4">
+                <p className="text-sm font-bold text-white sm:text-base">
+                  “La calidad del entrenamiento supera a la cantidad.”
                 </p>
               </blockquote>
 
-              <div ref={statsView.ref} className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
+              <div ref={statsView.ref} className="mt-5 flex flex-wrap gap-2">
                 {STATS.map((s) => (
                   <div
                     key={s.label}
-                    className="rounded-2xl border border-zinc-800 bg-zinc-900/40 px-4 py-4"
+                    className="rounded-full border border-zinc-800 bg-zinc-950/60 px-3 py-2 text-xs text-zinc-300"
                   >
-                    <p className="text-2xl font-black text-white">
-                      {s.icon ? <span className="mr-1.5">{s.icon}</span> : null}
-                      {s.valueText ? (
-                        <span>{s.valueText}</span>
-                      ) : (
-                        <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} active={statsView.visible} />
-                      )}
-                    </p>
-                    <p className="mt-1 text-sm leading-snug text-zinc-400">{s.label}</p>
+                    <span className="font-bold text-white">
+                      {s.icon ? <span className="mr-1">{s.icon}</span> : null}
+                      {s.valueText ? s.valueText : <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} active={statsView.visible} />}
+                    </span>{" "}
+                    <span className="text-zinc-400">{s.label}</span>
                   </div>
                 ))}
               </div>
 
-              <a
-                href="https://wa.me/5493482651550?text=Hola!%20Vi%20tu%20historia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Atletix."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-white px-8 py-4 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200 sm:w-fit"
-              >
-                Hablemos por WhatsApp
-              </a>
+              <div className="mt-5">
+                <a
+                  href="https://wa.me/5493482651550?text=Hola!%20Vi%20tu%20historia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Atletix."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+                >
+                  Hablemos por WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>
