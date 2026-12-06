@@ -4,13 +4,11 @@ import { useEffect, useRef, useState } from "react";
 
 const FOTOS = [
   { src: "/quien-soy/gonza-01.webp", alt: "Gonza, coach de Atletix" },
-  { src: "/quien-soy/gonza-02.webp", alt: "Gonza, coach de Atletix, entrenando calistenia" },
-  { src: "/quien-soy/gonza-03.webp", alt: "Gonza, coach de Atletix, en entrenamiento" },
   { src: "/quien-soy/gonza-04.webp", alt: "Gonza, coach de Atletix, en competencia" },
   { src: "/quien-soy/gonza-05.webp", alt: "Gonza, coach de Atletix, en competencia" },
-  { src: "/quien-soy/gonza-06.webp", alt: "Gonza, coach de Atletix, en la calle" },
   { src: "/quien-soy/gonza-07.webp", alt: "Gonza, coach de Atletix, entrenamiento de fuerza" },
   { src: "/quien-soy/gonza-08.webp", alt: "Gonza, coach de Atletix, power free" },
+  { src: "/quien-soy/gonza-02.webp", alt: "Gonza, coach de Atletix, entrenando calistenia" },
   { src: "/quien-soy/gonza-09.webp", alt: "Gonza, coach de Atletix, en el gimnasio" },
 ];
 
@@ -91,7 +89,7 @@ export function QuienSoySection() {
           />
         </div>
       </div>
-      <div className="mt-2 grid grid-cols-9 gap-1">
+      <div className="mt-2 grid grid-cols-7 gap-1">
         {FOTOS.map((foto, i) => (
           <button
             key={foto.src}
