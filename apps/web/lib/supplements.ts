@@ -3,7 +3,7 @@ export type Producto = {
   marca: string;
   nombre: string;
   descripcion: string;
-  precio: number;
+  precio: number | null;
   imagen: string;
   etiqueta?: string;
 };
@@ -24,7 +24,7 @@ export const PRODUCTOS: Producto[] = [
     marca: "Star Nutrition",
     nombre: "Proteína 1kg",
     descripcion: "Whey protein para recuperación y masa muscular.",
-    precio: 65000,
+    precio: 85000,
     imagen: "/suplementos/proteina-1kg.webp",
   },
   {
@@ -32,7 +32,7 @@ export const PRODUCTOS: Producto[] = [
     marca: "Star Nutrition",
     nombre: "Creatina 300g",
     descripcion: "Monohidratada. Fuerza, potencia y volumen.",
-    precio: 32000,
+    precio: 29000,
     imagen: "/suplementos/creatina-300g.webp",
   },
   {
@@ -49,7 +49,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Combo Proteína 1kg + Creatina",
     descripcion: "Proteína (gusto a elección / stock) + creatina 300g.",
     etiqueta: "Ahorrás más",
-    precio: 93000,
+    precio: null,
     imagen: "/suplementos/combo.webp",
   },
 ];

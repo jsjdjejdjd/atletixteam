@@ -39,14 +39,18 @@ export function ProductCard({ producto }: { producto: Producto }) {
         </p>
         <h3 className="mt-2 font-bold">{producto.nombre}</h3>
         <p className="mt-2 text-[15px] leading-relaxed text-zinc-400">{producto.descripcion}</p>
-        <p className="mt-4 text-lg font-black">{formatearPrecio(producto.precio)}</p>
+        {producto.precio != null ? (
+          <p className="mt-4 text-lg font-black">{formatearPrecio(producto.precio)}</p>
+        ) : (
+          <p className="mt-4 text-sm font-semibold text-zinc-400">Consultá precio por WhatsApp</p>
+        )}
         <a
           href={linkWhatsApp(producto.nombre)}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-5 block w-full rounded-full bg-white px-4 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
         >
-          Pedir por WhatsApp
+          {producto.precio != null ? "Pedir por WhatsApp" : "Consultar por WhatsApp"}
         </a>
       </div>
     </div>
