@@ -6,7 +6,6 @@ const FOTOS = [
   { src: "/quien-soy/gonza-01.webp", alt: "Gonza, coach de Atletix" },
   { src: "/quien-soy/gonza-04.webp", alt: "Gonza, coach de Atletix, en competencia" },
   { src: "/quien-soy/gonza-05.webp", alt: "Gonza, coach de Atletix, en competencia" },
-  { src: "/quien-soy/gonza-07.webp", alt: "Gonza, coach de Atletix, entrenamiento de fuerza" },
   { src: "/quien-soy/gonza-08.webp", alt: "Gonza, coach de Atletix, power free" },
   { src: "/quien-soy/gonza-02.webp", alt: "Gonza, coach de Atletix, entrenando calistenia" },
   { src: "/quien-soy/gonza-09.webp", alt: "Gonza, coach de Atletix, en el gimnasio" },
@@ -24,7 +23,7 @@ const STATS: Stat[] = [
   { value: 4, label: "años de experiencia" },
   { value: 30, prefix: "+", label: "alumnos" },
   { value: 0, valueText: "Coach", label: "certificado" },
-  { value: 0, valueText: "🥈🥈+🥇", label: "podios" },
+  { value: 0, valueText: "🥇 1 oro · 🥈 2 platas", label: "" },
 ];
 
 function useInView(threshold = 0.2) {
@@ -89,7 +88,7 @@ export function QuienSoySection() {
           />
         </div>
       </div>
-      <div className="mt-2 grid grid-cols-7 gap-1">
+      <div className="mt-2 grid grid-cols-6 gap-1">
         {FOTOS.map((foto, i) => (
           <button
             key={foto.src}
@@ -106,7 +105,7 @@ export function QuienSoySection() {
       </div>
 
       <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-        Soy <span className="font-semibold text-white">Gonza</span> (21), coach de Atletix. De entrenar sin rumbo en 2021 a competir en <span className="font-semibold text-white">power free</span>.
+        Soy Gonza (21), coach de Atletix. Entrené sin rumbo. Hoy te ayudo a que cada hora cuente.
       </p>
       <p className="mt-2 text-xs leading-relaxed text-zinc-400">
         “La calidad del entrenamiento supera a la cantidad.”
@@ -114,11 +113,11 @@ export function QuienSoySection() {
 
       <div ref={statsView.ref} className="mt-3 grid grid-cols-2 gap-1.5">
         {STATS.map((s) => (
-          <div key={s.label} className="rounded-lg border border-zinc-800 bg-zinc-950/50 px-2 py-1.5 text-[11px] text-zinc-400">
+          <div key={s.label || s.valueText || String(s.value)} className="rounded-lg border border-zinc-800 bg-zinc-950/50 px-2 py-1.5 text-[11px] text-zinc-400">
             <span className="font-bold text-white">
               {s.valueText ? s.valueText : <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} active={statsView.visible} />}
-            </span>{" "}
-            {s.label}
+            </span>
+            {s.label ? <> {s.label}</> : null}
           </div>
         ))}
       </div>
@@ -129,7 +128,7 @@ export function QuienSoySection() {
         rel="noopener noreferrer"
         className="mt-3 block w-full rounded-full bg-white px-4 py-2.5 text-center text-xs font-bold text-zinc-950 transition hover:bg-zinc-200"
       >
-        Hablemos por WhatsApp
+        Escribime por WhatsApp
       </a>
     </div>
   );
