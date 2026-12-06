@@ -157,44 +157,49 @@ export default function Home() {
 
       <main className="flex-1">
         {/* ===== Hero ===== */}
-        <section className="mx-auto w-full max-w-6xl px-5 pt-24 pb-20 text-center sm:px-6 sm:pt-28">
-          <p className="mb-8 inline-flex items-center gap-2 rounded-full border border-zinc-800 px-5 py-2 text-xs font-semibold tracking-[0.25em] text-zinc-400 uppercase">
-            ATLETIX TRAINING SYSTEM
-          </p>
-          <h1 className="mx-auto max-w-4xl text-[2.6rem] leading-[1.05] font-black tracking-tight text-balance sm:text-7xl sm:leading-tight">
-            ENTRENÁ CON <span className="text-zinc-500">PROPÓSITO</span>.
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-zinc-300 sm:mt-8">
-            No se trata solamente de entrenar más.
-            <br />
-            Se trata de <span className="font-bold text-white">entrenar mejor</span>.
-          </p>
-          <p className="mx-auto mt-5 max-w-2xl text-pretty text-zinc-400">
-            Planificación personalizada, seguimiento de tu rendimiento y progresiones
-            diseñadas para que puedas avanzar de forma estructurada hacia tu
-            próximo nivel.
-          </p>
-          <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:mt-14 sm:flex-row sm:gap-4">
-            <Link
-              href="/register"
-              className="w-full rounded-full bg-white px-8 py-4 text-base font-bold text-zinc-950 transition hover:bg-zinc-200 sm:w-auto"
-            >
-              EMPEZAR MI PROGRAMA
-            </Link>
-            <Link
-              href="/login"
-              className="w-full rounded-full border border-zinc-800 px-8 py-4 text-base font-semibold text-zinc-300 transition hover:border-zinc-600 hover:text-white sm:w-auto"
-            >
-              INICIAR SESIÓN
-            </Link>
+        <section className="mx-auto w-full max-w-6xl px-5 pt-16 pb-14 sm:px-6 sm:pt-20">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
+            <div className="text-center lg:pt-6 lg:text-left">
+              <p className="mb-8 inline-flex items-center gap-2 rounded-full border border-zinc-800 px-5 py-2 text-xs font-semibold tracking-[0.25em] text-zinc-400 uppercase">
+                ATLETIX TRAINING SYSTEM
+              </p>
+              <h1 className="mx-auto max-w-4xl text-[2.6rem] leading-[1.05] font-black tracking-tight text-balance sm:text-6xl sm:leading-tight lg:mx-0">
+                ENTRENÁ CON <span className="text-zinc-500">PROPÓSITO</span>.
+              </h1>
+              <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-zinc-300 sm:mt-8 lg:mx-0">
+                No se trata solamente de entrenar más.
+                <br />
+                Se trata de <span className="font-bold text-white">entrenar mejor</span>.
+              </p>
+              <p className="mx-auto mt-5 max-w-2xl text-pretty text-zinc-400 lg:mx-0">
+                Planificación personalizada, seguimiento de tu rendimiento y progresiones
+                diseñadas para que puedas avanzar de forma estructurada hacia tu
+                próximo nivel.
+              </p>
+              <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start">
+                <Link
+                  href="/register"
+                  className="w-full rounded-full bg-white px-8 py-4 text-base font-bold text-zinc-950 transition hover:bg-zinc-200 sm:w-auto"
+                >
+                  EMPEZAR MI PROGRAMA
+                </Link>
+                <Link
+                  href="/login"
+                  className="w-full rounded-full border border-zinc-800 px-8 py-4 text-base font-semibold text-zinc-300 transition hover:border-zinc-600 hover:text-white sm:w-auto"
+                >
+                  INICIAR SESIÓN
+                </Link>
+              </div>
+              <p className="mt-10 text-xs font-bold tracking-[0.3em] text-zinc-500 uppercase">
+                PLANIFICÁ. ENTRENÁ. MEDÍ. EVOLUCIONÁ.
+              </p>
+            </div>
+
+            <div className="mx-auto w-full max-w-[340px] lg:mx-0 lg:justify-self-end">
+              <QuienSoySection />
+            </div>
           </div>
-
-          <p className="mx-auto mt-20 text-xs font-bold tracking-[0.3em] text-zinc-500 uppercase">
-            PLANIFICÁ. ENTRENÁ. MEDÍ. EVOLUCIONÁ.
-          </p>
         </section>
-
-        <QuienSoySection />
 
         {/* ===== Método ===== */}
         <section id="metodo" className="border-t border-zinc-900 py-16 sm:py-20">
