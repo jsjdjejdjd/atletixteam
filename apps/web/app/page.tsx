@@ -32,35 +32,41 @@ const niveles = [
 const programas = [
   {
     nombre: "Arrancá desde cero",
-    kicker: "Empezá hoy",
-    desc: "¿Nunca entrenaste o hace años que no movés el cuerpo? No importa. Arrancamos de a poco, sin presión y a tu ritmo: primero el hábito, después la fuerza.",
+    kicker: "Calistenia",
+    imagen: "/programas/calistenia-desde-cero.jpg",
+    imagenAlt: "Persona entrenando calistenia al aire libre",
+    desc: "El primer paso es el más importante. Nosotros te lo hacemos fácil. ¿Hace años que no entrenás, o nunca lo hiciste? Perfecto, este plan es para vos. Empezamos de a poco, sin presión y a tu ritmo. Primero construimos el hábito; la fuerza viene sola.",
     puntos: [
-      "Rutinas cortas, pensadas para que no las faltes",
-      "Sin equipamiento ni experiencia previa",
-      "Un plan que empieza por tu nivel real",
+      "Rutinas cortas que realmente vas a cumplir",
+      "Sin equipamiento ni experiencia: entrenás en casa, hoy mismo",
+      "Arrancás desde tu nivel real, no desde el de otro",
     ],
+    cta: "Quiero empezar ahora →",
   },
   {
     nombre: "Rendimiento",
     kicker: "Calistenia",
-    desc: "Planes serios para mejorar tu rendimiento y verlo en los números.",
-    puntos: ["Fuerza con tu cuerpo y con cargas", "RIR, descargas y seguimiento"],
-  },
-  {
-    nombre: "Musculación / Gimnasio",
-    kicker: "Gimnasio",
-    desc: "¿Ya vas al gimnasio pero entrenás sin una guía clara? Te armamos la planificación para que cada semana sumes de verdad.",
+    imagen: "/programas/rendimiento-calistenia.jpg",
+    imagenAlt: "Atleta entrenando calistenia",
+    desc: "Dejá de adivinar. Empezá a progresar. Planes serios para quienes quieren más fuerza y verla reflejada en los números, semana a semana.",
     puntos: [
-      "Rutinas por objetivo: fuerza, volumen o ambas",
-      "Cargas, series y RIR planificados para vos",
-      "Seguimiento y ajustes según tu evolución",
+      "Fuerza con tu peso corporal y con cargas",
+      "RIR, descargas y seguimiento para que nunca te estanques",
     ],
+    cta: "Quiero mejorar mi rendimiento →",
   },
   {
     nombre: "Nivel competitivo",
-    kicker: "Calistenia",
-    desc: "Ruta de atleta: entrená con propósito de competir y rendir.",
-    puntos: ["Street lifting y rutas de competencia", "Bloques, picos y descargas"],
+    kicker: "Calistenia y fuerza",
+    imagen: "/programas/nivel-competitivo.jpg",
+    imagenAlt: "Atleta en competencia de calistenia",
+    desc: "Entrená como un atleta. Competí como uno. Elegí tu disciplina y te armamos la ruta para llegar a la competencia en tu mejor forma.",
+    puntos: [
+      "Planificación específica para tu disciplina",
+      "Bloques, picos y descargas para llegar en el punto justo",
+      "Seguimiento constante y ajustes según tu evolución",
+    ],
+    cta: "Quiero competir, ¿me ayudás? →",
   },
 ];
 
@@ -185,44 +191,55 @@ export default function Home() {
               title="Programas para cada etapa"
               sub="Del sedentario al atleta: elegí tu punto de partida, el plan se adapta."
             />
-            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
+            <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
               {programas.map((c) => (
-                <div key={c.nombre} className="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-7 sm:p-8">
-                  <p className="text-sm font-black tracking-[0.2em] text-zinc-500 uppercase">
-                    {c.kicker}
-                  </p>
-                  <h3 className="mt-3 text-xl font-extrabold">{c.nombre}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">{c.desc}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {niveles.map((n) => (
-                      <span
-                        key={n.t}
-                        className={
-                          n.elite
-                            ? "rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1.5 text-xs font-semibold text-emerald-300"
-                            : "rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300"
-                        }
-                      >
-                        {n.t}
-                      </span>
-                    ))}
+                <div key={c.nombre} className="flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-900">
+                    <img
+                      src={c.imagen}
+                      alt={c.imagenAlt}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent" />
+                    <p className="absolute bottom-4 left-5 text-sm font-black tracking-[0.2em] text-zinc-200 uppercase">
+                      {c.kicker}
+                    </p>
                   </div>
-                  <ul className="mt-6 flex flex-col gap-3">
-                    {c.puntos.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-zinc-300">
-                        <span className="mt-0.5 text-emerald-400">✓</span>
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href={linkProgramaWhatsApp(c.nombre)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto block w-full rounded-full bg-white px-5 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
-                  >
-                    Consultar planificación
-                  </a>
+                  <div className="flex flex-1 flex-col p-7 sm:p-8">
+                    <h3 className="text-xl font-extrabold">{c.nombre}</h3>
+                    <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">{c.desc}</p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {niveles.map((n) => (
+                        <span
+                          key={n.t}
+                          className={
+                            n.elite
+                              ? "rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1.5 text-xs font-semibold text-emerald-300"
+                              : "rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300"
+                          }
+                        >
+                          {n.t}
+                        </span>
+                      ))}
+                    </div>
+                    <ul className="mt-6 flex flex-col gap-3">
+                      {c.puntos.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-zinc-300">
+                          <span className="mt-0.5 text-emerald-400">✓</span>
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                    <a
+                      href={linkProgramaWhatsApp(c.nombre)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-8 block w-full rounded-full bg-white px-5 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+                    >
+                      {c.cta}
+                    </a>
+                  </div>
                 </div>
               ))}
             </div>
