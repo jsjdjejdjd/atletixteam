@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PRODUCTOS, WHATSAPP_NUMERO, linkWhatsApp } from "@/lib/supplements";
 import { ProductCard } from "@/components/supplements/product-card";
+import { QuienSoySection } from "@/components/landing/quien-soy";
 
 function linkProgramaWhatsApp(nombre: string): string {
   const texto = `Hola! Quiero más información sobre el programa ${nombre}.`;
@@ -22,12 +23,7 @@ const pasos = [
   { n: "04", t: "Planificá y rompela", d: "Entrenar sin plan es entrenar a ciegas. Con una progresión clara, cada semana suma." },
 ];
 
-const niveles = [
-  { t: "Principiante (desde cero)", elite: false },
-  { t: "Intermedio", elite: false },
-  { t: "Avanzado", elite: false },
-  { t: "Élite", elite: true },
-];
+const nivelesBase = ["Principiante (desde cero)", "Intermedio", "Avanzado", "Élite"];
 
 const programas = [
   {
@@ -36,6 +32,7 @@ const programas = [
     imagen: "/programas/calistenia-desde-cero.jpg",
     imagenAlt: "Persona entrenando calistenia al aire libre",
     desc: "El primer paso es el más importante. Nosotros te lo hacemos fácil. ¿Hace años que no entrenás, o nunca lo hiciste? Perfecto, este plan es para vos. Empezamos de a poco, sin presión y a tu ritmo. Primero construimos el hábito; la fuerza viene sola.",
+    niveles: nivelesBase,
     puntos: [
       "Rutinas cortas que realmente vas a cumplir",
       "Sin equipamiento ni experiencia: entrenás en casa, hoy mismo",
@@ -49,6 +46,7 @@ const programas = [
     imagen: "/programas/rendimiento-calistenia.jpg",
     imagenAlt: "Atleta entrenando calistenia",
     desc: "Dejá de adivinar. Empezá a progresar. Planes serios para quienes quieren más fuerza y verla reflejada en los números, semana a semana.",
+    niveles: nivelesBase,
     puntos: [
       "Fuerza con tu peso corporal y con cargas",
       "RIR, descargas y seguimiento para que nunca te estanques",
@@ -61,12 +59,44 @@ const programas = [
     imagen: "/programas/nivel-competitivo.jpg",
     imagenAlt: "Atleta en competencia de calistenia",
     desc: "Entrená como un atleta. Competí como uno. Elegí tu disciplina y te armamos la ruta para llegar a la competencia en tu mejor forma.",
+    niveles: nivelesBase,
     puntos: [
       "Planificación específica para tu disciplina",
       "Bloques, picos y descargas para llegar en el punto justo",
       "Seguimiento constante y ajustes según tu evolución",
     ],
     cta: "Quiero competir, ¿me ayudás? →",
+  },
+  {
+    nombre: "Musculación / Gimnasio",
+    kicker: "Gimnasio",
+    imagen: "/programas/musculacion-gimnasio.jpg",
+    imagenAlt: "Persona entrenando en el gimnasio",
+    desc: "Ir al gimnasio no alcanza. Hay que ir con un plan. ¿Entrenás pero sentís que no avanzás? Te armamos una planificación a tu medida para que cada semana sume de verdad, sin perder tiempo ni energía.",
+    niveles: nivelesBase,
+    puntos: [
+      "Rutinas según tu objetivo: fuerza, volumen o ambas",
+      "Cargas, series y RIR planificados especialmente para vos",
+      "Seguimiento y ajustes según cómo evolucionás",
+    ],
+    cta: "Quiero mi planificación →",
+  },
+  {
+    nombre: "GAP Funcional",
+    kicker: "Para mujeres · Gimnasio y casa",
+    imagen: "/programas/gap-funcional.jpg",
+    imagenAlt: "Mujer entrenando glúteos, abdomen y piernas",
+    desc: "Fuerza, tono y energía. Entrená con un plan, no a ciegas. Un programa pensado para trabajar glúteos, abdomen y piernas con ejercicios funcionales, progresivos y adaptados a tu nivel. Sin extremos, sin mil horas: entrenás mejor y ves cambios reales.",
+    niveles: ["Principiante (desde cero)", "Intermedio", "Avanzado"],
+    puntos: [
+      "Rutinas de 3 o 4 días por semana, de 1 hora o menos",
+      "Podés entrenar en el gimnasio o en casa, con poco equipamiento",
+      "Fuerza + movilidad + core, no solo estética",
+      "Progresión semanal y ajustes según tu evolución",
+      "Seguimiento personalizado por WhatsApp",
+    ],
+    cta: "Quiero mi plan GAP →",
+    whatsapp: "https://wa.me/5493482651550?text=Hola!%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20programa%20GAP%20Funcional.",
   },
 ];
 
@@ -210,16 +240,12 @@ export default function Home() {
                     <h3 className="text-xl font-extrabold">{c.nombre}</h3>
                     <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">{c.desc}</p>
                     <div className="mt-5 flex flex-wrap gap-2">
-                      {niveles.map((n) => (
+                      {c.niveles.map((n) => (
                         <span
-                          key={n.t}
-                          className={
-                            n.elite
-                              ? "rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1.5 text-xs font-semibold text-emerald-300"
-                              : "rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300"
-                          }
+                          key={n}
+                          className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-300"
                         >
-                          {n.t}
+                          {n}
                         </span>
                       ))}
                     </div>
@@ -232,7 +258,7 @@ export default function Home() {
                       ))}
                     </ul>
                     <a
-                      href={linkProgramaWhatsApp(c.nombre)}
+                      href={"whatsapp" in c && c.whatsapp ? c.whatsapp : linkProgramaWhatsApp(c.nombre)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-8 block w-full rounded-full bg-white px-5 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
@@ -245,6 +271,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <QuienSoySection />
 
         {/* ===== Suplementos ===== */}
         <section id="suplementos" className="border-t border-zinc-900 py-16 sm:py-20">
