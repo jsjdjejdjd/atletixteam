@@ -8,7 +8,6 @@ const FOTOS = [
   { src: "/quien-soy/gonza-05.webp", alt: "Gonza, coach de Atletix, en competencia" },
   { src: "/quien-soy/gonza-08.webp", alt: "Gonza, coach de Atletix, power free" },
   { src: "/quien-soy/gonza-02.webp", alt: "Gonza, coach de Atletix, entrenando calistenia" },
-  { src: "/quien-soy/gonza-09.webp", alt: "Gonza, coach de Atletix, en el gimnasio" },
 ];
 
 type Stat = {
@@ -88,7 +87,7 @@ export function QuienSoySection() {
           />
         </div>
       </div>
-      <div className="mt-2 grid grid-cols-6 gap-1">
+      <div className="mt-2 grid grid-cols-5 gap-1">
         {FOTOS.map((foto, i) => (
           <button
             key={foto.src}
