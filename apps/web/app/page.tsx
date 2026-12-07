@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PRODUCTOS, WHATSAPP_NUMERO, linkWhatsApp } from "@/lib/supplements";
 import { ProductCard } from "@/components/supplements/product-card";
 import { QuienSoySection } from "@/components/landing/quien-soy";
+import { SHOW_TESTIMONIALS, TESTIMONIALS } from "@/lib/testimonials";
 
 function linkProgramaWhatsApp(nombre: string): string {
   const texto = `Hola! Quiero más información sobre el programa ${nombre}.`;
@@ -18,7 +19,7 @@ function Logo() {
 
 const pasos = [
   { n: "01", t: "Creá tu cuenta", d: "Registrate gratis y contanos desde qué nivel arrancás." },
-  { n: "02", t: "Elegí tu programa", d: "Calistenia General, Planche o Front Lever, con bloques pensados para vos." },
+    { n: "02", t: "Elegí tu programa", d: "Calistenia, Rendimiento, Nivel competitivo, Gimnasio o GAP Funcional, con bloques pensados para vos." },
   { n: "03", t: "Entrená y registrá", d: "Cada sesión queda anotada: series, cargas, RIR y videos de tu técnica." },
   { n: "04", t: "Planificá y rompela", d: "Entrenar sin plan es entrenar a ciegas. Con una progresión clara, cada semana suma." },
 ];
@@ -39,6 +40,7 @@ const programas = [
       "Arrancás desde tu nivel real, no desde el de otro",
     ],
     cta: "Quiero empezar ahora →",
+    precio: "",
   },
   {
     nombre: "Rendimiento",
@@ -52,6 +54,7 @@ const programas = [
       "RIR, descargas y seguimiento para que nunca te estanques",
     ],
     cta: "Quiero mejorar mi rendimiento →",
+    precio: "",
   },
   {
     nombre: "Nivel competitivo",
@@ -60,12 +63,14 @@ const programas = [
     imagenAlt: "Atleta en competencia de calistenia",
     desc: "Entrená como un atleta. Competí como uno. Elegí tu disciplina y te armamos la ruta para llegar a la competencia en tu mejor forma.",
     niveles: nivelesBase,
+    disciplinas: ["Powerlifting", "Power Free", "Básicos"],
     puntos: [
       "Planificación específica para tu disciplina",
       "Bloques, picos y descargas para llegar en el punto justo",
       "Seguimiento constante y ajustes según tu evolución",
     ],
     cta: "Quiero competir, ¿me ayudás? →",
+    precio: "",
   },
   {
     nombre: "Musculación / Gimnasio",
@@ -80,6 +85,7 @@ const programas = [
       "Seguimiento y ajustes según cómo evolucionás",
     ],
     cta: "Quiero mi planificación →",
+    precio: "",
   },
   {
     nombre: "GAP Funcional",
@@ -97,6 +103,7 @@ const programas = [
     ],
     cta: "Quiero mi plan GAP →",
     whatsapp: "https://wa.me/5493482651550?text=Hola!%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20programa%20GAP%20Funcional.",
+    precio: "",
   },
 ];
 
@@ -125,7 +132,7 @@ export default function Home() {
   return (
     <div className="flex flex-1 flex-col">
       {/* ===== Encabezado ===== */}
-      <header className="sticky top-0 z-10 border-b border-zinc-900 bg-zinc-950/80 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#09090b]/70 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2.5">
             <Logo />
@@ -141,13 +148,13 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="hidden rounded-full border border-zinc-800 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white sm:block"
+              className="hidden rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-[#ff5a1f]/60 hover:text-white sm:block"
             >
               Ingresar
             </Link>
             <Link
               href="/register"
-              className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
+              className="rounded-full bg-gradient-brand px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(255,90,31,0.28)] transition hover:brightness-110 hover:-translate-y-0.5"
             >
               Crear cuenta
             </Link>
@@ -190,7 +197,8 @@ export default function Home() {
                   INICIAR SESIÓN
                 </Link>
               </div>
-              <p className="mt-10 text-xs font-bold tracking-[0.3em] text-zinc-500 uppercase">
+              <p className="mt-4 text-sm text-zinc-400">+30 alumnos · Coach certificado · Competidor nacional</p>
+              <p className="mt-8 text-xs font-bold tracking-[0.3em] text-zinc-500 uppercase">
                 PLANIFICÁ. ENTRENÁ. MEDÍ. EVOLUCIONÁ.
               </p>
             </div>
@@ -207,6 +215,7 @@ export default function Home() {
             <SectionTitle
               kicker="Cómo funciona"
               title="Cuatro pasos para transformar tu cuerpo"
+              sub="Escribime por WhatsApp, te recomiendo el programa ideal y te activo tu cuenta."
             />
             <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {pasos.map((p) => (
@@ -256,6 +265,13 @@ export default function Home() {
                         </span>
                       ))}
                     </div>
+                    {"disciplinas" in c && c.disciplinas ? (
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {c.disciplinas.map((d) => (
+                          <span key={d} className="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] font-semibold text-zinc-300">{d}</span>
+                        ))}
+                      </div>
+                    ) : null}
                     <ul className="mt-4 flex flex-col gap-2">
                       {c.puntos.map((pt) => (
                         <li key={pt} className="flex items-start gap-2 text-sm leading-snug text-zinc-300">
@@ -272,12 +288,49 @@ export default function Home() {
                     >
                       {c.cta}
                     </a>
+                    <p className="mt-3 text-center text-xs text-zinc-500">
+                      {c.precio ? <>Desde <span className="font-semibold text-zinc-300">{c.precio}</span> · </> : null}
+                      Primera consulta sin compromiso
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
+
+        {/* ===== Testimonios ===== */}
+        {SHOW_TESTIMONIALS ? (
+          <section id="testimonios" className="border-t border-zinc-900 py-16 sm:py-20">
+            <div className="mx-auto w-full max-w-6xl px-6">
+              <SectionTitle
+                kicker="Resultados"
+                title="Resultados de mis alumnos"
+                sub="Personas reales que empezaron, sostuvieron el proceso y mejoraron."
+              />
+              <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+                {TESTIMONIALS.map((t, i) => (
+                  <div key={i} className="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
+                    <div className="flex items-center gap-3">
+                      {t.foto ? (
+                        <img src={t.foto} alt={"Foto de " + t.nombre} className="h-12 w-12 rounded-full object-cover" loading="lazy" />
+                      ) : (
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-zinc-800 text-sm font-bold text-zinc-400">
+                          {t.nombre.split(" ").filter(Boolean).slice(0,2).map(function(p){ return p[0]; }).join("")}
+                        </div>
+                      )}
+                      <div>
+                        <p className="font-bold text-white">{t.nombre}</p>
+                        <p className="text-xs text-zinc-500">{t.programa}</p>
+                      </div>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-zinc-300">“{t.texto}”</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {/* ===== Suplementos ===== */}
         <section id="suplementos" className="border-t border-zinc-900 py-16 sm:py-20">
@@ -344,6 +397,26 @@ export default function Home() {
                   q: "¿Puedo cambiar de programa cuando quiera?",
                   a: "Por supuesto. Elegí el programa en el catálogo y empezá cuando quieras; podés cambiarlo en cualquier momento.",
                 },
+                {
+                  q: "¿Cuánto cuesta?",
+                  a: "Depende del programa y del tipo de seguimiento. Escribime por WhatsApp y te paso la opción que mejor se adapta a tu objetivo (primera consulta sin compromiso).",
+                },
+                {
+                  q: "¿Cómo es el seguimiento?",
+                  a: "Recibís tu planificación, registrás tus entrenamientos y te doy ajustes según tu evolución. También podés consultarme por WhatsApp cuando lo necesites.",
+                },
+                {
+                  q: "¿Sirve para mujeres?",
+                  a: "Sí. Hay programas para todos los niveles y también GAP Funcional, pensado para mujeres que quieren entrenar glúteos, abdomen y piernas en gimnasio o en casa.",
+                },
+                {
+                  q: "¿Puedo entrenar en el gimnasio?",
+                  a: "Sí. Tengo programas para calistenia, para gimnasio/musculación y opciones que se adaptan según el equipamiento que tengas.",
+                },
+                {
+                  q: "¿Cuánto tarda en verse el progreso?",
+                  a: "Depende de tu punto de partida y tu constancia, pero en las primeras semanas ya vas a notar más orden, mejor técnica y mejores sensaciones. El progreso real se construye semana a semana.",
+                },
               ].map((f, i) => (
                 <details key={i} className="group rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
                   <summary className="cursor-pointer list-none font-bold">
@@ -389,7 +462,7 @@ export default function Home() {
       </main>
 
       {/* ===== Pie ===== */}
-      <footer id="contacto" className="border-t border-zinc-900 py-12">
+      <footer id="contacto" className="border-t border-zinc-900 py-12 pb-24 sm:pb-12">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-6 text-center">
           <div className="flex items-center gap-2.5">
             <Logo />
@@ -409,6 +482,19 @@ export default function Home() {
           </p>
         </div>
       </footer>
+
+      <a
+        href="https://wa.me/5493482651550?text=Hola!%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Atletix."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Escribime por WhatsApp"
+        className="fixed right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg transition hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+        style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 1rem)" }}
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-7 w-7">
+          <path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52ZM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.98-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.91-9.99 9.91Zm5.44-7.43c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+        </svg>
+      </a>
     </div>
   );
 }

@@ -6,6 +6,8 @@ export type Producto = {
   precio: number | null;
   imagen: string;
   etiqueta?: string;
+  /** Texto opcional de ahorro para combos/promos. Ej: "$8.000". Solo se muestra si está completo. */
+  ahorro?: string;
 };
 
 // ============================================================
@@ -48,8 +50,9 @@ export const PRODUCTOS: Producto[] = [
     marca: "Star Nutrition",
     nombre: "Combo Proteína 1kg + Creatina",
     descripcion: "Proteína (gusto a elección / stock) + creatina 300g.",
-    etiqueta: "Ahorrás más",
+    etiqueta: "Combo",
     precio: null,
+    ahorro: "", // COMPLETAR ej: "$8.000" -> mostrará "Ahorrás $8.000"
     imagen: "/suplementos/combo.webp",
   },
 ];

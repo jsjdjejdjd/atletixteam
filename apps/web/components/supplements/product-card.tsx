@@ -44,6 +44,9 @@ export function ProductCard({ producto }: { producto: Producto }) {
         ) : (
           <p className="mt-4 text-sm font-semibold text-zinc-400">Consultá precio por WhatsApp</p>
         )}
+        {producto.ahorro ? (
+          <p className="mt-1 text-sm font-semibold text-emerald-400">Ahorrás {producto.ahorro}</p>
+        ) : null}
         <a
           href={linkWhatsApp(producto.nombre)}
           target="_blank"

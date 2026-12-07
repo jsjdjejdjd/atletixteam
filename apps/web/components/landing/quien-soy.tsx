@@ -47,12 +47,13 @@ function useInView(threshold = 0.2) {
 }
 
 function CountUp({ value, prefix = "", suffix = "", active }: { value: number; prefix?: string; suffix?: string; active: boolean }) {
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(value);
   useEffect(() => {
     if (!active) return;
     let frame = 0;
     const duration = 1200;
     const start = performance.now();
+    setN(0);
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
