@@ -39,6 +39,17 @@ export function ProductCard({ producto }: { producto: Producto }) {
         </p>
         <h3 className="mt-2 text-xl font-extrabold leading-snug">{producto.nombre}</h3>
         <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">{producto.descripcion}</p>
+
+        {producto.sabores && producto.sabores.length > 0 ? (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {producto.sabores.map((s) => (
+              <span key={s} className="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-zinc-300">
+                {s}
+              </span>
+            ))}
+          </div>
+        ) : null}
+
         {producto.precio != null ? (
           <p className="mt-5 text-2xl font-black tracking-tight">{formatearPrecio(producto.precio)}</p>
         ) : (
@@ -47,6 +58,26 @@ export function ProductCard({ producto }: { producto: Producto }) {
         {producto.ahorro ? (
           <p className="mt-1 text-sm font-semibold text-emerald-400">Ahorrás {producto.ahorro}</p>
         ) : null}
+
+        {producto.detalles && producto.detalles.length > 0 ? (
+          <details className="group mt-5 rounded-2xl border border-zinc-800 bg-zinc-950/40 p-4">
+            <summary className="cursor-pointer list-none text-sm font-semibold text-zinc-200">
+              <span className="flex items-center justify-between gap-4">
+                Ver descripción completa
+                <span className="text-zinc-500 transition group-open:rotate-45">+</span>
+              </span>
+            </summary>
+            <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-400">
+              {producto.detalles.map((d, i) => (
+                <p key={i}>{d}</p>
+              ))}
+              {producto.nota ? <p className="text-zinc-300">{producto.nota}</p> : null}
+            </div>
+          </details>
+        ) : producto.nota ? (
+          <p className="mt-4 text-sm text-zinc-400">{producto.nota}</p>
+        ) : null}
+
         <a
           href={linkWhatsApp(producto.nombre)}
           target="_blank"
