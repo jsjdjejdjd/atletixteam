@@ -46,6 +46,14 @@ export const PRODUCTOS: Producto[] = [
     imagen: "/suplementos/citrato-magnesio-60.webp",
   },
   {
+    id: "multivitaminico-all-in-one",
+    marca: "Star Nutrition",
+    nombre: "Multivitamínico All in One 60 comprimidos",
+    descripcion: "Vitaminas y minerales para cubrir lo que el entrenamiento exige.",
+    precio: 20000,
+    imagen: "/suplementos/multivitaminico-star.webp",
+  },
+  {
     id: "combo-proteina-creatina",
     marca: "Star Nutrition",
     nombre: "Combo Proteína 1kg + Creatina",

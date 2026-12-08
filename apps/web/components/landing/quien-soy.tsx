@@ -66,16 +66,16 @@ function CountUp({ value, prefix = "", suffix = "", active }: { value: number; p
   return <span>{prefix}{n}{suffix}</span>;
 }
 
-export function QuienSoySection() {
+export function QuienSoySection({ full = false }: { full?: boolean }) {
   const [active, setActive] = useState(0);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(full);
   const { ref, visible } = useInView(0.15);
   const statsView = useInView(0.3);
 
   return (
     <div
       ref={ref}
-      className={`w-full max-w-[340px] rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4 text-left shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur transition-all duration-700 ${visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+      className={`w-full ${full ? "max-w-2xl" : "max-w-[340px]"} rounded-2xl border border-zinc-800 bg-zinc-900/50 ${full ? "p-6 sm:p-8" : "p-4"} text-left shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur transition-all duration-700 ${visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
     >
       <p className="text-[10px] font-bold tracking-[0.25em] text-zinc-500 uppercase">Detrás de Atletix</p>
       <p className="mt-2 text-sm font-semibold text-white">Una historia, un sueño y una forma de vivir el entrenamiento.</p>
@@ -106,7 +106,7 @@ export function QuienSoySection() {
         ))}
       </div>
 
-      <div className={`mt-3 space-y-3 text-xs leading-relaxed text-zinc-300 ${open ? "" : "max-h-56 overflow-hidden"}`}>
+      <div className={`mt-3 space-y-3 ${full ? "text-sm sm:text-base" : "text-xs"} leading-relaxed text-zinc-300 ${open ? "" : "max-h-56 overflow-hidden"}`}>
         <p>Hola, soy Gonzalo, tengo 21 años y soy creador de Atletix.</p>
         <p>Empecé a entrenar en 2022, sin imaginar todo lo que el entrenamiento iba a cambiar en mi vida. Al principio, como muchos, buscaba  ganar fuerza y superar mis propios límites. Pero con el paso del tiempo, la calistenia y el street workout se convirtieron en mucho más que una actividad física. Se transformaron en una pasión, una disciplina y una parte fundamental de quién soy.</p>
         <p>Cada entrenamiento, cada repetición y cada habilidad  me enseñaban algo nuevo. Aprendí que los resultados no llegan de un día para el otro, que el progreso muchas veces es lento y que detrás de cada objetivo alcanzado hay horas de esfuerzo, constancia y dedicación.</p>
@@ -129,13 +129,15 @@ export function QuienSoySection() {
       {!open ? (
         <div className="-mt-6 mb-1 h-6 bg-gradient-to-t from-zinc-900/90 to-transparent relative pointer-events-none" />
       ) : null}
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="mt-1 text-xs font-semibold text-white underline decoration-zinc-600 underline-offset-2 hover:decoration-white"
-      >
-        {open ? "Ver menos" : "Leer historia completa"}
-      </button>
+      {!full ? (
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="mt-1 text-xs font-semibold text-white underline decoration-zinc-600 underline-offset-2 hover:decoration-white"
+        >
+          {open ? "Ver menos" : "Leer historia completa"}
+        </button>
+      ) : null}
 
       <div ref={statsView.ref} className="mt-3 grid grid-cols-2 gap-1.5">
         {STATS.map((s) => (

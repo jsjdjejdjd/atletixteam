@@ -8,10 +8,10 @@ export function ProductCard({ producto }: { producto: Producto }) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40">
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-900">
+    <div className="group flex flex-col overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/50 shadow-[0_8px_30px_rgba(0,0,0,0.18)] transition duration-300 hover:-translate-y-1 hover:border-zinc-700 hover:shadow-[0_16px_40px_rgba(0,0,0,0.28)]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.08),_transparent_55%),linear-gradient(to_bottom,_#18181b,_#09090b)]">
         {producto.etiqueta ? (
-          <span className="absolute left-3 top-3 z-10 rounded-full bg-emerald-400 px-2.5 py-1 text-xs font-bold text-zinc-950">
+          <span className="absolute left-4 top-4 z-10 rounded-full bg-emerald-400 px-3 py-1 text-xs font-bold text-zinc-950 shadow">
             {producto.etiqueta}
           </span>
         ) : null}
@@ -27,22 +27,22 @@ export function ProductCard({ producto }: { producto: Producto }) {
           <img
             src={producto.imagen}
             alt={producto.nombre}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain p-6 transition duration-500 group-hover:scale-[1.03]"
             onError={() => setImgError(true)}
           />
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
         <p className="text-xs font-bold tracking-widest text-emerald-400 uppercase">
           {producto.marca}
         </p>
-        <h3 className="mt-2 font-bold">{producto.nombre}</h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-zinc-400">{producto.descripcion}</p>
+        <h3 className="mt-2 text-xl font-extrabold leading-snug">{producto.nombre}</h3>
+        <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">{producto.descripcion}</p>
         {producto.precio != null ? (
-          <p className="mt-4 text-lg font-black">{formatearPrecio(producto.precio)}</p>
+          <p className="mt-5 text-2xl font-black tracking-tight">{formatearPrecio(producto.precio)}</p>
         ) : (
-          <p className="mt-4 text-sm font-semibold text-zinc-400">Consultá precio por WhatsApp</p>
+          <p className="mt-5 text-sm font-semibold text-zinc-400">Consultá precio por WhatsApp</p>
         )}
         {producto.ahorro ? (
           <p className="mt-1 text-sm font-semibold text-emerald-400">Ahorrás {producto.ahorro}</p>
@@ -51,7 +51,7 @@ export function ProductCard({ producto }: { producto: Producto }) {
           href={linkWhatsApp(producto.nombre)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 block w-full rounded-full bg-white px-4 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+          className="mt-6 block w-full rounded-full bg-white px-5 py-3.5 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
         >
           {producto.precio != null ? "Pedir por WhatsApp" : "Consultar por WhatsApp"}
         </a>
