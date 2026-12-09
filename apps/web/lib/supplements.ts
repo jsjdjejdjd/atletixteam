@@ -30,7 +30,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Whey Protein 1 kg",
     descripcion: "Proteína de suero de leche para complementar tu alimentación, recuperar mejor y desarrollar masa muscular.",
     precio: 85000,
-    imagen: "/suplementos/proteina-1kg.webp",
+    imagen: "/suplementos/proteina-1kg.png",
     sabores: ["Chocolate", "Vainilla", "Frutilla"],
     detalles: [
       "La Whey Protein de Star Nutrition es un suplemento de proteína de suero de leche diseñado para complementar la alimentación diaria y facilitar el aporte de proteínas que el cuerpo necesita para recuperarse y desarrollar masa muscular.",
@@ -47,7 +47,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Creatina Monohidratada 300 g",
     descripcion: "Uno de los suplementos más estudiados para mejorar fuerza, potencia y rendimiento en esfuerzos intensos.",
     precio: 29000,
-    imagen: "/suplementos/creatina-300g.webp",
+    imagen: "/suplementos/creatina-300g.png",
     detalles: [
       "La creatina monohidratada de Star Nutrition es uno de los suplementos deportivos más estudiados y utilizados para mejorar el rendimiento en actividades físicas de alta intensidad y corta duración.",
       "La creatina participa en la regeneración de ATP, una de las principales fuentes de energía que utiliza el músculo durante esfuerzos explosivos, como dominadas lastradas, fondos, ejercicios de fuerza, sprints y movimientos de potencia.",
@@ -63,7 +63,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Citrato de Magnesio 60 cápsulas",
     descripcion: "Magnesio esencial para el funcionamiento muscular, la energía y el sistema nervioso.",
     precio: 20000,
-    imagen: "/suplementos/citrato-magnesio-60.webp",
+    imagen: "/suplementos/citrato-magnesio-60.png",
     detalles: [
       "El citrato de magnesio de Star Nutrition es un suplemento que aporta magnesio, un mineral esencial que participa en numerosas funciones del organismo relacionadas con el metabolismo energético, el funcionamiento muscular y el sistema nervioso.",
       "El magnesio interviene en procesos fundamentales para la contracción y relajación muscular, la producción de energía y el funcionamiento normal de los músculos. Mantener un aporte adecuado de este mineral es importante para las personas físicamente activas, especialmente cuando realizan entrenamientos frecuentes o tienen una alimentación que no cubre sus necesidades nutricionales.",
