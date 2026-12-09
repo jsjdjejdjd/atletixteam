@@ -27,6 +27,8 @@ export function ProductCard({ producto }: { producto: Producto }) {
           <img
             src={producto.imagen}
             alt={producto.nombre}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-contain p-6 mix-blend-lighten transition duration-500 group-hover:scale-[1.03]"
             onError={() => setImgError(true)}
           />

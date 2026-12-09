@@ -17,7 +17,7 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#09090b]/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#09090b]/85 backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2.5">
           <Logo />
@@ -30,16 +30,16 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href="/login"
-            className="hidden rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-[#ff5a1f]/60 hover:text-white sm:block"
+            className="rounded-full border border-white/15 px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-[#ff5a1f]/60 hover:text-white sm:px-5 sm:py-2.5 sm:text-sm"
           >
-            Ingresar
+            Iniciar sesión
           </Link>
           <Link
             href="/register"
-            className="rounded-full bg-gradient-brand px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(255,90,31,0.28)] transition hover:brightness-110 hover:-translate-y-0.5"
+            className="rounded-full bg-gradient-brand px-3 py-2 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(255,90,31,0.28)] transition hover:brightness-110 hover:-translate-y-0.5 sm:px-5 sm:py-2.5 sm:text-sm"
           >
             Crear cuenta
           </Link>

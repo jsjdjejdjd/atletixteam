@@ -85,7 +85,7 @@ export default function Home() {
         </section>
 
         {/* ===== Explorar secciones ===== */}
-        <section className="border-t border-zinc-900 py-16 sm:py-20">
+        <section className="cv-auto border-t border-zinc-900 py-16 sm:py-20">
           <div className="mx-auto w-full max-w-6xl px-6">
             <div className="flex flex-col items-center text-center">
               <p className="text-sm font-bold tracking-[0.3em] text-zinc-500 uppercase">Explorá</p>
@@ -110,6 +110,7 @@ export default function Home() {
                       alt={s.titulo}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent" />
                     <p className="absolute bottom-3 left-4 text-[11px] font-black tracking-[0.2em] text-zinc-200 uppercase">
