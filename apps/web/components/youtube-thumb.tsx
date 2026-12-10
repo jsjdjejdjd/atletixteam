@@ -77,14 +77,15 @@ export function YouTubeThumb({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`}
+        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
         alt={title ? `Miniatura del video de ${title}` : "Miniatura del video"}
         loading="lazy"
+        decoding="async"
         onError={() => setImgError(true)}
         className="aspect-video w-full object-cover"
       />
       <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/35">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/70 pl-0.5 text-sm text-white shadow-lg ring-1 ring-white/30">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-black/70 pl-0.5 text-base text-white shadow-lg ring-1 ring-white/30">
           ▶
         </span>
       </span>

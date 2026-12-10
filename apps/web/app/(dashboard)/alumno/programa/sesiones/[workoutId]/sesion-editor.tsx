@@ -142,7 +142,7 @@ export function SesionEditor({
                 <YouTubeThumb
                   url={row.video_url}
                   title={row.exercise_nombre}
-                  className="mt-3 w-full max-w-[200px]"
+                  className="mt-3 w-full max-w-[360px]"
                 />
               ) : null}
               <RowFields row={row} />

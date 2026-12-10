@@ -1148,7 +1148,7 @@ function ExerciseCard({
         <YouTubeThumb
           url={t.video_url}
           title={exercise.name}
-          className="mt-2.5 w-full max-w-[240px]"
+          className="mt-2.5 w-full max-w-[360px]"
         />
       ) : null}
 
