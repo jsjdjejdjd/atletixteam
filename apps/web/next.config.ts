@@ -12,8 +12,29 @@ for (const list of Object.values(os.networkInterfaces())) {
   }
 }
 
+// Las imágenes de public/ no llevan hash en el nombre, por eso usamos una
+// cache moderada: 1 día de cache + 7 días de stale-while-revalidate. En la
+// primera visita pesa igual, pero en las siguientes el navegador y el CDN
+// responden al instante y revalidan de fondo.
+const IMAGE_CACHE = [
+  {
+    key: "Cache-Control",
+    value: "public, max-age=86400, stale-while-revalidate=604800",
+  },
+];
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: localIpv4,
+  poweredByHeader: false,
+  async headers() {
+    return [
+      { source: "/suplementos/:all*(webp|png|jpg|jpeg|avif)", headers: IMAGE_CACHE },
+      { source: "/programas/:all*(webp|png|jpg|jpeg|avif)", headers: IMAGE_CACHE },
+      { source: "/quien-soy/:all*(webp|png|jpg|jpeg|avif)", headers: IMAGE_CACHE },
+      { source: "/og.jpg", headers: IMAGE_CACHE },
+      { source: "/apple-touch-icon.png", headers: IMAGE_CACHE },
+    ];
+  },
 };
 
 export default nextConfig;

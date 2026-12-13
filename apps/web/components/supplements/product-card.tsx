@@ -1,12 +1,12 @@
-"use client";
-
-import { useState } from "react";
 import type { Producto } from "@/lib/supplements";
 import { formatearPrecio, linkWhatsApp } from "@/lib/supplements";
 
+/**
+ * Tarjeta de producto. Es un Server Component a propósito: así la página de
+ * suplementos no hidrata JavaScript por cada tarjeta. Todo lo interactivo
+ * (hover, descripción expandible) es CSS nativo.
+ */
 export function ProductCard({ producto }: { producto: Producto }) {
-  const [imgError, setImgError] = useState(false);
-
   return (
     <div className="group flex flex-col overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/50 shadow-[0_8px_30px_rgba(0,0,0,0.18)] transition duration-300 hover:-translate-y-1 hover:border-zinc-700 hover:shadow-[0_16px_40px_rgba(0,0,0,0.28)]">
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.08),_transparent_55%),linear-gradient(to_bottom,_#18181b,_#09090b)]">
@@ -15,24 +15,16 @@ export function ProductCard({ producto }: { producto: Producto }) {
             {producto.etiqueta}
           </span>
         ) : null}
-        {imgError ? (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-zinc-600">
-            <span className="text-3xl font-black text-zinc-700">
-              {producto.marca.charAt(0)}
-            </span>
-            <span className="text-xs uppercase tracking-wider">Foto en breve</span>
-          </div>
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={producto.imagen}
-            alt={producto.nombre}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-contain p-6 mix-blend-lighten transition duration-500 group-hover:scale-[1.03]"
-            onError={() => setImgError(true)}
-          />
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={producto.imagen}
+          alt={producto.nombre}
+          loading="lazy"
+          decoding="async"
+          className={`h-full w-full object-contain p-6 transition duration-500 group-hover:scale-[1.03] ${
+            producto.fondoClaro ? "mix-blend-lighten" : ""
+          }`}
+        />
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">

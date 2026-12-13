@@ -11,6 +11,8 @@ export type Producto = {
   detalles?: string[];
   sabores?: string[];
   nota?: string;
+  /** Imagen con fondo claro: se mezcla con la tarjeta oscura para disimularlo. */
+  fondoClaro?: boolean;
 };
 
 // ============================================================
@@ -47,7 +49,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Creatina Monohidratada 300 g",
     descripcion: "Uno de los suplementos más estudiados para mejorar fuerza, potencia y rendimiento en esfuerzos intensos.",
     precio: 29000,
-    imagen: "/suplementos/creatina-300g.png",
+    imagen: "/suplementos/creatina-300g.webp",
     detalles: [
       "La creatina monohidratada de Star Nutrition es uno de los suplementos deportivos más estudiados y utilizados para mejorar el rendimiento en actividades físicas de alta intensidad y corta duración.",
       "La creatina participa en la regeneración de ATP, una de las principales fuentes de energía que utiliza el músculo durante esfuerzos explosivos, como dominadas lastradas, fondos, ejercicios de fuerza, sprints y movimientos de potencia.",
@@ -63,7 +65,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Citrato de Magnesio 60 cápsulas",
     descripcion: "Magnesio esencial para el funcionamiento muscular, la energía y el sistema nervioso.",
     precio: 20000,
-    imagen: "/suplementos/citrato-magnesio-60.png",
+    imagen: "/suplementos/citrato-magnesio-60.webp",
     detalles: [
       "El citrato de magnesio de Star Nutrition es un suplemento que aporta magnesio, un mineral esencial que participa en numerosas funciones del organismo relacionadas con el metabolismo energético, el funcionamiento muscular y el sistema nervioso.",
       "El magnesio interviene en procesos fundamentales para la contracción y relajación muscular, la producción de energía y el funcionamiento normal de los músculos. Mantener un aporte adecuado de este mineral es importante para las personas físicamente activas, especialmente cuando realizan entrenamientos frecuentes o tienen una alimentación que no cubre sus necesidades nutricionales.",
@@ -80,6 +82,7 @@ export const PRODUCTOS: Producto[] = [
     descripcion: "Vitaminas y minerales para cubrir lo que el entrenamiento exige.",
     precio: 20000,
     imagen: "/suplementos/multivitaminico-star.webp",
+    fondoClaro: true,
     detalles: [
       "Multivitamínico de Star Nutrition pensado para complementar la alimentación diaria con vitaminas y minerales clave para personas activas.",
       "Ayuda a cubrir micronutrientes que pueden faltar en la dieta y acompaña el rendimiento y la recuperación general.",

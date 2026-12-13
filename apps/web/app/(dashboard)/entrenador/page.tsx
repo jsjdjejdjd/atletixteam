@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { requireProfile } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -12,14 +12,7 @@ type AthleteRow = {
 };
 
 export default async function EntrenadorPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return <p className="text-zinc-500">Sin sesión.</p>;
-  }
+  const { supabase, user } = await requireProfile();
 
   const [athletesRes, programsRes] = await Promise.all([
     supabase

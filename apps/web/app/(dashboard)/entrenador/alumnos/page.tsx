@@ -29,11 +29,27 @@ export default async function AlumnosPage() {
   >[];
 
   const ids = athletes.map((a) => a.user_id);
+  const athleteIds = athletes.map((a) => a.id);
 
-  const { data: profiles } = await supabase
-    .from("profiles")
-    .select("id, nombre, apellido, email")
-    .in("id", ids.length ? ids : ["00000000-0000-0000-0000-000000000000"]);
+  const [profilesRes, assignmentsRes] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("id, nombre, apellido, email")
+      .in("id", ids.length ? ids : ["00000000-0000-0000-0000-000000000000"]),
+    supabase
+      .from("athlete_programs")
+      .select("athlete_id, program_id, estado")
+      .eq("estado", "activo")
+      .in(
+        "athlete_id",
+        athleteIds.length
+          ? athleteIds
+          : ["00000000-0000-0000-0000-000000000000"]
+      ),
+  ]);
+
+  const profiles = profilesRes.data;
+  const assignments = assignmentsRes.data;
 
   const profileMap = new Map(
     (profiles ?? []).map((p) => [
@@ -41,14 +57,6 @@ export default async function AlumnosPage() {
       [p.nombre, p.apellido].filter(Boolean).join(" ") || p.email || "Sin nombre",
     ])
   );
-
-  const { data: assignments } = await supabase
-    .from("athlete_programs")
-    .select("athlete_id, program_id, estado")
-    .eq("estado", "activo")
-    .in("athlete_id", athletes.map((a) => a.id).length
-      ? athletes.map((a) => a.id)
-      : ["00000000-0000-0000-0000-000000000000"]);
 
   const activeProgramIds = [
     ...new Set((assignments ?? []).map((asg) => asg.program_id)),

@@ -128,7 +128,23 @@ export default async function ProgramasCatalogoPage() {
     return res.data;
   }
 
-  const [programs, mine] = await Promise.all([fetchPrograms(), fetchMine()]);
+  const activeProgramsQuery = athlete
+    ? supabase
+        .from("athlete_programs")
+        .select("program_id")
+        .eq("athlete_id", athlete.id)
+        .eq("estado", "activo")
+    : Promise.resolve({ data: [] as { program_id: string }[] });
+
+  const [programs, mine, activeRes] = await Promise.all([
+    fetchPrograms(),
+    fetchMine(),
+    activeProgramsQuery,
+  ]);
+
+  const miProgramaIds = new Set(
+    (activeRes.data ?? []).map((a) => a.program_id)
+  );
 
   const listAll = (programs ?? []) as Program[];
   const misProgramas = (mine ?? []) as Program[];
@@ -146,16 +162,6 @@ export default async function ProgramasCatalogoPage() {
   const listAsesorias = esUsuarioSinEntrenador
     ? []
     : listAll.filter((p) => p.nombre in FAMILIA_ASESORIAS);
-
-  let miProgramaIds = new Set<string>();
-  if (athlete) {
-    const { data: active } = await supabase
-      .from("athlete_programs")
-      .select("program_id")
-      .eq("athlete_id", athlete.id)
-      .eq("estado", "activo");
-    miProgramaIds = new Set((active ?? []).map((a) => a.program_id));
-  }
 
   const nivelOrder = (n: string | null) => {
     const i = LEVELS.indexOf(n ?? "");
