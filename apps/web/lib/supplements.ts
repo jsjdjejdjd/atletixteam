@@ -30,7 +30,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Whey Protein 1 kg",
     descripcion: "Proteína de suero de leche para complementar tu alimentación, recuperar mejor y desarrollar masa muscular.",
     precio: 85000,
-    imagen: "/suplementos/proteina-1kg.png",
+    imagen: "/suplementos/proteina-1kg.webp",
     sabores: ["Chocolate", "Vainilla", "Frutilla"],
     detalles: [
       "La Whey Protein de Star Nutrition es un suplemento de proteína de suero de leche diseñado para complementar la alimentación diaria y facilitar el aporte de proteínas que el cuerpo necesita para recuperarse y desarrollar masa muscular.",
