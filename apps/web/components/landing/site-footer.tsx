@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LogoMark } from "./site-header";
 
 export function SiteFooter() {

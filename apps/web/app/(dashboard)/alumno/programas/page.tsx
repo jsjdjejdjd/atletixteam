@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
 import { EmptyState, LinkButton } from "@/components/ui";
 import { categoriaLabel, LEVELS, FAMILIA_ASESORIAS } from "@/lib/levels";
@@ -95,7 +96,7 @@ export default async function ProgramasCatalogoPage() {
     : publicAccessFilter;
 
   async function fetchPrograms() {
-    let res: { data: any[] | null; error: any } = await supabase
+    let res: { data: Program[] | null; error: unknown } = await supabase
       .from("programs")
       .select(selectFields)
       .eq("activo", true)
@@ -113,7 +114,7 @@ export default async function ProgramasCatalogoPage() {
   }
 
   async function fetchMine() {
-    let res: { data: any[] | null; error: any } = await supabase
+    let res: { data: Program[] | null; error: unknown } = await supabase
       .from("programs")
       .select(selectFields)
       .eq("created_by", user.id)
@@ -388,7 +389,7 @@ export default async function ProgramasCatalogoPage() {
                         <span className="rounded-md border border-zinc-700 px-2.5 py-1 text-[11px] font-semibold text-zinc-400">Próximamente</span>
                       ) : (
                         <>
-                          <a href="/alumno/programa" className="rounded-md border border-zinc-700 px-2.5 py-1 text-[11px] font-semibold text-zinc-200 transition hover:bg-zinc-800">Continuar</a>
+                          <Link href="/alumno/programa" className="rounded-md border border-zinc-700 px-2.5 py-1 text-[11px] font-semibold text-zinc-200 transition hover:bg-zinc-800">Continuar</Link>
                           <UnenrollButton programId={p.id} />
                         </>
                       )}

@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, tipos, tests y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Valores ficticios: el build no debe conectarse a la base real.
+      NEXT_PUBLIC_SUPABASE_URL: "https://ci.invalid"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "ci-anon-key"
+      SUPABASE_SERVICE_ROLE_KEY: "ci-service-role-key"
+      NEXT_PUBLIC_SITE_URL: "https://www.atletix.online"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint --workspace=@atletix/web
+
+      - name: Tipos
+        run: npm run typecheck --workspace=@atletix/web
+
+      - name: Tests unitarios
+        run: npm run test --workspace=@atletix/web
+
+      - name: Guard de placeholders
+        run: npm run check:placeholders --workspace=@atletix/web
+
+      - name: Build
+        run: npm run build --workspace=@atletix/web

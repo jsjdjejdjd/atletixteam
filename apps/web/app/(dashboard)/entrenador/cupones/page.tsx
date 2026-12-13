@@ -137,7 +137,7 @@ export default async function CuponesPage() {
                 : formatearPrecio(Number(cupon.valor));
             const vencido =
               cupon.expira_at != null &&
-              new Date(cupon.expira_at).getTime() < Date.now();
+              new Date(cupon.expira_at).getTime() < new Date().getTime();
             const agotado =
               cupon.usos_maximos != null && cupon.usos >= cupon.usos_maximos;
 

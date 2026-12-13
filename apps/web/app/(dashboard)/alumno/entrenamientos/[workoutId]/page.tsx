@@ -33,6 +33,20 @@ type Serie = {
   descanso?: number | null;
 };
 
+type WorkoutWeek = {
+  program_id: string | null;
+  program: { activo: boolean | null } | null;
+};
+
+type WorkoutRow = {
+  id: string;
+  nombre: string;
+  dia: number | null;
+  week_id: string | null;
+  es_combo: boolean | null;
+  week: WorkoutWeek | WorkoutWeek[] | null;
+};
+
 export default async function EntrenamientoAlumnoPage({
   params,
 }: {
@@ -43,7 +57,7 @@ export default async function EntrenamientoAlumnoPage({
 
   const hoy = new Date().toISOString().slice(0, 10);
 
-  let [workoutRes, weRes, libRes, draftRes] = await Promise.all([
+  const [workoutRes, initialWeRes, libRes, draftRes] = await Promise.all([
     supabase
       .from("workouts")
       .select("id, nombre, dia, week_id, es_combo, week:weeks(program_id, program:programs(activo))")
@@ -66,8 +80,9 @@ export default async function EntrenamientoAlumnoPage({
       .eq("workout_id", workoutId)
       .maybeSingle(),
   ]);
+  let weRes = initialWeRes;
 
-  let workout = workoutRes.data as any;
+  let workout = workoutRes.data as WorkoutRow | null;
   // Fallback: workouts de programas activos/publicos pueden no estar asignados via athlete_programs.
   if (!workout && process.env.SUPABASE_SERVICE_ROLE_KEY) {
     const admin = createAdminClient();
@@ -76,7 +91,7 @@ export default async function EntrenamientoAlumnoPage({
       .select("id, nombre, dia, week_id, es_combo, week:weeks(program_id, program:programs(activo))")
       .eq("id", workoutId)
       .single();
-    const w = adminWorkout.data as any;
+    const w = adminWorkout.data as WorkoutRow | null;
     const programActivo = Array.isArray(w?.week) ? w.week[0]?.program?.activo : w?.week?.program?.activo;
     if (w && programActivo) {
       workout = w;
@@ -85,7 +100,7 @@ export default async function EntrenamientoAlumnoPage({
         .select("*")
         .eq("workout_id", workoutId)
         .order("orden", { ascending: true });
-      weRes = adminWe as any;
+      weRes = adminWe as unknown as typeof weRes;
     }
   }
 

@@ -111,7 +111,7 @@ export function semanasDesde(base: SemanaPrograma[]): SemanaPrograma[] {
   const s2: SemanaPrograma = {
     ...clonarSemana(s1),
     numero: 2,
-    objetivo: "Subir volumen de trabajo. TODO: ajustar la carga a este nivel.",
+    objetivo: "Subir volumen de trabajo y ajustar la carga a este nivel.",
   };
   return [s1, s2, descargaDesde(s2, 3), descargaDesde(s2, 4)];
 }
@@ -507,7 +507,11 @@ export function scoreDeCombo(sesion: SesionPrograma): {
   equipos: Record<Equipo, number | null>;
 } | null {
   if (sesion.tipo !== "combo" || !sesion.combo?.length) return null;
-  const items = sesion.combo.map(({ equipo, ...it }) => it);
+  const items = sesion.combo.map((it) => ({
+    elemento: it.elemento,
+    unidad: it.unidad,
+    cantidad: it.cantidad,
+  }));
   const scores = {} as Record<Equipo, number | null>;
   let total = 0;
   for (const e of Object.keys(POWER_FREE_CATALOG["Plancha Full"]) as Equipo[]) {

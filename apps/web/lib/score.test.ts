@@ -14,7 +14,6 @@ import assert from "node:assert/strict";
 import {
   calculateComboScore,
   POWER_FREE_CATALOG,
-  EQUIPOS,
   type ComboItem,
 } from "./score.ts";
 

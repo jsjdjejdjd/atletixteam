@@ -16,7 +16,9 @@ export default function LoginPage() {
   const [redirect, setRedirect] = useState<string | null>(null);
 
   useEffect(() => {
+    // Sincroniza con la URL, que no existe durante el SSR.
     const r = new URLSearchParams(window.location.search).get("redirect");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- lectura única del query string del navegador
     if (r && r.startsWith("/") && !r.startsWith("//")) setRedirect(r);
   }, []);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useEffect, useMemo, useState } from "react";
+import { createElement, useEffect, useMemo, useState, type ElementType } from "react";
 
 export type ExerciseItem = {
   id: string;
@@ -53,6 +53,9 @@ function matchesGroup(ex: ExerciseItem, g: MuscleGroup) {
 }
 
 /* model-viewer is a web component loaded at runtime */
+const ModelViewer = "model-viewer" as unknown as ElementType;
+
+type ModelViewerElement = HTMLElement & { __atxBound?: boolean };
 
 export function AnatomiaViewer({ exercises }: { exercises: ExerciseItem[] }) {
   const [selected, setSelected] = useState<string>("pecho");
@@ -61,6 +64,8 @@ export function AnatomiaViewer({ exercises }: { exercises: ExerciseItem[] }) {
   const [src, setSrc] = useState(MODEL_URL);
 
   useEffect(() => {
+    // Sincroniza con el registro de custom elements del navegador.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- el web component solo existe en el cliente
     if (customElements.get("model-viewer")) { setReady(true); return; }
     const s = document.createElement("script");
     s.type = "module";
@@ -88,7 +93,7 @@ export function AnatomiaViewer({ exercises }: { exercises: ExerciseItem[] }) {
             </div>
           ) : ready ? (
             createElement(
-              "model-viewer" as any,
+              ModelViewer,
               {
                 src,
                 alt: "Modelo anatómico muscular 3D",
@@ -102,9 +107,9 @@ export function AnatomiaViewer({ exercises }: { exercises: ExerciseItem[] }) {
                 loading: "eager",
                 reveal: "auto",
                 style: { width: "100%", height: "100%", background: "transparent" },
-                ref: (el: any) => {
-                  if (!el || (el as any).__atxBound) return;
-                  (el as any).__atxBound = true;
+                ref: (el: ModelViewerElement | null) => {
+                  if (!el || el.__atxBound) return;
+                  el.__atxBound = true;
                   el.addEventListener("error", () => {
                     if (src !== MODEL_FALLBACK_URL) setSrc(MODEL_FALLBACK_URL);
                     else setLoadError("No se pudo cargar el modelo 3D.");

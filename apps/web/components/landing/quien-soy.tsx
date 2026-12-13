@@ -53,6 +53,7 @@ function CountUp({ value, prefix = "", suffix = "", active }: { value: number; p
     let frame = 0;
     const duration = 1200;
     const start = performance.now();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reinicia la animación al entrar en viewport
     setN(0);
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
@@ -70,7 +71,7 @@ export function QuienSoySection({ full = false }: { full?: boolean }) {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(full);
   const { ref, visible } = useInView(0.15);
-  const statsView = useInView(0.3);
+  const { ref: statsRef, visible: statsVisible } = useInView(0.3);
 
   return (
     <div
@@ -139,11 +140,11 @@ export function QuienSoySection({ full = false }: { full?: boolean }) {
         </button>
       ) : null}
 
-      <div ref={statsView.ref} className="mt-3 grid grid-cols-2 gap-1.5">
+      <div ref={statsRef} className="mt-3 grid grid-cols-2 gap-1.5">
         {STATS.map((s) => (
           <div key={s.label || s.valueText || String(s.value)} className="rounded-lg border border-zinc-800 bg-zinc-950/50 px-2 py-1.5 text-[11px] text-zinc-400">
             <span className="font-bold text-white">
-              {s.valueText ? s.valueText : <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} active={statsView.visible} />}
+              {s.valueText ? s.valueText : <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} active={statsVisible} />}
             </span>
             {s.label ? <> {s.label}</> : null}
           </div>

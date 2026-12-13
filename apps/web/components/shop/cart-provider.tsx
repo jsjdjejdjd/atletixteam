@@ -90,8 +90,10 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
           lineas?: unknown;
           cupon?: unknown;
         };
+        /* eslint-disable react-hooks/set-state-in-effect -- hidratación única desde localStorage, no disponible en SSR */
         setLineas(normalizarLineas(parsed?.lineas));
         setCupon(normalizarCupon(parsed?.cupon));
+        /* eslint-enable react-hooks/set-state-in-effect */
       }
     } catch {
       // localStorage roto o bloqueado: arrancamos con carrito vacío.

@@ -24,12 +24,13 @@ const ACTIVACION_CALENTAMIENTO_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
 export default async function ProgramasPage() {
   const { supabase, user } = await requireProfile();
 
-  let { data: programs, error } = await supabase
+  const res = await supabase
     .from("programs")
     .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, activo, imagen_url")
     .or(`entrenador_id.eq.${user.id},id.eq.${ACTIVACION_CALENTAMIENTO_ID}`)
     .order("created_at", { ascending: false });
-  if (error) {
+  let programs = res.data;
+  if (res.error) {
     const fb = await supabase
       .from("programs")
       .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, activo")
