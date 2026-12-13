@@ -24,8 +24,8 @@ const secciones = [
     href: "/suplementos",
     kicker: "Tienda",
     titulo: "Suplementos",
-    desc: "Star Nutrition original. Entrená fuerte, recuperá mejor.",
-    imagen: "/suplementos/proteina-1kg.webp",
+    desc: "Star nutrition - Productos de alta calidad.",
+    imagen: "/suplementos/bcaa.webp",
     cta: "Ver suplementos",
   },
   {
