@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/landing/site-footer";
 import { WhatsAppFloat } from "@/components/landing/whatsapp-float";
 import { SectionTitle } from "@/components/landing/section-title";
 import { ProductCard } from "@/components/supplements/product-card";
+import { CartBar } from "@/components/shop/cart-bar";
 import { PRODUCTOS, linkWhatsApp } from "@/lib/supplements";
 
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default function SuplementosPage() {
       </main>
       <SiteFooter />
       <WhatsAppFloat />
+      <CartBar />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -16,6 +16,16 @@ export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [redirect, setRedirect] = useState<string | null>(null);
+
+  useEffect(() => {
+    const r = new URLSearchParams(window.location.search).get("redirect");
+    if (r && r.startsWith("/") && !r.startsWith("//")) setRedirect(r);
+  }, []);
+
+  const loginHref = redirect
+    ? `/login?redirect=${encodeURIComponent(redirect)}`
+    : "/login";
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -49,7 +59,7 @@ export default function RegisterPage() {
       .eq("id", data.user?.id ?? "")
       .single();
 
-    router.push(profile?.rol === "admin" ? "/entrenador" : "/alumno");
+    router.push(destinoSeguro(profile?.rol));
     router.refresh();
   }
 
@@ -143,7 +153,7 @@ export default function RegisterPage() {
 
       <p className="text-center text-sm text-zinc-500">
         ¿Ya tenés cuenta?{" "}
-        <Link href="/login" className="font-semibold text-white transition hover:text-zinc-300">
+        <Link href={loginHref} className="font-semibold text-white transition hover:text-zinc-300">
           Ingresar
         </Link>
       </p>
@@ -159,4 +169,14 @@ function translateError(message: string): string {
   if (message.includes("rate") || message.includes("limit"))
     return "Hay muchos registros en poco tiempo. Esperá unos minutos y probá de nuevo.";
   return "No se pudo crear la cuenta. Verificá los datos.";
+}
+
+function destinoSeguro(rol: string | null | undefined): string {
+  if (typeof window !== "undefined") {
+    const redirect = new URLSearchParams(window.location.search).get("redirect");
+    if (redirect && redirect.startsWith("/") && !redirect.startsWith("//")) {
+      return redirect;
+    }
+  }
+  return rol === "admin" ? "/entrenador" : "/alumno";
 }

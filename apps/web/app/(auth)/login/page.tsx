@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -13,6 +13,16 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [redirect, setRedirect] = useState<string | null>(null);
+
+  useEffect(() => {
+    const r = new URLSearchParams(window.location.search).get("redirect");
+    if (r && r.startsWith("/") && !r.startsWith("//")) setRedirect(r);
+  }, []);
+
+  const registerHref = redirect
+    ? `/register?redirect=${encodeURIComponent(redirect)}`
+    : "/register";
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -36,7 +46,7 @@ export default function LoginPage() {
       .eq("id", (await supabase.auth.getUser()).data.user?.id ?? "")
       .single();
 
-    router.push(profile?.rol === "admin" ? "/entrenador" : "/alumno");
+    router.push(destinoSeguro(profile?.rol));
     router.refresh();
   }
 
@@ -101,7 +111,7 @@ export default function LoginPage() {
 
       <p className="text-center text-sm text-zinc-500">
         ¿No tenés cuenta?{" "}
-        <Link href="/register" className="font-semibold text-white transition hover:text-zinc-300">
+        <Link href={registerHref} className="font-semibold text-white transition hover:text-zinc-300">
           Crear cuenta
         </Link>
       </p>
@@ -117,4 +127,14 @@ function translateError(message: string): string {
   if (message.includes("rate limit"))
     return "Demasiados intentos. Esperá unos minutos y volvé a intentar.";
   return "No se pudo ingresar. Verificá tus datos.";
+}
+
+function destinoSeguro(rol: string | null | undefined): string {
+  if (typeof window !== "undefined") {
+    const redirect = new URLSearchParams(window.location.search).get("redirect");
+    if (redirect && redirect.startsWith("/") && !redirect.startsWith("//")) {
+      return redirect;
+    }
+  }
+  return rol === "admin" ? "/entrenador" : "/alumno";
 }

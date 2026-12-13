@@ -1,5 +1,6 @@
 import type { Producto } from "@/lib/supplements";
-import { formatearPrecio, linkWhatsApp } from "@/lib/supplements";
+import { formatearPrecio } from "@/lib/supplements";
+import { AddToCart } from "@/components/shop/add-to-cart";
 
 /**
  * Tarjeta de producto. Es un Server Component a propósito: así la página de
@@ -72,14 +73,14 @@ export function ProductCard({ producto }: { producto: Producto }) {
           <p className="mt-4 text-sm text-zinc-400">{producto.nota}</p>
         ) : null}
 
-        <a
-          href={linkWhatsApp(producto.nombre)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 block w-full rounded-full bg-white px-5 py-3.5 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
-        >
-          {producto.precio != null ? "Pedir por WhatsApp" : "Consultar por WhatsApp"}
-        </a>
+        <AddToCart
+          producto={{
+            id: producto.id,
+            nombre: producto.nombre,
+            precio: producto.precio,
+            sabores: producto.sabores,
+          }}
+        />
       </div>
     </div>
   );

@@ -16,6 +16,8 @@ const ADMIN_LINKS: NavLink[] = [
   { href: "/entrenador/ejercicios", label: "Ejercicios" },
   { href: "/entrenador/alumnos", label: "Alumnos" },
   { href: "/entrenador/registros", label: "Registros" },
+  { href: "/entrenador/pedidos", label: "Pedidos", badge: "TIENDA" },
+  { href: "/entrenador/cupones", label: "Cupones" },
   { href: "/entrenador/chat", label: "Chat" },
 ];
 
@@ -26,6 +28,7 @@ const ATHLETE_LINKS: NavLink[] = [
   { href: "/alumno/anatomia", label: "Anatomía", badge: "NUEVO" },
   { href: "/alumno/progreso", label: "Progreso" },
   { href: "/alumno/carga", label: "Análisis de carga" },
+  { href: "/alumno/compras", label: "Mis compras" },
   { href: "/alumno/chat", label: "Chat" },
 ];
 
