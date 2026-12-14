@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const FOTOS = [
@@ -10,19 +11,11 @@ const FOTOS = [
   { src: "/quien-soy/gonza-02.webp", alt: "Gonza, coach de Atletix, entrenando calistenia" },
 ];
 
-type Stat = {
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  label: string;
-  valueText?: string;
-};
-
-const STATS: Stat[] = [
-  { value: 4, label: "años de experiencia" },
-  { value: 30, prefix: "+", label: "alumnos" },
-  { value: 0, valueText: "Coach", label: "certificado" },
-  { value: 0, valueText: "🥇 1 oro · 🥈 2 platas", label: "" },
+const PILARES = [
+  "Calistenia",
+  "Street workout",
+  "Power Free",
+  "Coaching online",
 ];
 
 function useInView(threshold = 0.2) {
@@ -46,32 +39,10 @@ function useInView(threshold = 0.2) {
   return { ref, visible };
 }
 
-function CountUp({ value, prefix = "", suffix = "", active }: { value: number; prefix?: string; suffix?: string; active: boolean }) {
-  const [n, setN] = useState(value);
-  useEffect(() => {
-    if (!active) return;
-    let frame = 0;
-    const duration = 1200;
-    const start = performance.now();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reinicia la animación al entrar en viewport
-    setN(0);
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setN(Math.round(eased * value));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [active, value]);
-  return <span>{prefix}{n}{suffix}</span>;
-}
-
 export function QuienSoySection({ full = false }: { full?: boolean }) {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(full);
   const { ref, visible } = useInView(0.15);
-  const { ref: statsRef, visible: statsVisible } = useInView(0.3);
 
   return (
     <div
@@ -82,12 +53,13 @@ export function QuienSoySection({ full = false }: { full?: boolean }) {
       <p className="mt-2 text-sm font-semibold text-white">Una historia, un sueño y una forma de vivir el entrenamiento.</p>
       <div className="mt-3 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
         <div className="relative aspect-[4/5] w-full">
-          <img
+          <Image
             src={FOTOS[active].src}
             alt={FOTOS[active].alt}
-            className="h-full w-full object-cover"
-            loading="eager"
-            decoding="async"
+            fill
+            sizes="(min-width: 1024px) 560px, 90vw"
+            className="object-cover"
+            preload={full && active === 0}
           />
         </div>
       </div>
@@ -102,15 +74,21 @@ export function QuienSoySection({ full = false }: { full?: boolean }) {
               active === i ? "border-white" : "border-zinc-800 opacity-60 hover:opacity-100"
             }`}
           >
-            <img src={foto.src} alt={foto.alt} className="h-full w-full object-cover" loading="lazy" decoding="async" />
+            <Image
+              src={foto.src}
+              alt={foto.alt}
+              fill
+              sizes="72px"
+              className="object-cover"
+            />
           </button>
         ))}
       </div>
 
       <div className={`mt-3 space-y-3 ${full ? "text-sm sm:text-base" : "text-xs"} leading-relaxed text-zinc-300 ${open ? "" : "max-h-56 overflow-hidden"}`}>
         <p>Hola, soy Gonzalo, tengo 21 años y soy creador de Atletix.</p>
-        <p>Empecé a entrenar en 2022, sin imaginar todo lo que el entrenamiento iba a cambiar en mi vida. Al principio, como muchos, buscaba  ganar fuerza y superar mis propios límites. Pero con el paso del tiempo, la calistenia y el street workout se convirtieron en mucho más que una actividad física. Se transformaron en una pasión, una disciplina y una parte fundamental de quién soy.</p>
-        <p>Cada entrenamiento, cada repetición y cada habilidad  me enseñaban algo nuevo. Aprendí que los resultados no llegan de un día para el otro, que el progreso muchas veces es lento y que detrás de cada objetivo alcanzado hay horas de esfuerzo, constancia y dedicación.</p>
+        <p>Empecé a entrenar en 2022, sin imaginar todo lo que el entrenamiento iba a cambiar en mi vida. Al principio, como muchos, buscaba ganar fuerza y superar mis propios límites. Pero con el paso del tiempo, la calistenia y el street workout se convirtieron en mucho más que una actividad física. Se transformaron en una pasión, una disciplina y una parte fundamental de quién soy.</p>
+        <p>Cada entrenamiento, cada repetición y cada habilidad me enseñaban algo nuevo. Aprendí que los resultados no llegan de un día para el otro, que el progreso muchas veces es lento y que detrás de cada objetivo alcanzado hay horas de esfuerzo, constancia y dedicación.</p>
         <p>Con el tiempo, empecé a interesarme cada vez más por la planificación, la técnica y la preparación física. Ya no quería solamente entrenar: quería entender cómo mejorar, cómo organizar los entrenamientos y cómo ayudar a otras personas/alumnos a conseguir sus propios objetivos.</p>
         <p>Fue ahí donde nació una idea.</p>
         <p className="font-semibold text-white">¿Por qué no crear un espacio donde otras personas también puedan vivir esta experiencia?</p>
@@ -140,14 +118,14 @@ export function QuienSoySection({ full = false }: { full?: boolean }) {
         </button>
       ) : null}
 
-      <div ref={statsRef} className="mt-3 grid grid-cols-2 gap-1.5">
-        {STATS.map((s) => (
-          <div key={s.label || s.valueText || String(s.value)} className="rounded-lg border border-zinc-800 bg-zinc-950/50 px-2 py-1.5 text-[11px] text-zinc-400">
-            <span className="font-bold text-white">
-              {s.valueText ? s.valueText : <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} active={statsVisible} />}
-            </span>
-            {s.label ? <> {s.label}</> : null}
-          </div>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {PILARES.map((pilar) => (
+          <span
+            key={pilar}
+            className="rounded-full border border-zinc-700 bg-zinc-950/50 px-2.5 py-1 text-[11px] font-semibold text-zinc-300"
+          >
+            {pilar}
+          </span>
         ))}
       </div>
 

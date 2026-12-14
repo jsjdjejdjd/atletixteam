@@ -26,6 +26,8 @@ const IMAGE_CACHE = [
 const nextConfig: NextConfig = {
   allowedDevOrigins: localIpv4,
   poweredByHeader: false,
+  // 55 para fotos de tarjetas (se ven bien y pesan ~30% menos); 75 por defecto.
+  images: { qualities: [55, 75] },
   async headers() {
     return [
       { source: "/suplementos/:all*(webp|png|jpg|jpeg|avif)", headers: IMAGE_CACHE },

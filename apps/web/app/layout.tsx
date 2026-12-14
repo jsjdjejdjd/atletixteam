@@ -3,16 +3,18 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { siteConfig, absoluteUrl } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
-import { PwaRegister } from "@/components/pwa-register";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
+// Solo lo usa el panel (cronómetros, códigos). Sin preload, las páginas
+// públicas no descargan la fuente y el LCP no compite por ancho de banda.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 const display = Space_Grotesk({
@@ -81,7 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100">
-        <PwaRegister />
         {children}
       </body>
     </html>

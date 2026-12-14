@@ -30,6 +30,24 @@ test.describe("rutas públicas", () => {
   }
 });
 
+test("la home tiene un solo h1 y el CTA principal va a registro", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(
+    page.getByRole("link", { name: "Crear mi cuenta" }).first(),
+  ).toHaveAttribute("href", "/register");
+});
+
+test("la home muestra FAQ y aviso de salud", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.getByText("Preguntas frecuentes").first()).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /aviso de salud/i }).first(),
+  ).toHaveAttribute("href", "/aviso-de-salud");
+});
+
 test("sitemap apunta al dominio correcto", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.status()).toBe(200);
