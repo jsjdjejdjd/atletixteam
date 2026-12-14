@@ -78,7 +78,7 @@ export function AddToCart({ producto }: Props) {
         href={linkWhatsApp(producto.nombre)}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-center text-xs font-medium text-zinc-500 transition hover:text-zinc-300"
+        className="text-center text-xs font-medium text-zinc-400 transition hover:text-zinc-300"
       >
         Consultar por WhatsApp
       </a>

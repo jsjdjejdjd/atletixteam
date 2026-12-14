@@ -2,28 +2,39 @@ import Link from "next/link";
 
 function Logo() {
   return (
-    <span className="flex h-9 w-9 items-center justify-center rounded-md bg-white font-black tracking-tight text-zinc-950">
+    <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-md bg-white font-black tracking-tight text-zinc-950">
       A
     </span>
   );
 }
 
 const links = [
-  { href: "/sobre-mi", label: "Sobre mí" },
   { href: "/programas", label: "Programas" },
-  { href: "/suplementos", label: "Suplementos" },
   { href: "/como-funciona", label: "Cómo funciona" },
+  { href: "/sobre-mi", label: "Sobre mí" },
+  { href: "/suplementos", label: "Suplementos" },
 ];
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-[#09090b]/85 backdrop-blur-md">
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-zinc-950"
+      >
+        Saltar al contenido
+      </a>
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2.5">
           <Logo />
-          <span className="text-lg font-extrabold tracking-widest">ATLETIX</span>
+          <span className="text-lg font-extrabold tracking-widest">
+            ATLETIX<span className="sr-only">, ir al inicio</span>
+          </span>
         </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium text-zinc-400 md:flex">
+        <nav
+          aria-label="Navegación principal"
+          className="hidden items-center gap-6 text-sm font-medium text-zinc-400 md:flex"
+        >
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="transition hover:text-white">
               {l.label}
@@ -45,7 +56,10 @@ export function SiteHeader() {
           </Link>
         </div>
       </div>
-      <nav className="flex items-center gap-4 overflow-x-auto border-t border-white/5 px-6 py-2 text-xs font-medium text-zinc-400 md:hidden">
+      <nav
+        aria-label="Navegación principal móvil"
+        className="flex items-center gap-4 overflow-x-auto border-t border-white/5 px-6 py-2 text-xs font-medium text-zinc-400 md:hidden"
+      >
         {links.map((l) => (
           <Link key={l.href} href={l.href} className="whitespace-nowrap transition hover:text-white">
             {l.label}

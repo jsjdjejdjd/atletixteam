@@ -19,7 +19,7 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: "portrait",
     background_color: "#09090b",
     theme_color: "#09090b",
-    lang: "es",
+    lang: "es-AR",
     categories: ["fitness", "health", "sports"],
     shortcuts: [
       { name: "Entrenar", short_name: "Entrenar", url: "/alumno" },

@@ -153,11 +153,27 @@ export default function RegisterPage() {
         {loading ? "Creando cuenta…" : "Crear cuenta"}
       </button>
 
-      <p className="text-center text-sm text-zinc-500">
+      <p className="text-center text-sm text-zinc-400">
         ¿Ya tenés cuenta?{" "}
         <Link href={loginHref} className="font-semibold text-white transition hover:text-zinc-300">
           Ingresar
         </Link>
+      </p>
+
+      <p className="mt-2 text-center text-[11px] leading-relaxed text-zinc-400">
+        Al crear tu cuenta aceptás los{" "}
+        <Link href="/terminos" className="underline hover:text-zinc-400">
+          términos de uso
+        </Link>{" "}
+        y la{" "}
+        <Link href="/privacidad" className="underline hover:text-zinc-400">
+          política de privacidad
+        </Link>
+        . Entrenar implica riesgos: consultá el{" "}
+        <Link href="/aviso-de-salud" className="underline hover:text-zinc-400">
+          aviso de salud
+        </Link>
+        .
       </p>
     </form>
   );

@@ -6,20 +6,24 @@ import { SectionTitle } from "@/components/landing/section-title";
 import { ProductCard } from "@/components/supplements/product-card";
 import { CartBar } from "@/components/shop/cart-bar";
 import { PRODUCTOS, linkWhatsApp } from "@/lib/supplements";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Suplementos | Atletix",
-  description: "Suplementos Star Nutrition original. Proteína, creatina, magnesio y más. Consultá por WhatsApp.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Suplementos | ATLETIX",
+  description:
+    "Suplementos Star Nutrition original. Proteína, creatina, magnesio y más. Consultá disponibilidad y precios.",
+  path: "/suplementos",
+});
 
 export default function SuplementosPage() {
   return (
     <div className="flex flex-1 flex-col">
       <SiteHeader />
-      <main className="flex-1">
+      <main id="contenido" className="flex-1">
         <section className="py-16 sm:py-20">
           <div className="mx-auto w-full max-w-6xl px-6">
             <SectionTitle
+              as="h1"
               kicker="Tienda"
               title="Suplementos"
               sub="Star Nutrition original. Entrená fuerte, recuperá mejor."

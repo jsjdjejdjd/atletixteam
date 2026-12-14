@@ -63,7 +63,7 @@ export function CarritoCliente({
     return (
       <div className="rounded-3xl border border-dashed border-zinc-800 bg-zinc-900/20 px-6 py-16 text-center">
         <p className="text-lg font-bold text-zinc-200">Tu carrito está vacío</p>
-        <p className="mt-2 text-sm text-zinc-500">
+        <p className="mt-2 text-sm text-zinc-400">
           Agregá productos desde el catálogo de suplementos.
         </p>
         <Link
@@ -107,7 +107,7 @@ export function CarritoCliente({
                     {linea.producto.nombre}
                   </h2>
                   {linea.sabor ? (
-                    <p className="mt-0.5 text-xs text-zinc-500">
+                    <p className="mt-0.5 text-xs text-zinc-400">
                       Sabor: {linea.sabor}
                     </p>
                   ) : null}
@@ -115,7 +115,7 @@ export function CarritoCliente({
                 <button
                   type="button"
                   onClick={() => quitar(linea.productoId, linea.sabor)}
-                  className="shrink-0 text-xs font-medium text-zinc-500 transition hover:text-red-300"
+                  className="shrink-0 text-xs font-medium text-zinc-400 transition hover:text-red-300"
                 >
                   Quitar
                 </button>
@@ -162,7 +162,7 @@ export function CarritoCliente({
                   <p className="text-base font-black">
                     {formatearPrecio(linea.subtotal)}
                   </p>
-                  <p className="text-[11px] text-zinc-500">
+                  <p className="text-[11px] text-zinc-400">
                     {formatearPrecio(linea.precioUnitario)} c/u
                   </p>
                 </div>
@@ -178,7 +178,7 @@ export function CarritoCliente({
             setAvisoCupon(null);
             setErrorCupon(null);
           }}
-          className="self-start text-xs font-medium text-zinc-500 transition hover:text-zinc-300"
+          className="self-start text-xs font-medium text-zinc-400 transition hover:text-zinc-300"
         >
           Vaciar carrito
         </button>
@@ -274,7 +274,7 @@ export function CarritoCliente({
           </div>
         </dl>
 
-        <p className="mt-3 text-[11px] leading-relaxed text-zinc-500">
+        <p className="mt-3 text-[11px] leading-relaxed text-zinc-400">
           El envío (si elegís domicilio) se coordina aparte por WhatsApp según
           tu localidad.
         </p>
@@ -307,7 +307,7 @@ export function CarritoCliente({
         )}
 
         {logueado && nombre ? (
-          <p className="mt-3 text-center text-[11px] text-zinc-500">
+          <p className="mt-3 text-center text-[11px] text-zinc-400">
             Comprás como {nombre}
           </p>
         ) : null}

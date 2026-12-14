@@ -57,7 +57,7 @@ export function CheckoutForm({
     return (
       <div className="rounded-3xl border border-dashed border-zinc-800 bg-zinc-900/20 px-6 py-16 text-center">
         <p className="text-lg font-bold text-zinc-200">No hay productos para pagar</p>
-        <p className="mt-2 text-sm text-zinc-500">
+        <p className="mt-2 text-sm text-zinc-400">
           Agregá suplementos al carrito antes de finalizar la compra.
         </p>
         <Link
@@ -246,7 +246,7 @@ export function CheckoutForm({
                   </option>
                 ))}
               </select>
-              <span className="text-xs text-zinc-500">
+              <span className="text-xs text-zinc-400">
                 {PUNTOS_ENTREGA.find((p) => p.id === punto)?.detalle}
               </span>
             </label>
@@ -278,7 +278,7 @@ export function CheckoutForm({
                   placeholder="Reconquista"
                 />
               </label>
-              <p className="text-xs text-zinc-500 sm:col-span-2">
+              <p className="text-xs text-zinc-400 sm:col-span-2">
                 {COSTO_ENVIO_TEXTO}
               </p>
             </div>
@@ -395,7 +395,7 @@ export function CheckoutForm({
                 <span className="font-semibold text-white">{l.cantidad}×</span>{" "}
                 {l.producto.nombre}
                 {l.sabor ? (
-                  <span className="block text-xs text-zinc-500">{l.sabor}</span>
+                  <span className="block text-xs text-zinc-400">{l.sabor}</span>
                 ) : null}
               </span>
               <span className="shrink-0 font-semibold">
@@ -446,7 +446,7 @@ export function CheckoutForm({
               : `Confirmar pedido`}
         </button>
 
-        <p className="mt-3 text-center text-[11px] leading-relaxed text-zinc-500">
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-zinc-400">
           Al confirmar se registra el pedido a tu nombre. Si elegís MercadoPago
           te redirigimos al pago; si no, lo coordinamos por WhatsApp.
         </p>

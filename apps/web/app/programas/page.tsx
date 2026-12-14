@@ -3,12 +3,15 @@ import { SiteHeader } from "@/components/landing/site-header";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { WhatsAppFloat } from "@/components/landing/whatsapp-float";
 import { SectionTitle } from "@/components/landing/section-title";
+import { pageMetadata } from "@/lib/metadata";
 import { WHATSAPP_NUMERO } from "@/lib/supplements";
 
-export const metadata: Metadata = {
-  title: "Programas | Atletix",
-  description: "Programas de calistenia, gimnasio y GAP funcional. Elegí tu punto de partida y entrená con un plan real.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Programas | ATLETIX",
+  description:
+    "Programas de calistenia, gimnasio y GAP funcional. Elegí tu punto de partida y entrená con un plan real.",
+  path: "/programas",
+});
 
 function linkProgramaWhatsApp(nombre: string): string {
   const texto = `Hola! Quiero más información sobre el programa ${nombre}.`;
@@ -102,23 +105,26 @@ export default function ProgramasPage() {
   return (
     <div className="flex flex-1 flex-col">
       <SiteHeader />
-      <main className="flex-1">
+      <main id="contenido" className="flex-1">
         <section className="py-16 sm:py-20">
           <div className="mx-auto w-full max-w-6xl px-6">
             <SectionTitle
+              as="h1"
               kicker="Programas"
               title="Programas para cada etapa"
               sub="Del sedentario al atleta: elegí tu punto de partida, el plan se adapta."
             />
             <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {programas.map((c) => (
+              {programas.map((c, i) => (
                 <div key={c.nombre} className="flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40">
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-900">
                     <img
                       src={c.imagen}
                       alt={c.imagenAlt}
                       className="h-full w-full object-cover"
-                      loading="lazy"
+                      loading={i === 0 ? "eager" : "lazy"}
+                      fetchPriority={i === 0 ? "high" : "auto"}
+                      decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/10 to-transparent" />
                     <p className="absolute bottom-3 left-4 text-[11px] font-black tracking-[0.2em] text-zinc-200 uppercase">
@@ -126,7 +132,7 @@ export default function ProgramasPage() {
                     </p>
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <h3 className="text-lg font-extrabold">{c.nombre}</h3>
+                    <h2 className="text-lg font-extrabold">{c.nombre}</h2>
                     <p className="mt-2 text-sm leading-relaxed text-zinc-400">{c.desc}</p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {c.niveles.map((n) => (
@@ -161,7 +167,7 @@ export default function ProgramasPage() {
                     >
                       {c.cta}
                     </a>
-                    <p className="mt-3 text-center text-xs text-zinc-500">
+                    <p className="mt-3 text-center text-xs text-zinc-400">
                       {c.precio ? <>Desde <span className="font-semibold text-zinc-300">{c.precio}</span> · </> : null}
                       Primera consulta sin compromiso
                     </p>

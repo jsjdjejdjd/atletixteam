@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { siteConfig, absoluteUrl } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
 import { PwaRegister } from "@/components/pwa-register";
 
 const geistSans = Geist({
@@ -25,48 +27,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.atletix.online"),
-  title: "ATLETIX | Calistenia, gimnasio y powerlifting en Reconquista",
-  description:
-    "Programas de calistenia, gimnasio, powerlifting y GAP funcional para mujeres. Entrená con planificación real, seguimiento y coaching online desde Reconquista, Argentina.",
-  applicationName: "ATLETIX",
-  authors: [{ name: "Gonzalo Casalis" }],
-  keywords: [
-    "calistenia",
-    "gimnasio",
-    "powerlifting",
-    "power free",
-    "programas para mujeres",
-    "GAP funcional",
-    "entrenamiento online",
-    "coach Reconquista",
-    "Argentina",
-    "street lifting",
-  ],
-  openGraph: {
-    title: "ATLETIX | Calistenia, gimnasio y powerlifting en Reconquista",
-    description:
-      "Programas de calistenia, gimnasio, powerlifting y GAP funcional para mujeres. Planificación real, seguimiento y coaching online desde Reconquista, Argentina.",
-    url: "https://www.atletix.online/",
-    siteName: "ATLETIX",
-    locale: "es_AR",
-    type: "website",
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Gonza, coach de ATLETIX, entrenamiento y calistenia",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "ATLETIX | Calistenia, gimnasio y powerlifting en Reconquista",
-    description:
-      "Programas de calistenia, gimnasio, powerlifting y GAP funcional para mujeres. Coaching online desde Reconquista, Argentina.",
-    images: ["/og.jpg"],
-  },
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.coach }],
+  ...pageMetadata({
+    title: siteConfig.title,
+    description: siteConfig.description,
+    path: "/",
+  }),
   icons: {
     icon: "/icon.svg",
     apple: "/apple-touch-icon.png",
@@ -74,27 +42,26 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "ATLETIX",
+    title: siteConfig.name,
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: "ATLETIX",
-  url: "https://www.atletix.online/",
-  image: "https://www.atletix.online/og.jpg",
-  description:
-    "Coaching y programas de calistenia, gimnasio, powerlifting y GAP funcional para mujeres. Online desde Reconquista, Argentina.",
-  telephone: "+5493482651550",
+  name: siteConfig.name,
+  url: absoluteUrl("/"),
+  image: absoluteUrl(siteConfig.ogImage),
+  description: siteConfig.description,
+  telephone: siteConfig.whatsappNumber,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Reconquista",
-    addressRegion: "Santa Fe",
-    addressCountry: "AR",
+    addressLocality: siteConfig.city,
+    addressRegion: siteConfig.region,
+    addressCountry: siteConfig.country,
   },
-  areaServed: ["Reconquista", "Argentina", "Online"],
-  sameAs: ["https://wa.me/5493482651550"],
+  areaServed: [siteConfig.city, "Argentina", "Online"],
+  sameAs: [siteConfig.whatsappUrl],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -78,7 +78,7 @@ export function QuienSoySection({ full = false }: { full?: boolean }) {
       ref={ref}
       className={`w-full ${full ? "max-w-2xl" : "max-w-[340px]"} rounded-2xl border border-zinc-800 bg-zinc-900/50 ${full ? "p-6 sm:p-8" : "p-4"} text-left shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur transition-all duration-700 ${visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
     >
-      <p className="text-[10px] font-bold tracking-[0.25em] text-zinc-500 uppercase">Detrás de Atletix</p>
+      <p className="text-[10px] font-bold tracking-[0.25em] text-zinc-400 uppercase">Detrás de Atletix</p>
       <p className="mt-2 text-sm font-semibold text-white">Una historia, un sueño y una forma de vivir el entrenamiento.</p>
       <div className="mt-3 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
         <div className="relative aspect-[4/5] w-full">

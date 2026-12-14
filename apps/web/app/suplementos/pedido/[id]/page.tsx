@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/landing/site-header";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { VaciarCarrito } from "@/components/shop/vaciar-carrito";
 import { getAuthContext } from "@/lib/auth";
+import { privateMetadata } from "@/lib/metadata";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   estadoDesdePago,
@@ -20,10 +21,10 @@ import { WHATSAPP_NUMERO } from "@/lib/supplements";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Tu pedido | Atletix",
-  description: "Detalle y estado de tu pedido de suplementos.",
-};
+export const metadata: Metadata = privateMetadata(
+  "Tu pedido | ATLETIX",
+  "Detalle y estado de tu pedido de suplementos.",
+);
 
 type PedidoRow = {
   id: string;
@@ -170,7 +171,7 @@ export default async function PedidoPage({
                 {estado.label}
               </span>
             </div>
-            <p className="mt-2 text-sm text-zinc-500">Realizado el {fecha}</p>
+            <p className="mt-2 text-sm text-zinc-400">Realizado el {fecha}</p>
 
             <EstadoHero
               pedido={pedido}
@@ -190,7 +191,7 @@ export default async function PedidoPage({
                       <p className="font-semibold text-zinc-100">
                         {item.cantidad}× {item.nombre}
                       </p>
-                      <p className="mt-0.5 text-xs text-zinc-500">
+                      <p className="mt-0.5 text-xs text-zinc-400">
                         {formatearPrecio(Number(item.precio_unitario))} c/u
                         {item.sabor ? ` · ${item.sabor}` : ""}
                       </p>
@@ -232,22 +233,22 @@ export default async function PedidoPage({
             {/* Datos */}
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
-                <p className="text-xs font-bold tracking-widest text-zinc-500 uppercase">
+                <p className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
                   Entrega
                 </p>
                 <p className="mt-2 text-sm font-semibold">{entregaTexto}</p>
                 {pedido.notas ? (
-                  <p className="mt-1 text-xs text-zinc-500">
+                  <p className="mt-1 text-xs text-zinc-400">
                     Nota: {pedido.notas}
                   </p>
                 ) : null}
               </div>
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
-                <p className="text-xs font-bold tracking-widest text-zinc-500 uppercase">
+                <p className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
                   Pago
                 </p>
                 <p className="mt-2 text-sm font-semibold">{pagoTexto}</p>
-                <p className="mt-1 text-xs text-zinc-500">
+                <p className="mt-1 text-xs text-zinc-400">
                   Contacto: {pedido.nombre_contacto} · {pedido.telefono}
                 </p>
               </div>

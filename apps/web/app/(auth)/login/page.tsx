@@ -91,7 +91,7 @@ export default function LoginPage() {
       <div className="text-right">
         <Link
           href="/recuperar"
-          className="text-xs text-zinc-500 transition hover:text-zinc-300"
+          className="text-xs text-zinc-400 transition hover:text-zinc-300"
         >
           ¿Olvidaste tu contraseña?
         </Link>
@@ -111,7 +111,7 @@ export default function LoginPage() {
         {loading ? "Ingresando…" : "Ingresar"}
       </button>
 
-      <p className="text-center text-sm text-zinc-500">
+      <p className="text-center text-sm text-zinc-400">
         ¿No tenés cuenta?{" "}
         <Link href={registerHref} className="font-semibold text-white transition hover:text-zinc-300">
           Crear cuenta

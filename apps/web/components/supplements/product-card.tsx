@@ -32,7 +32,7 @@ export function ProductCard({ producto }: { producto: Producto }) {
         <p className="text-xs font-bold tracking-widest text-emerald-400 uppercase">
           {producto.marca}
         </p>
-        <h3 className="mt-2 text-xl font-extrabold leading-snug">{producto.nombre}</h3>
+        <h2 className="mt-2 text-xl font-extrabold leading-snug">{producto.nombre}</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">{producto.descripcion}</p>
 
         {producto.sabores && producto.sabores.length > 0 ? (
@@ -59,7 +59,7 @@ export function ProductCard({ producto }: { producto: Producto }) {
             <summary className="cursor-pointer list-none text-sm font-semibold text-zinc-200">
               <span className="flex items-center justify-between gap-4">
                 Ver descripción completa
-                <span className="text-zinc-500 transition group-open:rotate-45">+</span>
+                <span className="text-zinc-400 transition group-open:rotate-45">+</span>
               </span>
             </summary>
             <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-400">

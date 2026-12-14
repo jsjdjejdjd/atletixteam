@@ -37,7 +37,7 @@ export default function RecuperarPage() {
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="text-center">
         <h2 className="text-lg font-bold">Recuperar contraseña</h2>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-zinc-400">
           Escribí tu email y te mandamos un link para crear una contraseña nueva.
         </p>
       </div>
@@ -71,7 +71,7 @@ export default function RecuperarPage() {
         {loading ? "Enviando…" : "Enviar link"}
       </Button>
 
-      <p className="text-center text-sm text-zinc-500">
+      <p className="text-center text-sm text-zinc-400">
         <Link href="/login" className="font-semibold text-white transition hover:text-zinc-300">
           Volver al ingreso
         </Link>

@@ -5,28 +5,12 @@ import { WhatsAppFloat } from "@/components/landing/whatsapp-float";
 
 const secciones = [
   {
-    href: "/sobre-mi",
-    kicker: "Sobre mí",
-    titulo: "Detrás de Atletix",
-    desc: "Conocé la historia, el sueño y la forma de vivir el entrenamiento.",
-    imagen: "/quien-soy/gonza-01.webp",
-    cta: "Conocer la historia",
-  },
-  {
     href: "/programas",
     kicker: "Programas",
     titulo: "Programas para cada etapa",
     desc: "Calistenia, rendimiento, nivel competitivo, gimnasio y GAP funcional.",
     imagen: "/programas/calistenia-desde-cero.jpg",
     cta: "Ver programas",
-  },
-  {
-    href: "/suplementos",
-    kicker: "Tienda",
-    titulo: "Suplementos",
-    desc: "Star nutrition - Productos de alta calidad.",
-    imagen: "/suplementos/bcaa.webp",
-    cta: "Ver suplementos",
   },
   {
     href: "/como-funciona",
@@ -36,6 +20,22 @@ const secciones = [
     imagen: "/programas/rendimiento-calistenia.jpg",
     cta: "Ver cómo funciona",
   },
+  {
+    href: "/sobre-mi",
+    kicker: "Sobre mí",
+    titulo: "Detrás de Atletix",
+    desc: "Conocé la historia, el sueño y la forma de vivir el entrenamiento.",
+    imagen: "/quien-soy/gonza-01.webp",
+    cta: "Conocer la historia",
+  },
+  {
+    href: "/suplementos",
+    kicker: "Tienda",
+    titulo: "Suplementos",
+    desc: "Proteína, creatina y más. Consultá disponibilidad y precios.",
+    imagen: "/suplementos/bcaa.webp",
+    cta: "Ver suplementos",
+  },
 ];
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
     <div className="flex flex-1 flex-col">
       <SiteHeader />
 
-      <main className="flex-1">
+      <main id="contenido" className="flex-1">
         {/* ===== Hero / Presentación ===== */}
         <section className="mx-auto w-full max-w-6xl px-5 pt-16 pb-14 sm:px-6 sm:pt-20">
           <div className="mx-auto max-w-4xl text-center">
@@ -51,7 +51,7 @@ export default function Home() {
               ATLETIX TRAINING SYSTEM
             </p>
             <h1 className="mx-auto max-w-4xl text-[2.6rem] leading-[1.05] font-black tracking-tight text-balance sm:text-6xl sm:leading-tight">
-              ENTRENÁ CON <span className="text-zinc-500">PROPÓSITO</span>.
+              ENTRENÁ CON <span className="text-zinc-400">PROPÓSITO</span>.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-zinc-300 sm:mt-8">
               No se trata solamente de entrenar más.
@@ -77,8 +77,10 @@ export default function Home() {
                 VER PROGRAMAS
               </Link>
             </div>
-            <p className="mt-4 text-sm text-zinc-400">+30 alumnos · Coach certificado · Competidor nacional</p>
-            <p className="mt-8 text-xs font-bold tracking-[0.3em] text-zinc-500 uppercase">
+            <p className="mt-4 text-sm text-zinc-400">
+              Reconquista, Santa Fe · Programas presenciales y online
+            </p>
+            <p className="mt-8 text-xs font-bold tracking-[0.3em] text-zinc-400 uppercase">
               PLANIFICÁ. ENTRENÁ. MEDÍ. EVOLUCIONÁ.
             </p>
           </div>
@@ -88,7 +90,7 @@ export default function Home() {
         <section className="cv-auto border-t border-zinc-900 py-16 sm:py-20">
           <div className="mx-auto w-full max-w-6xl px-6">
             <div className="flex flex-col items-center text-center">
-              <p className="text-sm font-bold tracking-[0.3em] text-zinc-500 uppercase">Explorá</p>
+              <p className="text-sm font-bold tracking-[0.3em] text-zinc-400 uppercase">Explorá</p>
               <h2 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-4xl">
                 Todo Atletix, en un solo lugar
               </h2>
@@ -136,7 +138,7 @@ export default function Home() {
           <div className="mx-auto w-full max-w-6xl px-6">
             <div className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-8 text-center sm:p-16">
               <h2 className="text-[2.1rem] leading-tight font-black tracking-tight text-balance sm:text-5xl">
-                Los fuertes no nacen, <span className="text-zinc-500">se entrenan</span>
+                Los fuertes no nacen, <span className="text-zinc-400">se entrenan</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-zinc-400">
                 Elegí tu programa y entrená con un plan de verdad.
@@ -146,7 +148,7 @@ export default function Home() {
                   href="/register"
                   className="w-full rounded-full bg-white px-8 py-4 text-base font-bold text-zinc-950 transition hover:bg-zinc-200 sm:w-auto"
                 >
-                  Empezá gratis
+                  Crear mi cuenta
                 </Link>
                 <Link
                   href="/login"

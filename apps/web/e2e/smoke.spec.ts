@@ -13,6 +13,9 @@ const PUBLIC_ROUTES = [
   "/como-funciona",
   "/sobre-mi",
   "/suplementos",
+  "/terminos",
+  "/privacidad",
+  "/aviso-de-salud",
   "/login",
   "/register",
 ];
@@ -40,4 +43,12 @@ test("robots apunta al sitemap correcto", async ({ request }) => {
   expect(response.status()).toBe(200);
   const body = await response.text();
   expect(body).toContain("https://www.atletix.online/sitemap.xml");
+});
+
+test("login no se indexa", async ({ page }) => {
+  await page.goto("/login");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/i,
+  );
 });

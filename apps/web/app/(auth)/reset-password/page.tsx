@@ -71,7 +71,7 @@ export default function ResetPasswordPage() {
 
   if (!listo) {
     return (
-      <p className="py-8 text-center text-sm text-zinc-500">
+      <p className="py-8 text-center text-sm text-zinc-400">
         Verificando el link…
       </p>
     );
@@ -81,7 +81,7 @@ export default function ResetPasswordPage() {
     return (
       <div className="flex flex-col gap-4 text-center">
         <h2 className="text-lg font-bold">El link no es válido</h2>
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-zinc-400">
           Este link ya se usó o venció. Pedí uno nuevo y abrilo desde el mismo
           correo.
         </p>
@@ -107,7 +107,7 @@ export default function ResetPasswordPage() {
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
       <div className="text-center">
         <h2 className="text-lg font-bold">Crear contraseña nueva</h2>
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="mt-1 text-sm text-zinc-400">
           Elegí una contraseña de al menos 6 caracteres.
         </p>
       </div>
