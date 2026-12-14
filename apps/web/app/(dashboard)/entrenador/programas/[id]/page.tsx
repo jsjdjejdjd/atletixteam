@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
 import { EmptyState, SectionCard } from "@/components/ui";
 import { panelSecondaryButtonClass } from "@/components/dashboard/panel-ui";
+import { OptimizedImage } from "@/components/optimized-image";
 import { categoriaLabel, esProgramaCombo } from "@/lib/levels";
 import { WeekForm } from "./week-form";
 import { DeleteButton } from "@/components/delete-button";
@@ -18,27 +19,42 @@ export default async function ProgramaPage({
 
   const selectFields = "id, nombre, objetivo, nivel, categoria, duracion_semanas, descripcion, imagen_url";
   const selectFallback = "id, nombre, objetivo, nivel, categoria, duracion_semanas, descripcion";
-  let { data: program } = await supabase
-    .from("programs")
-    .select(selectFields)
-    .eq("id", id)
-    .single();
+
+  // El programa y sus semanas no dependen entre sí: van en paralelo.
+  const [programRes, weeksRes] = await Promise.all([
+    supabase.from("programs").select(selectFields).eq("id", id).maybeSingle(),
+    supabase
+      .from("weeks")
+      .select("id, numero, bloque, objetivo, es_descarga, notas")
+      .eq("program_id", id)
+      .order("numero", { ascending: true }),
+  ]);
+
+  let program = programRes.data as {
+    id: string;
+    nombre: string;
+    objetivo: string | null;
+    nivel: string | null;
+    categoria: string | null;
+    duracion_semanas: number | null;
+    descripcion: string | null;
+    imagen_url?: string | null;
+  } | null;
   if (!program) {
-    const fb = await supabase.from("programs").select(selectFallback).eq("id", id).single();
+    const fb = await supabase
+      .from("programs")
+      .select(selectFallback)
+      .eq("id", id)
+      .maybeSingle();
     program = fb.data as typeof program;
   }
 
   if (!program) {
-    return <p className="text-zinc-500">Programa no encontrado.</p>;
+    return <p className="text-zinc-400">Programa no encontrado.</p>;
   }
 
   const esComboAllowed = esProgramaCombo(program.categoria, program.nombre);
-
-  const { data: weeks } = await supabase
-    .from("weeks")
-    .select("id, numero, bloque, objetivo, es_descarga, notas")
-    .eq("program_id", id)
-    .order("numero", { ascending: true });
+  const weeks = weeksRes.data;
 
   const list = (weeks ?? []) as {
     id: string;
@@ -64,7 +80,6 @@ export default async function ProgramaPage({
           <div className="flex items-center gap-2 text-sm text-zinc-400">
             <Link
               href="/entrenador/programas"
-              prefetch={false}
               className="rounded hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
             >
               Programas
@@ -94,7 +109,6 @@ export default async function ProgramaPage({
           <div className="flex items-center gap-2">
             <Link
               href={`/entrenador/programas/${id}/editar`}
-              prefetch={false}
               className={panelSecondaryButtonClass}
             >
               Editar
@@ -114,15 +128,16 @@ export default async function ProgramaPage({
         </div>
       </section>
 
-      <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40">
+      <div className="relative aspect-video max-h-80 w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40">
         {(program as { imagen_url?: string | null }).imagen_url ? (
-          <img
+          <OptimizedImage
             src={(program as { imagen_url?: string | null }).imagen_url!}
             alt={`Portada de ${program.nombre}`}
-            className="aspect-video w-full max-h-80 object-cover"
+            sizes="(min-width: 1024px) 960px, 100vw"
+            className="object-cover"
           />
         ) : (
-          <div className="flex aspect-video max-h-80 w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/30 text-sm text-zinc-400">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/30 text-sm text-zinc-400">
             Sin imagen de portada — podés agregarla desde Editar
           </div>
         )}

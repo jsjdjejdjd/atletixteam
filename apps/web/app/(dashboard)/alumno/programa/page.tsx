@@ -33,7 +33,6 @@ const header = (
   >
     <Link
       href="/alumno/programas"
-      prefetch={false}
       className={panelSecondaryButtonClass}
     >
       Agregar / cambiar programas
@@ -66,15 +65,18 @@ export default async function ProgramaAlumnoPage() {
 
   const { data: assignments } = await supabase
     .from("athlete_programs")
-    .select("program_id, estado, fecha_inicio")
+    .select(
+      "program_id, estado, fecha_inicio, program:programs(id, nombre, objetivo, nivel, duracion_semanas, descripcion, categoria, imagen_url)",
+    )
     .eq("athlete_id", athlete.id)
     .eq("estado", "activo")
     .order("created_at", { ascending: true });
 
-  const asignaciones = (assignments ?? []) as {
+  const asignaciones = (assignments ?? []) as unknown as {
     program_id: string;
     estado: string;
     fecha_inicio: string | null;
+    program: ProgramaConDatos["programa"] | null;
   }[];
 
   if (asignaciones.length === 0) {
@@ -91,14 +93,10 @@ export default async function ProgramaAlumnoPage() {
     );
   }
 
-  const programIds = asignaciones.map((a) => a.program_id);
-
-  const { data: programsRaw } = await supabase
-    .from("programs")
-    .select("id, nombre, objetivo, nivel, duracion_semanas, descripcion, categoria, imagen_url")
-    .in("id", programIds);
-
-  const programs = (programsRaw ?? []) as ProgramaConDatos["programa"][];
+  // Los datos del programa ya vienen embebidos en la consulta anterior.
+  const programs = asignaciones
+    .map((a) => a.program)
+    .filter((p): p is ProgramaConDatos["programa"] => Boolean(p));
 
   return (
     <div className="flex flex-col gap-6 sm:gap-8">

@@ -148,7 +148,6 @@ export default function NuevoEjercicioPage() {
       <PanelPageHeader kicker="Biblioteca" title="Nuevo ejercicio">
         <Link
           href="/entrenador/ejercicios"
-          prefetch={false}
           className={panelSecondaryButtonClass}
         >
           Cancelar

@@ -8,6 +8,7 @@ import {
   panelPrimaryButtonClass,
 } from "@/components/dashboard/panel-ui";
 import { categoriaLabel, LEVELS, FAMILIA_ASESORIAS } from "@/lib/levels";
+import { OptimizedImage } from "@/components/optimized-image";
 import { EnrollButton } from "./enroll-button";
 import { UnenrollButton } from "./unenroll-button";
 
@@ -226,7 +227,12 @@ export default async function ProgramasCatalogoPage() {
               >
                 <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-zinc-950 sm:w-40 sm:shrink-0">
                   {o.imagen_url ? (
-                    <img src={o.imagen_url} alt={o.nombre} className="h-full w-full object-cover" />
+                    <OptimizedImage
+                      src={o.imagen_url}
+                      alt={o.nombre}
+                      sizes="(min-width: 640px) 160px, 92vw"
+                      className="h-full w-full object-cover"
+                    />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
                       <span className="text-[10px] font-semibold tracking-[0.2em] text-zinc-600 uppercase">ATLETIX</span>
@@ -280,7 +286,6 @@ export default async function ProgramasCatalogoPage() {
       >
         <Link
           href="/alumno/programas/nuevo"
-          prefetch={false}
           className={panelPrimaryButtonClass}
         >
           + Crear mi programa
@@ -307,7 +312,12 @@ export default async function ProgramasCatalogoPage() {
                 >
                   <div className="relative h-28 w-full overflow-hidden bg-zinc-950">
                     {p.imagen_url ? (
-                      <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                      <OptimizedImage
+                        src={p.imagen_url}
+                        alt={p.nombre}
+                        sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 92vw"
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                      />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
                         <span className="text-[10px] font-semibold tracking-[0.3em] text-zinc-600 uppercase">ATLETIX</span>
@@ -357,7 +367,12 @@ export default async function ProgramasCatalogoPage() {
                 >
                   <div className="relative h-28 w-full overflow-hidden bg-zinc-950">
                     {p.imagen_url ? (
-                      <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                      <OptimizedImage
+                        src={p.imagen_url}
+                        alt={p.nombre}
+                        sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 92vw"
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                      />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
                         <span className="text-[10px] font-semibold tracking-[0.3em] text-zinc-600 uppercase">ATLETIX</span>
@@ -439,7 +454,12 @@ export default async function ProgramasCatalogoPage() {
                         >
                           <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
                             {p.imagen_url ? (
-                              <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                              <OptimizedImage
+                        src={p.imagen_url}
+                        alt={p.nombre}
+                        sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 92vw"
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                      />
                             ) : (
                               <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
                                 <span className="text-xs font-semibold tracking-[0.3em] text-zinc-600 uppercase">ATLETIX</span>

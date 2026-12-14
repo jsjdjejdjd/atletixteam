@@ -6,6 +6,7 @@ import {
   panelPrimaryButtonClass,
 } from "@/components/dashboard/panel-ui";
 import { categoriaLabel } from "@/lib/levels";
+import { OptimizedImage } from "@/components/optimized-image";
 
 export const dynamic = "force-dynamic";
 
@@ -68,7 +69,6 @@ export default async function ProgramasPage() {
       >
         <Link
           href="/entrenador/programas/nuevo"
-          prefetch={false}
           className={panelPrimaryButtonClass}
         >
           + Nuevo programa
@@ -98,7 +98,12 @@ export default async function ProgramasPage() {
                   >
                     <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
                       {p.imagen_url ? (
-                        <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                        <OptimizedImage
+                          src={p.imagen_url}
+                          alt={p.nombre}
+                          sizes="(min-width: 640px) 380px, 92vw"
+                          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                        />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
                           <span className="text-xs font-semibold tracking-widest text-zinc-400 uppercase">ATLETIX</span>

@@ -19,11 +19,25 @@ const DRAFT_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
 export default async function AlumnoPage() {
   const { supabase, user, profile } = await requireProfile();
 
-  const athleteRes = await supabase
-    .from("athletes")
-    .select("*")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  // Atleta, últimos logs y borrador no dependen entre sí: una sola tanda.
+  const [athleteRes, weekRes, draftRes] = await Promise.all([
+    supabase.from("athletes").select("*").eq("user_id", user.id).maybeSingle(),
+    supabase
+      .from("workout_logs")
+      .select("id, fecha, completado", { count: "exact" })
+      .eq("athlete_id", user.id)
+      .order("fecha", { ascending: false })
+      .limit(10),
+    // Borrador más reciente = sesión que quedó a medias (app cerrada, batería,
+    // cambio de app). Sirve para ofrecer "continuar entrenamiento" al volver.
+    supabase
+      .from("workout_drafts")
+      .select("workout_id, updated_at")
+      .eq("athlete_id", user.id)
+      .order("updated_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ]);
 
   let athlete = athleteRes.data;
   const CALISTENIA_DESDE_CASA_ID = "e5a45fb4-c12e-4962-9515-7b28afb34f6d";
@@ -62,32 +76,52 @@ export default async function AlumnoPage() {
     }
   }
 
-  const [programRes, weekRes, draftRes] = await Promise.all([
-    supabase
-      .from("athlete_programs")
-      .select("id, program_id, estado")
-      .eq("athlete_id", athlete?.id ?? "")
-      .eq("estado", "activo"),
-    supabase
-      .from("workout_logs")
-      .select("id, fecha, completado", { count: "exact" })
-      .eq("athlete_id", user.id)
-      .order("fecha", { ascending: false })
-      .limit(10),
-    // Borrador más reciente = sesión que quedó a medias (app cerrada, batería,
-    // cambio de app). Sirve para ofrecer "continuar entrenamiento" al volver.
-    supabase
-      .from("workout_drafts")
-      .select("workout_id, updated_at")
-      .eq("athlete_id", user.id)
-      .order("updated_at", { ascending: false })
-      .limit(1)
-      .maybeSingle(),
-  ]);
-
   const draftRow = draftRes.data as
     | { workout_id: string; updated_at: string }
     | null;
+
+  const draftVigente =
+    draftRow &&
+    new Date().getTime() - new Date(draftRow.updated_at).getTime() <
+      DRAFT_MAX_AGE_MS
+      ? draftRow
+      : null;
+
+  type ProgramaResumen = {
+    id: string;
+    nombre: string;
+    objetivo: string | null;
+    nivel: string | null;
+    duracion_semanas: number | null;
+    imagen_url: string | null;
+  };
+
+  // Programas activos (con el programa embebido) y el workout del borrador en
+  // paralelo: antes eran tres consultas encadenadas después del auto-asignado.
+  const [programRes, draftWorkoutRes] = await Promise.all([
+    supabase
+      .from("athlete_programs")
+      .select(
+        "id, program_id, estado, program:programs(id, nombre, objetivo, nivel, duracion_semanas, imagen_url)",
+      )
+      .eq("athlete_id", athlete?.id ?? "")
+      .eq("estado", "activo"),
+    (async () => {
+      if (!draftVigente) {
+        return {
+          data: null as { id: string; nombre: string; dia: number | null } | null,
+        };
+      }
+      const { data } = await supabase
+        .from("workouts")
+        .select("id, nombre, dia")
+        .eq("id", draftVigente.workout_id)
+        .maybeSingle();
+      return {
+        data: data as { id: string; nombre: string; dia: number | null } | null,
+      };
+    })(),
+  ]);
 
   let draftActual: {
     workoutId: string;
@@ -96,44 +130,20 @@ export default async function AlumnoPage() {
     actualizado: string;
   } | null = null;
 
-  if (draftRow) {
-    const edad = new Date().getTime() - new Date(draftRow.updated_at).getTime();
-    if (edad < DRAFT_MAX_AGE_MS) {
-      const { data: workout } = await supabase
-        .from("workouts")
-        .select("id, nombre, dia")
-        .eq("id", draftRow.workout_id)
-        .maybeSingle();
-      if (workout) {
-        draftActual = {
-          workoutId: workout.id,
-          nombre: workout.nombre,
-          dia: workout.dia,
-          actualizado: draftRow.updated_at,
-        };
-      }
-    }
+  if (draftVigente && draftWorkoutRes.data) {
+    draftActual = {
+      workoutId: draftWorkoutRes.data.id,
+      nombre: draftWorkoutRes.data.nombre,
+      dia: draftWorkoutRes.data.dia,
+      actualizado: draftVigente.updated_at,
+    };
   }
 
-  const programIds = (programRes.data ?? [])
-    .map((a) => a.program_id)
-    .filter((x): x is string => !!x);
-
-  let programs: {
-    id: string;
-    nombre: string;
-    objetivo: string | null;
-    nivel: string | null;
-    duracion_semanas: number | null;
-    imagen_url: string | null;
-  }[] = [];
-  if (programIds.length > 0) {
-    const { data } = await supabase
-      .from("programs")
-      .select("id, nombre, objetivo, nivel, duracion_semanas, imagen_url")
-      .in("id", programIds);
-    programs = (data ?? []) as typeof programs;
-  }
+  const programs = (
+    (programRes.data ?? []) as unknown as { program: ProgramaResumen | null }[]
+  )
+    .map((a) => a.program)
+    .filter((p): p is ProgramaResumen => Boolean(p));
 
   const ultimosLogs = weekRes.data ?? [];
   const totalEntrenamientos = weekRes.count ?? ultimosLogs.length;
@@ -162,7 +172,6 @@ export default async function AlumnoPage() {
             {draftActual ? (
               <Link
                 href={`/alumno/entrenamientos/${draftActual.workoutId}`}
-                prefetch={false}
                 className={panelPrimaryButtonClass}
               >
                 Continuar entrenamiento →
@@ -170,7 +179,6 @@ export default async function AlumnoPage() {
             ) : programs.length > 0 ? (
               <Link
                 href="/alumno/programa"
-                prefetch={false}
                 className={panelPrimaryButtonClass}
               >
                 Ver mis programas →
@@ -178,7 +186,6 @@ export default async function AlumnoPage() {
             ) : (
               <Link
                 href="/alumno/programas"
-                prefetch={false}
                 className={panelPrimaryButtonClass}
               >
                 Elegir un programa →
@@ -186,14 +193,12 @@ export default async function AlumnoPage() {
             )}
             <Link
               href="/alumno/progreso"
-              prefetch={false}
               className={panelSecondaryButtonClass}
             >
               Ver mi progreso
             </Link>
             <Link
               href="/alumno/chat"
-              prefetch={false}
               className={panelSecondaryButtonClass}
             >
               Ir al chat
@@ -230,7 +235,6 @@ export default async function AlumnoPage() {
           </p>
           <Link
             href={`/alumno/entrenamientos/${draftActual.workoutId}`}
-            prefetch={false}
             className={cn(panelSecondaryButtonClass, "mt-4 border-emerald-700/70 hover:border-emerald-400")}
           >
             Retomar sesión →
@@ -246,7 +250,7 @@ export default async function AlumnoPage() {
             <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
               Tus programas
             </h2>
-            <Link href="/alumno/programa" prefetch={false} className={panelLinkClass}>
+            <Link href="/alumno/programa" className={panelLinkClass}>
               Ver todos →
             </Link>
           </div>

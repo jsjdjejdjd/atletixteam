@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { OptimizedImage } from "@/components/optimized-image";
 
 /** Piezas visuales compartidas por las pantallas del panel del alumno. */
 
@@ -68,11 +69,7 @@ export function PanelEmptyState({
         </p>
       ) : null}
       {actionHref && actionLabel ? (
-        <Link
-          href={actionHref}
-          prefetch={false}
-          className={cn(panelPrimaryButtonClass, "mt-5")}
-        >
+        <Link href={actionHref} className={cn(panelPrimaryButtonClass, "mt-5")}>
           {actionLabel}
         </Link>
       ) : null}
@@ -93,11 +90,7 @@ export function ActivationCard({ href }: { href: string }) {
         Hacé esta rutina antes de empezar cualquier sesión. 1 serie por
         ejercicio, con video.
       </p>
-      <Link
-        href={href}
-        prefetch={false}
-        className={cn(panelPrimaryButtonClass, "mt-4")}
-      >
+      <Link href={href} className={cn(panelPrimaryButtonClass, "mt-4")}>
         Ver activación →
       </Link>
     </section>
@@ -124,16 +117,14 @@ export function ProgramCardMini({
   return (
     <Link
       href={href}
-      prefetch={false}
       className="group flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-3 transition hover:border-zinc-700 hover:bg-zinc-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
     >
       <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
         {imagenUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element -- la URL viene de la base y puede ser externa
-          <img
+          <OptimizedImage
             src={imagenUrl}
             alt={nombre}
-            loading="lazy"
+            sizes="96px"
             className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
           />
         ) : (

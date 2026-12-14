@@ -254,7 +254,6 @@ export default async function EntrenamientoAlumnoPage({
         <div className="flex items-center gap-2 text-sm text-zinc-400">
           <Link
             href="/alumno/programa"
-            prefetch={false}
             className="rounded hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
           >
             Programa
@@ -282,7 +281,6 @@ export default async function EntrenamientoAlumnoPage({
           </div>
           <Link
             href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`}
-            prefetch={false}
             className="inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
           >
             Ir a Activación / Calentamiento

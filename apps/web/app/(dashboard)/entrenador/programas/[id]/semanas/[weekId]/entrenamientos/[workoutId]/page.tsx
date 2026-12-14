@@ -35,7 +35,7 @@ export default async function EntrenamientoPage({
   //
   // La biblioteca entra por join embebido y no como tabla completa: son 566
   // filas (~250KB de payload) y aca solo se necesitan las de esta sesion.
-  const [workoutRes, exercisesRes, weIdsRes, profilesRes] = await Promise.all([
+  const [workoutRes, exercisesRes, profilesRes] = await Promise.all([
     supabase
       .from("workouts")
       .select("id, nombre, dia, week_id, es_combo")
@@ -47,12 +47,13 @@ export default async function EntrenamientoPage({
       .eq("workout_id", workoutId)
       .is("athlete_id", null)
       .order("orden", { ascending: true }),
-    supabase.from("workout_exercises").select("id").eq("workout_id", workoutId),
     // Solo 34 perfiles en total: traerlos todos evita esperar a los logs.
     supabase.from("profiles").select("id, nombre, apellido, email"),
   ]);
 
-  const weIds = (weIdsRes.data ?? []).map((w) => w.id);
+  // Los ids de ejercicios de la sesión ya vienen en exercisesRes: no hace falta
+  // otra consulta a workout_exercises solo para obtenerlos.
+  const weIds = ((exercisesRes.data ?? []) as { id: string }[]).map((w) => w.id);
 
   const logsRes = weIds.length
     ? await supabase

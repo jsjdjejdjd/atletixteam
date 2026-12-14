@@ -45,7 +45,6 @@ export default async function EjerciciosPage() {
       >
         <Link
           href="/entrenador/ejercicios/nuevo"
-          prefetch={false}
           className={panelPrimaryButtonClass}
         >
           + Nuevo ejercicio

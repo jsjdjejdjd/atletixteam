@@ -39,7 +39,7 @@ export default async function AlumnosPage() {
       .in("id", ids.length ? ids : ["00000000-0000-0000-0000-000000000000"]),
     supabase
       .from("athlete_programs")
-      .select("athlete_id, program_id, estado")
+      .select("athlete_id, program_id, estado, program:programs(nombre)")
       .eq("estado", "activo")
       .in(
         "athlete_id",
@@ -50,7 +50,13 @@ export default async function AlumnosPage() {
   ]);
 
   const profiles = profilesRes.data;
-  const assignments = assignmentsRes.data;
+  // El nombre del programa viene embebido: evita una tercera consulta a programs.
+  const assignments = (assignmentsRes.data ?? []) as unknown as {
+    athlete_id: string;
+    program_id: string;
+    estado: string;
+    program: { nombre: string } | null;
+  }[];
 
   const profileMap = new Map(
     (profiles ?? []).map((p) => [
@@ -59,24 +65,9 @@ export default async function AlumnosPage() {
     ])
   );
 
-  const activeProgramIds = [
-    ...new Set((assignments ?? []).map((asg) => asg.program_id)),
-  ];
-
-  const { data: programs } = activeProgramIds.length
-    ? await supabase
-        .from("programs")
-        .select("id, nombre")
-        .in("id", activeProgramIds)
-    : { data: [] };
-
-  const programNameMap = new Map<string, string>(
-    (programs ?? []).map((p) => [p.id, p.nombre])
-  );
-
   const athleteProgramMap = new Map<string, string[]>();
-  for (const asg of assignments ?? []) {
-    const name = programNameMap.get(asg.program_id);
+  for (const asg of assignments) {
+    const name = asg.program?.nombre;
     if (!name) continue;
     const prev = athleteProgramMap.get(asg.athlete_id) ?? [];
     prev.push(name);

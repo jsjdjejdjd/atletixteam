@@ -15,34 +15,42 @@ export default async function SemanaPage({
   const { id, weekId } = await params;
   const { supabase } = await requireProfile();
 
-  const { data: week } = await supabase
-    .from("weeks")
-    .select("id, numero, objetivo, es_descarga, program_id")
-    .eq("id", weekId)
-    .single();
+  // Semana + programa embebido y sesiones en una sola tanda: antes eran 3
+  // consultas encadenadas (semana -> programa -> sesiones).
+  const [weekRes, workoutsRes] = await Promise.all([
+    supabase
+      .from("weeks")
+      .select(
+        "id, numero, objetivo, es_descarga, program_id, program:programs(categoria, nombre)",
+      )
+      .eq("id", weekId)
+      .maybeSingle(),
+    supabase
+      .from("workouts")
+      .select("id, nombre, dia, descripcion, es_combo")
+      .eq("week_id", weekId)
+      .order("orden", { ascending: true }),
+  ]);
+
+  const week = weekRes.data as {
+    id: string;
+    numero: number;
+    objetivo: string | null;
+    es_descarga: boolean;
+    program_id: string | null;
+    program: { categoria: string | null; nombre: string | null } | null;
+  } | null;
 
   if (!week) {
-    return <p className="text-zinc-500">Semana no encontrada.</p>;
+    return <p className="text-zinc-400">Semana no encontrada.</p>;
   }
 
-  const { data: program } = await supabase
-    .from("programs")
-    .select("categoria, nombre")
-    .eq("id", week.program_id)
-    .single();
-
   const esComboAllowed = esProgramaCombo(
-    program?.categoria ?? null,
-    program?.nombre ?? null
+    week.program?.categoria ?? null,
+    week.program?.nombre ?? null
   );
 
-  const { data: workouts } = await supabase
-    .from("workouts")
-    .select("id, nombre, dia, descripcion, es_combo")
-    .eq("week_id", weekId)
-    .order("orden", { ascending: true });
-
-  const list = (workouts ?? []) as {
+  const list = (workoutsRes.data ?? []) as {
     id: string;
     nombre: string;
     dia: number | null;

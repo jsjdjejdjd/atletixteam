@@ -44,7 +44,6 @@ export default async function ChatConAlumnoPage({
         <div className="flex items-center gap-2 text-sm text-zinc-400">
           <Link
             href="/entrenador/chat"
-            prefetch={false}
             className="rounded hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
           >
             Chat

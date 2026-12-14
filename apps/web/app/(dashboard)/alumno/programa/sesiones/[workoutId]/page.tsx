@@ -80,7 +80,6 @@ export default async function EditarSesionPage({
         <div>
           <Link
             href="/alumno/programa"
-            prefetch={false}
             className="inline-flex rounded-full border border-zinc-700 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
           >
             Volver a mi programa
@@ -111,7 +110,6 @@ export default async function EditarSesionPage({
         <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
           <Link
             href="/alumno/programa"
-            prefetch={false}
             className="rounded hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
           >
             Mi programa

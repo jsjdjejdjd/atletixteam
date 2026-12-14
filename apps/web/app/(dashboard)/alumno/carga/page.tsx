@@ -1,6 +1,18 @@
 import { requireProfile } from "@/lib/auth";
 import { buildAnalytics, type WorkLogRaw, type ExerciseMeta } from "@/lib/analytics";
-import { LoadAnalysis } from "@/components/load-analysis";
+import nextDynamic from "next/dynamic";
+
+// recharts pesa bastante: se carga en su propio chunk solo cuando se entra a
+// Análisis de carga, sin sumar al resto del panel.
+const LoadAnalysis = nextDynamic(
+  () =>
+    import("@/components/load-analysis").then((m) => m.LoadAnalysis),
+  {
+    loading: () => (
+      <p className="text-sm text-zinc-400">Cargando análisis…</p>
+    ),
+  },
+);
 import { PanelPageHeader } from "@/components/dashboard/panel-ui";
 
 export const dynamic = "force-dynamic";

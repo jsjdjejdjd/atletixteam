@@ -26,7 +26,6 @@ export default async function NuevoProgramaAlumnoPage() {
       >
         <Link
           href="/alumno/programas"
-          prefetch={false}
           className={panelSecondaryButtonClass}
         >
           Cancelar

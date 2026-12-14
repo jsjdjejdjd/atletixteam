@@ -13,7 +13,6 @@ export default function NuevoProgramaPage() {
       <PanelPageHeader kicker="Programas" title="Nuevo programa">
         <Link
           href="/entrenador/programas"
-          prefetch={false}
           className={panelSecondaryButtonClass}
         >
           Cancelar

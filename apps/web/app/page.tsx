@@ -117,7 +117,7 @@ export default function Home() {
             </div>
 
             <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-zinc-800 bg-zinc-900 shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-zinc-800 bg-zinc-900">
                 <Image
                   src="/quien-soy/gonza-01.webp"
                   alt="Gonzalo Casalis, coach de ATLETIX"
@@ -125,6 +125,7 @@ export default function Home() {
                   sizes="(min-width: 1024px) 420px, 90vw"
                   className="object-cover"
                   preload
+                  fetchPriority="high"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/10 to-transparent" />
                 <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-zinc-950/85 p-4">

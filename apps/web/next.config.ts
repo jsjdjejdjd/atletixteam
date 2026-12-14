@@ -27,7 +27,27 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: localIpv4,
   poweredByHeader: false,
   // 55 para fotos de tarjetas (se ven bien y pesan ~30% menos); 75 por defecto.
-  images: { qualities: [55, 75] },
+  // AVIF primero (pesa menos), WebP de respaldo; cache larga de imágenes
+  // optimizadas y sin tamaños gigantes que nadie pide en este sitio.
+  images: {
+    qualities: [55, 75],
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // Hosts de portadas de programas ya cargadas. Deben coincidir con
+    // components/optimized-image.tsx; si aparece un host nuevo, ese usa <img>.
+    remotePatterns: [
+      { protocol: "https", hostname: "i.pinimg.com" },
+      { protocol: "https", hostname: "www.zonawod.com" },
+      { protocol: "https", hostname: "cdn.calisteniapp.com" },
+      { protocol: "https", hostname: "s1.abcstatics.com" },
+      { protocol: "https", hostname: "i.blogs.es" },
+      { protocol: "https", hostname: "calibase.org" },
+      { protocol: "https", hostname: "media.glamour.mx" },
+      { protocol: "https", hostname: "cdn.sanity.io" },
+      { protocol: "https", hostname: "*.supabase.co" },
+    ],
+  },
   async headers() {
     return [
       { source: "/suplementos/:all*(webp|png|jpg|jpeg|avif)", headers: IMAGE_CACHE },

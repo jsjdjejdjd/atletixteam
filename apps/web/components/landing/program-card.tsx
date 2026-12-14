@@ -32,6 +32,7 @@ export function ProgramCard({
           quality={55}
           className="object-cover transition duration-500 group-hover:scale-[1.02]"
           preload={preloadImage}
+          fetchPriority={preloadImage ? "high" : undefined}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/10 to-transparent" />
         <p className="absolute bottom-3 left-4 text-[11px] font-black tracking-[0.2em] text-zinc-100 uppercase">

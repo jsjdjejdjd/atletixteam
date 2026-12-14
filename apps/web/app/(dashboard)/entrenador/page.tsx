@@ -92,7 +92,6 @@ export default async function EntrenadorPage() {
                 <div className="min-w-0">
                   <Link
                     href={`/entrenador/alumnos/${athlete.id}`}
-                    prefetch={false}
                     className="rounded font-semibold text-white hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
                   >
                     {profileMap.get(athlete.user_id) ?? "Sin nombre"}

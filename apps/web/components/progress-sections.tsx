@@ -16,21 +16,25 @@ import {
 export async function ProgressSections({ athleteId }: { athleteId: string }) {
   const { supabase } = await requireProfile();
 
-  const { data: progressRaw } = await supabase
-    .from("progress")
-    .select("fecha, peso_corporal, tests")
-    .eq("athlete_id", athleteId)
-    .order("fecha", { ascending: true })
-    .limit(200);
+  // Antes eran 4 consultas encadenadas (progreso -> logs -> workout_exercises
+  // -> exercises). Ahora: progreso y logs en paralelo, y el nombre del
+  // ejercicio viene embebido en workout_exercises.
+  const [{ data: progressRaw }, { data: logs }] = await Promise.all([
+    supabase
+      .from("progress")
+      .select("fecha, peso_corporal, tests")
+      .eq("athlete_id", athleteId)
+      .order("fecha", { ascending: true })
+      .limit(200),
+    supabase
+      .from("workout_logs")
+      .select("workout_exercise_id, fecha, series_data")
+      .eq("athlete_id", athleteId)
+      .order("fecha", { ascending: false })
+      .limit(500),
+  ]);
 
   const progress = (progressRaw ?? []) as ProgressRow[];
-
-  const { data: logs } = await supabase
-    .from("workout_logs")
-    .select("workout_exercise_id, fecha, series_data")
-    .eq("athlete_id", athleteId)
-    .order("fecha", { ascending: false })
-    .limit(500);
 
   const logList = (logs ?? []) as {
     workout_exercise_id: string;
@@ -43,28 +47,18 @@ export async function ProgressSections({ athleteId }: { athleteId: string }) {
   const { data: workEx } = weIds.length
     ? await supabase
         .from("workout_exercises")
-        .select("id, exercise_id")
+        .select("id, exercise_id, exercises(id, nombre)")
         .in("id", weIds)
     : { data: [] };
 
-  const exerciseIds = [
-    ...new Set((workEx ?? []).map((w) => w.exercise_id).filter(Boolean)),
-  ];
-
-  const { data: library } = exerciseIds.length
-    ? await supabase
-        .from("exercises")
-        .select("id, nombre")
-        .in("id", exerciseIds as string[])
-    : { data: [] };
-
-  const exIdToName = new Map<string, string>(
-    (library ?? []).map((l) => [l.id, l.nombre])
-  );
   const weIdToName = new Map<string, string>();
-  for (const w of workEx ?? []) {
-    if (w.exercise_id && exIdToName.has(w.exercise_id)) {
-      weIdToName.set(w.id, exIdToName.get(w.exercise_id)!);
+  for (const w of (workEx ?? []) as unknown as {
+    id: string;
+    exercise_id: string | null;
+    exercises: { id: string; nombre: string } | null;
+  }[]) {
+    if (w.exercises?.nombre) {
+      weIdToName.set(w.id, w.exercises.nombre);
     }
   }
 

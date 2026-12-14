@@ -91,7 +91,6 @@ export function DashboardShell({
                 <Link
                   key={link.href}
                   href={link.href}
-                  prefetch={false}
                   aria-current={active ? "page" : undefined}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] sm:px-4 ${
                     active
