@@ -66,9 +66,9 @@ export default async function EntrenadorPage() {
         </div>
 
         {athletes.length === 0 ? (
-          <div className="px-6 py-10 text-center text-sm text-zinc-500">
-            Todavía no tenés alumnos. En la próxima fase vas a poder crearlos
-            y asignarles programas.
+          <div className="px-6 py-10 text-center text-sm text-zinc-400">
+            Todavía no tenés alumnos vinculados. Entrá a la sección Alumnos
+            para vincularlos con su email y asignarles programas.
           </div>
         ) : (
           <ul className="divide-y divide-zinc-800">

@@ -58,10 +58,34 @@ export function LinkAthleteForm() {
     if (existing) {
       if (existing.entrenador_id === user.id) {
         setError("Ese alumno ya está vinculado a vos.");
-      } else {
-        setError("Ese alumno ya está vinculado a otro entrenador.");
+        setLoading(false);
+        return;
       }
+      if (existing.entrenador_id) {
+        setError("Ese alumno ya está vinculado a otro entrenador.");
+        setLoading(false);
+        return;
+      }
+
+      // El alumno ya entró al panel alguna vez y se le creó su fila de atleta
+      // sin entrenador. La vinculamos a este entrenador en lugar de rechazarlo.
+      const { data: updated, error: updError } = await supabase
+        .from("athletes")
+        .update({ entrenador_id: user.id, nivel, estado: "activo" })
+        .eq("id", existing.id)
+        .is("entrenador_id", null)
+        .select("id");
+
+      if (updError || !updated || updated.length === 0) {
+        setError("No se pudo vincular al alumno. Intentá de nuevo.");
+        setLoading(false);
+        return;
+      }
+
+      setEmail("");
+      setOk("Alumno vinculado correctamente.");
       setLoading(false);
+      router.refresh();
       return;
     }
 

@@ -97,8 +97,8 @@ export default async function AlumnosPage() {
         <p className="text-sm font-medium text-zinc-500">Panel del entrenador</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight">Alumnos</h1>
         <p className="mt-1 text-sm text-zinc-400">
-          Tus alumnos eligen sus programas desde su cuenta. Acá ves su nivel y en
-          qué programas están.
+          Vinculá alumnos por email y asignales programas. Acá ves su nivel, sus
+          programas y su progreso.
         </p>
       </section>
 
