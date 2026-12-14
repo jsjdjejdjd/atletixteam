@@ -1,4 +1,14 @@
+import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
+import {
+  ActivationCard,
+  PanelEmptyState,
+  ProgramCardMini,
+  panelLinkClass,
+  panelPrimaryButtonClass,
+  panelSecondaryButtonClass,
+} from "@/components/dashboard/panel-ui";
+import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -105,7 +115,6 @@ export default async function AlumnoPage() {
     }
   }
 
-
   const programIds = (programRes.data ?? [])
     .map((a) => a.program_id)
     .filter((x): x is string => !!x);
@@ -132,43 +141,82 @@ export default async function AlumnoPage() {
   const nombre = [profile.nombre, profile.apellido].filter(Boolean).join(" ");
 
   return (
-    <div className="flex flex-col gap-8">
-      <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8">
-        <p className="text-sm font-medium text-zinc-500">
-          ATLETIX · Tu espacio
-        </p>
-        <h1 className="mt-2 text-4xl font-black tracking-tight">
-          Hola, {nombre || "atleta"} 👋
-        </h1>
-        <p className="mt-3 max-w-lg text-zinc-400">
-          Acá vas a encontrar tu programa, tus entrenamientos y tu evolución.
-        </p>
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <section className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900/50 p-6 sm:p-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,90,31,0.16),transparent_60%)]"
+        />
+        <div className="relative">
+          <p className="text-xs font-bold tracking-[0.25em] text-zinc-400 uppercase">
+            ATLETIX · Tu espacio
+          </p>
+          <h1 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-4xl">
+            Hola, {nombre || "atleta"}
+          </h1>
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-zinc-300">
+            Acá vas a encontrar tu programa, tus entrenamientos y tu evolución.
+          </p>
+
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            {draftActual ? (
+              <Link
+                href={`/alumno/entrenamientos/${draftActual.workoutId}`}
+                prefetch={false}
+                className={panelPrimaryButtonClass}
+              >
+                Continuar entrenamiento →
+              </Link>
+            ) : programs.length > 0 ? (
+              <Link
+                href="/alumno/programa"
+                prefetch={false}
+                className={panelPrimaryButtonClass}
+              >
+                Ver mis programas →
+              </Link>
+            ) : (
+              <Link
+                href="/alumno/programas"
+                prefetch={false}
+                className={panelPrimaryButtonClass}
+              >
+                Elegir un programa →
+              </Link>
+            )}
+            <Link
+              href="/alumno/progreso"
+              prefetch={false}
+              className={panelSecondaryButtonClass}
+            >
+              Ver mi progreso
+            </Link>
+            <Link
+              href="/alumno/chat"
+              prefetch={false}
+              className={panelSecondaryButtonClass}
+            >
+              Ir al chat
+            </Link>
+          </div>
+        </div>
       </section>
 
-      <section className="rounded-2xl border border-amber-800/60 bg-amber-950/20 p-6">
-        <p className="text-xs font-bold tracking-[0.25em] text-amber-400 uppercase">
-          Antes de entrenar
-        </p>
-        <h2 className="mt-2 text-2xl font-extrabold tracking-tight">
-          Activación / Calentamiento
-        </h2>
-        <p className="mt-2 max-w-xl text-sm text-amber-100/80">
-          Hacé esta rutina antes de empezar cualquier sesión. 1 serie por ejercicio, con video.
-        </p>
-        <a
-          href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`}
-          className="mt-4 inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
-        >
-          Ver activación →
-        </a>
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard label="Entrenamientos registrados" value={totalEntrenamientos} />
+        <StatCard
+          label="Último entrenamiento"
+          value={ultimosLogs[0]?.completado ? "Completado" : "Sin registrar"}
+        />
+        <StatCard label="Programas activos" value={programs.length} />
       </section>
 
       {draftActual ? (
-        <section className="rounded-2xl border border-emerald-800/70 bg-emerald-950/30 p-6">
-          <p className="text-xs font-bold tracking-[0.25em] text-emerald-400 uppercase">
+        <section className="rounded-2xl border border-emerald-800/70 bg-emerald-950/30 p-5 sm:p-6">
+          <p className="text-xs font-bold tracking-[0.25em] text-emerald-300 uppercase">
             Entrenamiento en curso
           </p>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight">
+          <h2 className="mt-2 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
             {draftActual.nombre}
             {draftActual.dia ? (
               <span className="ml-2 text-base font-semibold text-emerald-300/80">
@@ -176,86 +224,59 @@ export default async function AlumnoPage() {
               </span>
             ) : null}
           </h2>
-          <p className="mt-2 max-w-xl text-sm text-emerald-100/70">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-emerald-100/80">
             Lo que cargaste quedó guardado automáticamente. Retomá la sesión
             donde la dejaste, aunque la app se haya cerrado.
           </p>
-          <a
+          <Link
             href={`/alumno/entrenamientos/${draftActual.workoutId}`}
-            className="mt-4 inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+            prefetch={false}
+            className={cn(panelSecondaryButtonClass, "mt-4 border-emerald-700/70 hover:border-emerald-400")}
           >
-            Continuar entrenamiento →
-          </a>
+            Retomar sesión →
+          </Link>
         </section>
       ) : null}
 
+      <ActivationCard href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`} />
+
       {programs.length > 0 ? (
-        <section className="flex flex-col gap-3">
-          <p className="text-xs font-bold tracking-[0.25em] text-zinc-500 uppercase">
-            Tus programas
-          </p>
+        <section className="flex flex-col gap-4">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+              Tus programas
+            </h2>
+            <Link href="/alumno/programa" prefetch={false} className={panelLinkClass}>
+              Ver todos →
+            </Link>
+          </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {programs.map((program) => (
-              <a
+              <ProgramCardMini
                 key={program.id}
                 href={`/alumno/programa/${program.id}`}
-                className="group flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-3 transition hover:border-zinc-600 hover:bg-zinc-900/70"
-              >
-                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
-                  {program.imagen_url ? (
-                    <img
-                      src={program.imagen_url}
-                      alt={program.nombre}
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-xl font-black text-zinc-700">
-                      ATX
-                    </div>
-                  )}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h2 className="truncate text-base font-extrabold tracking-tight text-white">
-                    {program.nombre}
-                  </h2>
-                  <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-zinc-400">
-                    <span className="rounded-full border border-zinc-700 px-2 py-0.5">
-                      {program.nivel ?? "—"}
-                    </span>
-                    <span className="rounded-full border border-zinc-700 px-2 py-0.5">
-                      {program.duracion_semanas ?? "?"} sem
-                    </span>
-                  </div>
-                </div>
-                <span className="shrink-0 text-zinc-600 transition group-hover:text-white">→</span>
-              </a>
+                nombre={program.nombre}
+                imagenUrl={program.imagen_url}
+                nivel={program.nivel}
+                duracionSemanas={program.duracion_semanas}
+                objetivo={program.objetivo}
+              />
             ))}
           </div>
         </section>
       ) : (
-        <section className="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/20 p-6">
-          <h2 className="text-lg font-bold">Aún no tenés programas</h2>
-          <p className="mt-1 text-sm text-zinc-400">
-            Elegí los programas del catálogo o creá los tuyos con los ejercicios de la biblioteca.
-          </p>
-          <div className="mt-4">
-            <a
-              href="/alumno/programas"
-              className="inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
-            >
-              Ver programas y crear el mío →
-            </a>
-          </div>
+        <section className="flex flex-col gap-4">
+          <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+            Tus programas
+          </h2>
+          <PanelEmptyState
+            title="Aún no tenés programas"
+            description="Elegí los programas del catálogo o creá los tuyos con los ejercicios de la biblioteca."
+            actionHref="/alumno/programas"
+            actionLabel="Ver programas y crear el mío →"
+          />
         </section>
       )}
-
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <StatCard label="Entrenamientos registrados" value={totalEntrenamientos} />
-        <StatCard
-          label="Último entrenamiento"
-          value={ultimosLogs[0]?.completado ? "Completado" : "Sin registrar"}
-        />
-      </section>
     </div>
   );
 }
@@ -263,8 +284,12 @@ export default async function AlumnoPage() {
 function StatCard({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
-      <p className="text-xs font-medium text-zinc-500">{label}</p>
-      <p className="mt-2 text-3xl font-black">{value}</p>
+      <p className="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+        {label}
+      </p>
+      <p className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
+        {value}
+      </p>
     </div>
   );
 }

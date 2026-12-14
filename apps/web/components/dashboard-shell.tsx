@@ -32,6 +32,12 @@ const ATHLETE_LINKS: NavLink[] = [
   { href: "/alumno/chat", label: "Chat" },
 ];
 
+/** El índice solo queda activo en su ruta exacta; el resto, también en subrutas. */
+function esActivo(pathname: string, href: string, esIndice: boolean) {
+  if (esIndice) return pathname === href;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function DashboardShell({
   rol,
   nombre,
@@ -46,6 +52,8 @@ export function DashboardShell({
   const supabase = createClient();
 
   const links = rol === "admin" ? ADMIN_LINKS : ATHLETE_LINKS;
+  const indices = rol === "admin" ? ["/entrenador"] : ["/alumno"];
+  const inicial = nombre.trim().charAt(0).toUpperCase() || "A";
 
   async function handleLogout() {
     await supabase.auth.signOut();
@@ -55,10 +63,17 @@ export function DashboardShell({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-10 border-b border-zinc-900 bg-zinc-950/80 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-white font-black text-zinc-950">
+      <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur">
+        <div className="mx-auto flex w-full max-w-5xl items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6">
+          <Link
+            href="/"
+            aria-label="ATLETIX, ir al inicio"
+            className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 items-center justify-center rounded-md bg-white font-black text-zinc-950"
+            >
               A
             </span>
             <span className="hidden text-base font-extrabold tracking-widest sm:block">
@@ -66,14 +81,19 @@ export function DashboardShell({
             </span>
           </Link>
 
-          <nav className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <nav
+            aria-label="Navegación del panel"
+            className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {links.map((link) => {
-              const active = pathname === link.href;
+              const active = esActivo(pathname, link.href, indices.includes(link.href));
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition sm:px-4 ${
+                  prefetch={false}
+                  aria-current={active ? "page" : undefined}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] sm:px-4 ${
                     active
                       ? "bg-white text-zinc-950"
                       : "text-zinc-400 hover:bg-zinc-900 hover:text-white"
@@ -81,7 +101,7 @@ export function DashboardShell({
                 >
                   {link.label}
                   {link.badge ? (
-                    <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${active ? "bg-lime-400 text-zinc-950" : "bg-lime-400/15 text-lime-300"}`}>
+                    <span className="rounded-full bg-lime-400 px-1.5 py-0.5 text-[10px] leading-none font-bold text-zinc-950">
                       {link.badge}
                     </span>
                   ) : null}
@@ -90,13 +110,22 @@ export function DashboardShell({
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-3">
-            <span className="hidden text-sm text-zinc-500 lg:block">
-              {nombre}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <span className="hidden items-center gap-2 lg:flex">
+              <span
+                aria-hidden="true"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-xs font-bold text-zinc-200"
+              >
+                {inicial}
+              </span>
+              <span className="max-w-36 truncate text-sm text-zinc-400">
+                {nombre}
+              </span>
             </span>
             <button
+              type="button"
               onClick={handleLogout}
-              className="shrink-0 rounded-full border border-zinc-800 px-3 py-2 text-sm font-medium text-zinc-400 transition hover:border-zinc-600 hover:text-white sm:px-4"
+              className="shrink-0 rounded-full border border-zinc-800 px-3 py-2 text-sm font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] sm:px-4"
             >
               Salir
             </button>
@@ -104,7 +133,7 @@ export function DashboardShell({
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-10">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8 sm:gap-8 sm:px-6 sm:py-10">
         {children}
       </main>
     </div>
