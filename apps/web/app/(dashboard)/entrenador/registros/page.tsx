@@ -4,6 +4,7 @@ import { EmptyState, SectionCard } from "@/components/ui";
 import { CopiarResumen } from "@/components/copiar-resumen";
 import { cargarLogs } from "@/lib/registros/cargar";
 import { aWhatsApp, detalleSerie, resumenDeAlumno } from "@/lib/registros/resumen";
+import { PanelPageHeader } from "@/components/dashboard/panel-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -85,14 +86,12 @@ export default async function RegistrosPage({
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      <section>
-        <p className="text-sm font-medium text-zinc-500">Panel del entrenador</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight">Registros</h1>
-        <p className="mt-1 text-sm text-zinc-400">
-          Lo que cargaron tus alumnos: cuántas series hicieron y su mejor serie.
-        </p>
-      </section>
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PanelPageHeader
+        kicker="Panel del entrenador"
+        title="Registros"
+        description="Lo que cargaron tus alumnos: cuántas series hicieron y su mejor serie."
+      />
 
       <div className="flex flex-wrap gap-2">
         <Chip href="/entrenador/registros" activo={!athlete}>

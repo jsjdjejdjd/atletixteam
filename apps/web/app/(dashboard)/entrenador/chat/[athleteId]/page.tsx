@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
 import { SectionCard } from "@/components/ui";
 import { ChatRoom } from "@/components/chat/chat-room";
+import { PanelPageHeader } from "@/components/dashboard/panel-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ export default async function ChatConAlumnoPage({
     .maybeSingle();
 
   if (!athlete) {
-    return <p className="text-zinc-500">Alumno no encontrado.</p>;
+    return <p className="text-zinc-400">Alumno no encontrado.</p>;
   }
 
   const { data: profileData } = await supabase
@@ -38,16 +39,21 @@ export default async function ChatConAlumnoPage({
     "Alumno";
 
   return (
-    <div className="flex flex-col gap-8">
-      <section>
-        <p className="text-sm font-medium text-zinc-500">
-          <Link href="/entrenador/chat" className="hover:text-zinc-300">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center gap-2 text-sm text-zinc-400">
+          <Link
+            href="/entrenador/chat"
+            prefetch={false}
+            className="rounded hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
+          >
             Chat
-          </Link>{" "}
-          / Conversación
-        </p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight">{nombre}</h1>
-      </section>
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-zinc-200">Conversación</span>
+        </div>
+        <PanelPageHeader title={nombre} />
+      </div>
 
       <SectionCard title={nombre}>
         <div className="p-6">

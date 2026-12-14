@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
-import { LinkButton, EmptyState } from "@/components/ui";
+import {
+  PanelEmptyState,
+  PanelPageHeader,
+  panelPrimaryButtonClass,
+} from "@/components/dashboard/panel-ui";
 import { categoriaLabel } from "@/lib/levels";
 
 export const dynamic = "force-dynamic";
@@ -56,31 +60,33 @@ export default async function ProgramasPage() {
   })).filter((g) => g.items.length > 0);
 
   return (
-    <div className="flex flex-col gap-8">
-      <section className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-zinc-500">Panel del entrenador</p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight">Programas</h1>
-          <p className="mt-1 text-sm text-zinc-400">
-            Calistenia General · Planche · Front Lever — cada uno con niveles
-            (Principiante, Intermedio, Avanzado, Elite).
-          </p>
-        </div>
-        <LinkButton href="/entrenador/programas/nuevo" variant="primary">
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PanelPageHeader
+        kicker="Panel del entrenador"
+        title="Programas"
+        description="Calistenia General · Planche · Front Lever — cada uno con niveles (Principiante, Intermedio, Avanzado, Elite)."
+      >
+        <Link
+          href="/entrenador/programas/nuevo"
+          prefetch={false}
+          className={panelPrimaryButtonClass}
+        >
           + Nuevo programa
-        </LinkButton>
-      </section>
+        </Link>
+      </PanelPageHeader>
 
       {visibles.length === 0 ? (
-        <EmptyState
+        <PanelEmptyState
           title="Todavía no creaste programas"
           description="Creá tu primer programa eligiendo categoría (General, Planche o Front Lever) y su nivel."
+          actionHref="/entrenador/programas/nuevo"
+          actionLabel="+ Nuevo programa"
         />
       ) : (
         <div className="flex flex-col gap-8">
           {grupos.map((grupo) => (
             <section key={grupo.cat}>
-              <h2 className="mb-3 text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">
+              <h2 className="mb-3 text-sm font-bold tracking-[0.2em] text-zinc-400 uppercase">
                 {grupo.label}
               </h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -88,14 +94,14 @@ export default async function ProgramasPage() {
                   <Link
                     key={p.id}
                     href={`/entrenador/programas/${p.id}`}
-                    className="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40 transition hover:border-zinc-600"
+                    className="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40 transition hover:border-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
                   >
                     <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
                       {p.imagen_url ? (
                         <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
-                          <span className="text-xs font-semibold tracking-widest text-zinc-600 uppercase">ATLETIX</span>
+                          <span className="text-xs font-semibold tracking-widest text-zinc-400 uppercase">ATLETIX</span>
                         </div>
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent" />
@@ -134,7 +140,7 @@ export default async function ProgramasPage() {
       )}
       {listAsesorias.length > 0 ? (
           <section>
-            <h2 className="mb-3 text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">
+            <h2 className="mb-3 text-sm font-bold tracking-[0.2em] text-zinc-400 uppercase">
               Asesorías online
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -142,14 +148,14 @@ export default async function ProgramasPage() {
                 <Link
                   key={p.id}
                   href={`/entrenador/programas/${p.id}`}
-                  className="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40 transition hover:border-zinc-600"
+                  className="group overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40 transition hover:border-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
                     {p.imagen_url ? (
                       <img src={p.imagen_url} alt={p.nombre} className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
-                        <span className="text-xs font-semibold tracking-widest text-zinc-600 uppercase">ATLETIX</span>
+                        <span className="text-xs font-semibold tracking-widest text-zinc-400 uppercase">ATLETIX</span>
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent" />

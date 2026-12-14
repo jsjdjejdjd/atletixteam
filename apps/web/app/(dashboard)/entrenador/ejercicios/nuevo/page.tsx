@@ -1,16 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import {
   Button,
   Field,
-  LinkButton,
   Select,
   TextArea,
   TextInput,
 } from "@/components/ui";
+import {
+  PanelPageHeader,
+  panelSecondaryButtonClass,
+} from "@/components/dashboard/panel-ui";
 import {
   CADENAS_CINETICAS,
   DISCIPLINAS,
@@ -140,16 +144,16 @@ export default function NuevoEjercicioPage() {
   const categorias = categoriasDe(form.disciplina);
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-zinc-500">Biblioteca</p>
-          <h1 className="mt-1 text-3xl font-black tracking-tight">
-            Nuevo ejercicio
-          </h1>
-        </div>
-        <LinkButton href="/entrenador/ejercicios">Cancelar</LinkButton>
-      </div>
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PanelPageHeader kicker="Biblioteca" title="Nuevo ejercicio">
+        <Link
+          href="/entrenador/ejercicios"
+          prefetch={false}
+          className={panelSecondaryButtonClass}
+        >
+          Cancelar
+        </Link>
+      </PanelPageHeader>
 
       <form
         onSubmit={handleSubmit}

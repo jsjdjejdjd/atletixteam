@@ -44,7 +44,7 @@ export function AthleteRow({
               </span>
             </>
           ) : (
-            "Todavía no eligió un programa"
+            "Todavía no tiene programa asignado"
           )}
         </p>
       </div>
@@ -54,7 +54,7 @@ export function AthleteRow({
           href={`/entrenador/alumnos/${athlete.id}`}
           className="rounded-lg border border-zinc-800 px-4 py-2 text-center text-sm font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white"
         >
-          Progreso
+          Ficha y progreso
         </Link>
         <label className="flex items-center gap-2 text-xs font-medium text-zinc-500">
           Nivel

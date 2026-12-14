@@ -1,4 +1,9 @@
+import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
+import {
+  PanelEmptyState,
+  PanelPageHeader,
+} from "@/components/dashboard/panel-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -48,11 +53,12 @@ export default async function EntrenadorPage() {
   );
 
   return (
-    <div className="flex flex-col gap-8">
-      <section>
-        <p className="text-sm font-medium text-zinc-500">Panel del entrenador</p>
-        <h1 className="mt-2 text-4xl font-black tracking-tight">Dashboard</h1>
-      </section>
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PanelPageHeader
+        kicker="Panel del entrenador"
+        title="Dashboard"
+        description="Resumen de tus alumnos y programas."
+      />
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard label="Alumnos totales" value={athletes.length} />
@@ -62,13 +68,19 @@ export default async function EntrenadorPage() {
 
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40">
         <div className="border-b border-zinc-800 px-6 py-4">
-          <h2 className="text-lg font-bold">Tus alumnos</h2>
+          <h2 className="text-lg font-extrabold tracking-tight text-white">
+            Tus alumnos
+          </h2>
         </div>
 
         {athletes.length === 0 ? (
-          <div className="px-6 py-10 text-center text-sm text-zinc-400">
-            Todavía no tenés alumnos vinculados. Entrá a la sección Alumnos
-            para vincularlos con su email y asignarles programas.
+          <div className="p-6">
+            <PanelEmptyState
+              title="Todavía no tenés alumnos vinculados"
+              description="Entrá a Alumnos para vincularlos con su email y asignarles programas."
+              actionHref="/entrenador/alumnos"
+              actionLabel="Ir a Alumnos"
+            />
           </div>
         ) : (
           <ul className="divide-y divide-zinc-800">
@@ -77,19 +89,23 @@ export default async function EntrenadorPage() {
                 key={athlete.id}
                 className="flex items-center justify-between gap-4 px-6 py-4"
               >
-                <div>
-                  <p className="font-semibold">
+                <div className="min-w-0">
+                  <Link
+                    href={`/entrenador/alumnos/${athlete.id}`}
+                    prefetch={false}
+                    className="rounded font-semibold text-white hover:text-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
+                  >
                     {profileMap.get(athlete.user_id) ?? "Sin nombre"}
-                  </p>
-                  <p className="text-sm text-zinc-500">
+                  </Link>
+                  <p className="text-sm text-zinc-400">
                     {athlete.nivel ?? "—"} {athlete.objetivo ? `· ${athlete.objetivo}` : ""}
                   </p>
                 </div>
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-medium ${
+                  className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium ${
                     athlete.estado === "activo"
                       ? "bg-emerald-950 text-emerald-300"
-                      : "bg-zinc-800 text-zinc-400"
+                      : "bg-zinc-800 text-zinc-300"
                   }`}
                 >
                   {athlete.estado === "activo" ? "Activo" : "Inactivo"}
@@ -106,8 +122,12 @@ export default async function EntrenadorPage() {
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
-      <p className="text-xs font-medium text-zinc-500">{label}</p>
-      <p className="mt-2 text-3xl font-black">{value}</p>
+      <p className="text-xs font-semibold tracking-wide text-zinc-400 uppercase">
+        {label}
+      </p>
+      <p className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
+        {value}
+      </p>
     </div>
   );
 }
