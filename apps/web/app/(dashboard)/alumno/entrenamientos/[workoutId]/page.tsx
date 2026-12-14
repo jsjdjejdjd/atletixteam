@@ -105,7 +105,7 @@ export default async function EntrenamientoAlumnoPage({
   }
 
   if (!workout) {
-    return <p className="text-zinc-500">Entrenamiento no encontrado.</p>;
+    return <p className="text-zinc-400">Entrenamiento no encontrado.</p>;
   }
 
   const raw = (weRes.data ?? []) as We[];
@@ -249,16 +249,20 @@ export default async function EntrenamientoAlumnoPage({
   const activationMode = workoutId === ACTIVACION_WORKOUT_ID;
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6 sm:gap-8">
       <section>
-        <div className="flex items-center gap-2 text-sm text-zinc-500">
-          <Link href="/alumno/programa" className="hover:text-zinc-300">
+        <div className="flex items-center gap-2 text-sm text-zinc-400">
+          <Link
+            href="/alumno/programa"
+            prefetch={false}
+            className="rounded hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
+          >
             Programa
           </Link>
-          <span>/</span>
-          <span className="text-zinc-300">{workout.nombre}</span>
+          <span aria-hidden="true">/</span>
+          <span className="text-zinc-200">{workout.nombre}</span>
         </div>
-        <h1 className="mt-2 text-3xl font-black tracking-tight">
+        <h1 className="mt-2 text-3xl font-black tracking-tight text-balance sm:text-4xl">
           {workout.nombre}
         </h1>
         {workout.dia && !activationMode ? (
@@ -267,14 +271,19 @@ export default async function EntrenamientoAlumnoPage({
       </section>
 
       {!activationMode ? (
-        <div className="rounded-2xl border border-amber-800/60 bg-amber-950/20 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-800/60 bg-amber-950/20 p-4 sm:p-5">
           <div>
-            <p className="text-xs font-bold tracking-[0.2em] text-amber-400 uppercase">Antes de empezar</p>
-            <p className="text-sm text-amber-100/80">Hacé la activación/calentamiento antes de esta sesión.</p>
+            <p className="text-xs font-bold tracking-[0.2em] text-amber-300 uppercase">
+              Antes de empezar
+            </p>
+            <p className="text-sm text-amber-100/80">
+              Hacé la activación/calentamiento antes de esta sesión.
+            </p>
           </div>
           <Link
             href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`}
-            className="rounded-lg bg-white px-4 py-2 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+            prefetch={false}
+            className="inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
           >
             Ir a Activación / Calentamiento
           </Link>

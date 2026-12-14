@@ -97,7 +97,7 @@ export function SesionEditor({
           <p className="text-sm font-semibold text-zinc-400">
             Esta sesión todavía no tiene ejercicios
           </p>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-zinc-400">
             Creá el primer ejercicio para empezar a planificar.
           </p>
         </div>
@@ -115,7 +115,7 @@ export function SesionEditor({
                   </span>
                   <div>
                     <p className="font-bold">{row.exercise_nombre}</p>
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-xs text-zinc-400">
                       {row.exercise_categoria}
                     </p>
                   </div>
@@ -275,7 +275,7 @@ function DeleteButton({ row }: { row: Row }) {
     return (
       <button
         onClick={() => setConfirm(true)}
-        className="rounded-lg border border-red-900/70 px-3 py-1.5 text-xs text-red-300 transition hover:bg-red-950/40"
+        className="rounded-full border border-red-900/70 px-3 py-1.5 text-xs font-semibold text-red-300 transition hover:bg-red-950/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
       >
         Quitar
       </button>
@@ -284,19 +284,19 @@ function DeleteButton({ row }: { row: Row }) {
 
   return (
     <span className="flex items-center gap-2">
-      <span className="text-xs text-zinc-500">¿Seguro?</span>
+      <span className="text-xs text-zinc-400">¿Seguro?</span>
       <button
         onClick={async () => {
           await supabase.from("workout_exercises").delete().eq("id", row.id);
           router.refresh();
         }}
-        className="rounded-lg bg-red-950 px-3 py-1.5 text-xs font-semibold text-red-200 transition hover:bg-red-900"
+        className="rounded-full bg-red-950 px-3 py-1.5 text-xs font-semibold text-red-200 transition hover:bg-red-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
       >
         Sí, quitar
       </button>
       <button
         onClick={() => setConfirm(false)}
-        className="rounded-lg border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400 transition hover:border-zinc-600"
+        className="rounded-full border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400 transition hover:border-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
       >
         No
       </button>
@@ -307,7 +307,7 @@ function DeleteButton({ row }: { row: Row }) {
 function MiniField({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-xs font-medium text-zinc-500">{label}</span>
+      <span className="text-xs font-medium text-zinc-400">{label}</span>
       {children}
     </label>
   );
@@ -330,7 +330,7 @@ function IconButton({
       onClick={onClick}
       disabled={disabled}
       title={title}
-      className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 text-xs text-zinc-400 transition hover:border-zinc-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+      className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 text-xs text-zinc-400 transition hover:border-zinc-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] disabled:cursor-not-allowed disabled:opacity-30"
     >
       {children}
     </button>

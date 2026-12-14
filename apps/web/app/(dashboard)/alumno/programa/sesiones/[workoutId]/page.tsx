@@ -53,7 +53,7 @@ export default async function EditarSesionPage({
 
   const workout = workoutRes.data;
   if (!workout) {
-    return <p className="text-zinc-500">Sesión no encontrada.</p>;
+    return <p className="text-zinc-400">Sesión no encontrada.</p>;
   }
 
   const { data: week } = await supabase
@@ -80,7 +80,8 @@ export default async function EditarSesionPage({
         <div>
           <Link
             href="/alumno/programa"
-            className="rounded-lg border border-zinc-800 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white"
+            prefetch={false}
+            className="inline-flex rounded-full border border-zinc-700 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
           >
             Volver a mi programa
           </Link>
@@ -105,18 +106,22 @@ export default async function EditarSesionPage({
   });
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6 sm:gap-8">
       <section>
-        <div className="flex items-center gap-2 text-sm text-zinc-500">
-          <Link href="/alumno/programa" className="hover:text-zinc-300">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
+          <Link
+            href="/alumno/programa"
+            prefetch={false}
+            className="rounded hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
+          >
             Mi programa
           </Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <span>Semana {week?.numero ?? "?"}</span>
-          <span>/</span>
-          <span className="text-zinc-300">{workout.nombre}</span>
+          <span aria-hidden="true">/</span>
+          <span className="text-zinc-200">{workout.nombre}</span>
         </div>
-        <h1 className="mt-2 text-3xl font-black tracking-tight">
+        <h1 className="mt-2 text-3xl font-black tracking-tight text-balance sm:text-4xl">
           {labelSesion(workout.dia, workout.nombre)}
         </h1>
         <p className="mt-1 text-sm text-zinc-400">

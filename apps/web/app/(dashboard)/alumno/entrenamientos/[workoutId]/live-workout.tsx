@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button, Field } from "@/components/ui";
+import { panelPrimaryButtonClass } from "@/components/dashboard/panel-ui";
 import { NuevoEjercicioForm } from "@/components/nuevo-ejercicio-form";
 import { YouTubeThumb } from "@/components/youtube-thumb";
 import {
@@ -807,7 +808,7 @@ export function LiveWorkout({
             Esta sesión todavía no tiene ejercicios
           </p>
           {canEdit ? (
-            <p className="mt-1 text-sm text-zinc-600">
+            <p className="mt-1 text-sm text-zinc-400">
               Podés crear un ejercicio nuevo con “+ Crear ejercicio que no
               existe”.
             </p>
@@ -897,9 +898,14 @@ export function LiveWorkout({
               </p>
             )}
           </div>
-          <Button type="button" onClick={handleFinish} disabled={saving || !anyDone}>
+          <button
+            type="button"
+            onClick={handleFinish}
+            disabled={saving || !anyDone}
+            className={panelPrimaryButtonClass}
+          >
             {saving ? "Guardando…" : "Finalizar y guardar ✓"}
-          </Button>
+          </button>
         </div>
       </div>
 
@@ -948,7 +954,7 @@ function RestTimerBar({
           Descanso
         </span>
         {idle ? (
-          <span className="text-xs text-zinc-600">
+          <span className="text-xs text-zinc-400">
             marcá una serie y arranca solo
           </span>
         ) : (
@@ -997,7 +1003,7 @@ function RestTimerBar({
         )}
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="text-[11px] text-zinc-600">Rápido:</span>
+        <span className="text-[11px] text-zinc-400">Rápido:</span>
         {REST_PRESETS_MIN.map((m) => (
           <button
             key={m}
@@ -1286,7 +1292,7 @@ function ExerciseCard({
                   />
                   <button
                     onClick={() => onRemoveRow(idx)}
-                    className="text-xs text-zinc-600 transition hover:text-red-400"
+                    className="rounded text-xs text-zinc-400 transition hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
                     title="Eliminar serie"
                   >
                     ✕
