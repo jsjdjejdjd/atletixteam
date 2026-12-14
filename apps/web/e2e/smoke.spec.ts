@@ -70,3 +70,37 @@ test("login no se indexa", async ({ page }) => {
     /noindex/i,
   );
 });
+
+test("login tiene un solo h1 y permite mostrar la contraseña", async ({
+  page,
+}) => {
+  // networkidle: espera a que React hidrate antes de clickear el toggle.
+  await page.goto("/login", { waitUntil: "networkidle" });
+  await expect(page.locator("h1")).toHaveCount(1);
+  const password = page.locator("#password");
+  await expect(password).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Mostrar contraseña" }).click();
+  await expect(password).toHaveAttribute("type", "text");
+  await expect(
+    page.getByRole("button", { name: "Ocultar contraseña" }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("register y recuperar tienen un solo h1", async ({ page }) => {
+  for (const path of ["/register", "/recuperar"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await expect(page.locator("h1"), `h1 en ${path}`).toHaveCount(1);
+  }
+});
+
+test("reset-password sin sesión avisa que el link no es válido", async ({
+  page,
+}) => {
+  await page.goto("/reset-password", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("heading", { level: 1, name: "El link no es válido" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Pedir un link nuevo" }),
+  ).toHaveAttribute("href", "/recuperar");
+});

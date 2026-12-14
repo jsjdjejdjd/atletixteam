@@ -4,6 +4,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import {
+  AuthAlert,
+  AuthField,
+  AuthHeading,
+  AuthSubmitButton,
+  authInputClass,
+  authLinkClass,
+  authMutedLinkClass,
+} from "@/components/auth/auth-ui";
+import { PasswordInput } from "@/components/auth/password-input";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -49,7 +59,7 @@ export default function RegisterPage() {
 
     if (!data.session) {
       setMessage(
-        "Cuenta creada. Revisá tu email para confirmarla y después iniciá sesión."
+        "Cuenta creada. Revisá tu email para confirmarla y después iniciá sesión.",
       );
       setLoading(false);
       return;
@@ -65,45 +75,41 @@ export default function RegisterPage() {
     router.refresh();
   }
 
-
-
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="nombre" className="text-sm font-medium text-zinc-300">
-            Nombre
-          </label>
+      <AuthHeading
+        title="Creá tu cuenta"
+        subtitle="Entrená con un plan a tu medida, desde donde estés."
+      />
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AuthField id="nombre" label="Nombre">
           <input
             id="nombre"
             type="text"
             required
+            autoComplete="given-name"
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
-            className="rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-zinc-500"
+            className={authInputClass}
             placeholder="Juan"
           />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="apellido" className="text-sm font-medium text-zinc-300">
-            Apellido
-          </label>
+        </AuthField>
+        <AuthField id="apellido" label="Apellido">
           <input
             id="apellido"
             type="text"
             required
+            autoComplete="family-name"
             value={apellido}
             onChange={(e) => setApellido(e.target.value)}
-            className="rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-zinc-500"
+            className={authInputClass}
             placeholder="Pérez"
           />
-        </div>
+        </AuthField>
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="email" className="text-sm font-medium text-zinc-300">
-          Email
-        </label>
+      <AuthField id="email" label="Email">
         <input
           id="email"
           type="email"
@@ -111,66 +117,61 @@ export default function RegisterPage() {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-zinc-500"
+          className={authInputClass}
           placeholder="tu@email.com"
         />
-      </div>
+      </AuthField>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="password" className="text-sm font-medium text-zinc-300">
-          Contraseña
-        </label>
-        <input
+      <AuthField id="password" label="Contraseña" hint="Mínimo 6 caracteres.">
+        <PasswordInput
           id="password"
-          type="password"
           required
           minLength={6}
           autoComplete="new-password"
+          aria-describedby="password-hint"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-zinc-500"
-          placeholder="Mínimo 6 caracteres"
+          placeholder="••••••••"
         />
-      </div>
+      </AuthField>
 
-      {error && (
-        <p className="rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">
-          {error}
-        </p>
-      )}
+      {error && <AuthAlert>{error}</AuthAlert>}
 
-      {message && (
-        <p className="rounded-lg border border-emerald-900/60 bg-emerald-950/40 px-4 py-3 text-sm text-emerald-300">
-          {message}
-        </p>
-      )}
+      {message && <AuthAlert tone="success">{message}</AuthAlert>}
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="mt-1 rounded-lg bg-white py-3 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {loading ? "Creando cuenta…" : "Crear cuenta"}
-      </button>
+      <AuthSubmitButton
+        loading={loading}
+        label="Crear mi cuenta"
+        loadingLabel="Creando cuenta…"
+      />
 
       <p className="text-center text-sm text-zinc-400">
         ¿Ya tenés cuenta?{" "}
-        <Link href={loginHref} className="font-semibold text-white transition hover:text-zinc-300">
+        <Link href={loginHref} prefetch={false} className={authLinkClass}>
           Ingresar
         </Link>
       </p>
 
-      <p className="mt-2 text-center text-[11px] leading-relaxed text-zinc-400">
+      <p className="text-center text-xs leading-relaxed text-zinc-400">
         Al crear tu cuenta aceptás los{" "}
-        <Link href="/terminos" className="underline hover:text-zinc-400">
+        <Link
+          href="/terminos"
+          className={`underline underline-offset-2 ${authMutedLinkClass}`}
+        >
           términos de uso
         </Link>{" "}
         y la{" "}
-        <Link href="/privacidad" className="underline hover:text-zinc-400">
+        <Link
+          href="/privacidad"
+          className={`underline underline-offset-2 ${authMutedLinkClass}`}
+        >
           política de privacidad
         </Link>
         . Entrenar implica riesgos: consultá el{" "}
-        <Link href="/aviso-de-salud" className="underline hover:text-zinc-400">
+        <Link
+          href="/aviso-de-salud"
+          className={`underline underline-offset-2 ${authMutedLinkClass}`}
+        >
           aviso de salud
         </Link>
         .

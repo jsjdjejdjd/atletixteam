@@ -4,7 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { Button, Field, TextInput } from "@/components/ui";
+import {
+  AuthAlert,
+  AuthField,
+  AuthHeading,
+  AuthSubmitButton,
+  authPrimaryButtonClass,
+} from "@/components/auth/auth-ui";
+import { PasswordInput } from "@/components/auth/password-input";
 
 export default function ResetPasswordPage() {
   const supabase = createClient();
@@ -56,7 +63,9 @@ export default function ResetPasswordPage() {
     const { error } = await supabase.auth.updateUser({ password });
 
     if (error) {
-      setError("No se pudo cambiar la contraseña. Volvé a pedir el link e intentá de nuevo.");
+      setError(
+        "No se pudo cambiar la contraseña. Volvé a pedir el link e intentá de nuevo.",
+      );
       setLoading(false);
       return;
     }
@@ -71,7 +80,7 @@ export default function ResetPasswordPage() {
 
   if (!listo) {
     return (
-      <p className="py-8 text-center text-sm text-zinc-400">
+      <p role="status" className="py-8 text-center text-sm text-zinc-400">
         Verificando el link…
       </p>
     );
@@ -80,14 +89,16 @@ export default function ResetPasswordPage() {
   if (!tieneLink) {
     return (
       <div className="flex flex-col gap-4 text-center">
-        <h2 className="text-lg font-bold">El link no es válido</h2>
-        <p className="text-sm text-zinc-400">
+        <h1 className="text-2xl font-black tracking-tight text-balance">
+          El link no es válido
+        </h1>
+        <p className="text-sm leading-relaxed text-zinc-400">
           Este link ya se usó o venció. Pedí uno nuevo y abrilo desde el mismo
           correo.
         </p>
         <Link
           href="/recuperar"
-          className="mx-auto mt-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
+          className={`mx-auto mt-2 ${authPrimaryButtonClass} w-auto`}
         >
           Pedir un link nuevo
         </Link>
@@ -97,54 +108,51 @@ export default function ResetPasswordPage() {
 
   if (ok) {
     return (
-      <p className="rounded-lg border border-emerald-900/60 bg-emerald-950/40 px-4 py-3 text-center text-sm text-emerald-300">
+      <AuthAlert tone="success">
         Contraseña actualizada. Te llevamos al ingreso…
-      </p>
+      </AuthAlert>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <div className="text-center">
-        <h2 className="text-lg font-bold">Crear contraseña nueva</h2>
-        <p className="mt-1 text-sm text-zinc-400">
-          Elegí una contraseña de al menos 6 caracteres.
-        </p>
-      </div>
+      <AuthHeading
+        title="Creá una contraseña nueva"
+        subtitle="Elegí una contraseña de al menos 6 caracteres."
+      />
 
-      <Field label="Contraseña nueva">
-        <TextInput
+      <AuthField id="password" label="Contraseña nueva" hint="Mínimo 6 caracteres.">
+        <PasswordInput
           id="password"
-          type="password"
           required
+          minLength={6}
           autoComplete="new-password"
+          aria-describedby="password-hint"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
         />
-      </Field>
+      </AuthField>
 
-      <Field label="Repetí la contraseña">
-        <TextInput
+      <AuthField id="confirm" label="Repetí la contraseña">
+        <PasswordInput
           id="confirm"
-          type="password"
           required
+          minLength={6}
           autoComplete="new-password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
           placeholder="••••••••"
         />
-      </Field>
+      </AuthField>
 
-      {error ? (
-        <p className="rounded-lg border border-red-900/60 bg-red-950/40 px-4 py-3 text-sm text-red-300">
-          {error}
-        </p>
-      ) : null}
+      {error ? <AuthAlert>{error}</AuthAlert> : null}
 
-      <Button type="submit" disabled={loading} className="py-3">
-        {loading ? "Guardando…" : "Guardar contraseña"}
-      </Button>
+      <AuthSubmitButton
+        loading={loading}
+        label="Guardar contraseña"
+        loadingLabel="Guardando…"
+      />
     </form>
   );
 }
