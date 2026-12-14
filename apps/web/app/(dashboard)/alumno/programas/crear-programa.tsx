@@ -365,7 +365,7 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                 <button
                   type="button"
                   onClick={() => removeDay(idx)}
-                  className="text-xs text-zinc-500 transition hover:text-red-400"
+                  className="text-xs text-zinc-400 transition hover:text-red-400"
                 >
                   Eliminar día
                 </button>
@@ -394,13 +394,13 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                       <button
                         type="button"
                         onClick={() => removeExerciseFromDay(idx, ex.exercise_id)}
-                        className="text-xs text-zinc-500 transition hover:text-red-400"
+                        className="text-xs text-zinc-400 transition hover:text-red-400"
                       >
                         Quitar
                       </button>
                     </div>
                     <div className="mt-2 grid grid-cols-3 gap-2">
-                      <label className="flex flex-col gap-1 text-xs text-zinc-500">
+                      <label className="flex flex-col gap-1 text-xs text-zinc-400">
                         Series
                         <input
                           type="number"
@@ -410,7 +410,7 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                           className="rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 outline-none focus:border-zinc-500"
                         />
                       </label>
-                      <label className="flex flex-col gap-1 text-xs text-zinc-500">
+                      <label className="flex flex-col gap-1 text-xs text-zinc-400">
                         Reps
                         <input
                           value={ex.repeticiones}
@@ -419,7 +419,7 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                           className="rounded-md border border-zinc-800 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100 outline-none focus:border-zinc-500"
                         />
                       </label>
-                      <label className="flex flex-col gap-1 text-xs text-zinc-500">
+                      <label className="flex flex-col gap-1 text-xs text-zinc-400">
                         Descanso (seg)
                         <input
                           type="number"
@@ -472,13 +472,13 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                   </Button>
                 </div>
                 {!hasPickerFilter ? (
-                  <p className="mt-3 rounded-lg border border-dashed border-zinc-800 px-3 py-4 text-sm text-zinc-500">
+                  <p className="mt-3 rounded-lg border border-dashed border-zinc-800 px-3 py-4 text-sm text-zinc-400">
                     Elegí una categoría (Power Free, Calistenia en casa,
                     Hipertrofia, Empuje, Tirón…) o escribí un nombre para ver
                     ejercicios.
                   </p>
                 ) : (
-                  <p className="mt-2 text-xs text-zinc-500">{filtered.length} ejercicio{filtered.length === 1 ? "" : "s"}</p>
+                  <p className="mt-2 text-xs text-zinc-400">{filtered.length} ejercicio{filtered.length === 1 ? "" : "s"}</p>
                 )}
                 <ul className="mt-2 flex max-h-72 flex-col gap-1 overflow-y-auto">
                   {!hasPickerFilter ? null : filtered.length === 0 ? (
@@ -499,7 +499,7 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
                             className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition hover:bg-zinc-900 disabled:opacity-40"
                           >
                             <span className="text-sm font-medium">{ex.nombre}</span>
-                            <span className="text-xs text-zinc-500">
+                            <span className="text-xs text-zinc-400">
                               {ex.categoria ?? ""}
                               {ex.categoria && ex.dificultad ? " · " : ""}
                               {ex.dificultad ?? ""}
@@ -554,7 +554,7 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
       ) : null}
 
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-zinc-400">
           {totalExercises} ejercicio{totalExercises === 1 ? "" : "s"} en {days.length} día
           {days.length === 1 ? "" : "s"}
         </p>

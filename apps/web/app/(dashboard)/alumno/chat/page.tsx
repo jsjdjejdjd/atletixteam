@@ -1,6 +1,7 @@
 import { requireProfile } from "@/lib/auth";
 import { SectionCard } from "@/components/ui";
 import { ChatRoom } from "@/components/chat/chat-room";
+import { PanelPageHeader } from "@/components/dashboard/panel-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -16,15 +17,12 @@ export default async function ChatAlumnoPage() {
   const titulo = "Tu entrenador";
 
   return (
-    <div className="flex flex-col gap-8">
-      <section>
-        <p className="text-sm font-medium text-zinc-500">Mi cuenta</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight">Chat</h1>
-        <p className="mt-1 text-sm text-zinc-400">
-          Hablemos directo con tu entrenador. Los mensajes llegan al instante y
-          quedan guardados.
-        </p>
-      </section>
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PanelPageHeader
+        kicker="Mi cuenta"
+        title="Chat"
+        description="Hablemos directo con tu entrenador. Los mensajes llegan al instante y quedan guardados."
+      />
 
       <SectionCard title={titulo}>
         <div className="p-6">

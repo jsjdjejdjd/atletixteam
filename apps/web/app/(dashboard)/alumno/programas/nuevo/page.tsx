@@ -1,5 +1,9 @@
-import { LinkButton } from "@/components/ui";
+import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
+import {
+  PanelPageHeader,
+  panelSecondaryButtonClass,
+} from "@/components/dashboard/panel-ui";
 import { CrearProgramaForm } from "../crear-programa";
 
 export const dynamic = "force-dynamic";
@@ -14,20 +18,20 @@ export default async function NuevoProgramaAlumnoPage() {
     .order("nombre", { ascending: true });
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-zinc-500">Programas</p>
-          <h1 className="mt-1 text-3xl font-black tracking-tight">
-            Crear mi programa
-          </h1>
-          <p className="mt-1 text-sm text-zinc-400">
-            Armá tus días con los ejercicios de la biblioteca y empezá a entrenar
-            cuando quieras.
-          </p>
-        </div>
-        <LinkButton href="/alumno/programas">Cancelar</LinkButton>
-      </div>
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PanelPageHeader
+        kicker="Programas"
+        title="Crear mi programa"
+        description="Armá tus días con los ejercicios de la biblioteca y empezá a entrenar cuando quieras."
+      >
+        <Link
+          href="/alumno/programas"
+          prefetch={false}
+          className={panelSecondaryButtonClass}
+        >
+          Cancelar
+        </Link>
+      </PanelPageHeader>
 
       <CrearProgramaForm
         exercises={

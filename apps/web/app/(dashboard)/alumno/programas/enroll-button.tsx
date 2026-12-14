@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { Button } from "@/components/ui";
+import { panelPrimaryButtonClass } from "@/components/dashboard/panel-ui";
 
 export function EnrollButton({
   programId,
@@ -100,19 +100,22 @@ export function EnrollButton({
 
   return (
     <div>
-      <Button
+      <button
         type="button"
         onClick={handleEnroll}
         disabled={loading || isCurrent}
+        className={panelPrimaryButtonClass}
       >
         {loading
           ? "Anotándote…"
           : isCurrent
             ? "Ya estás en este programa"
             : "Empezar este programa"}
-      </Button>
+      </button>
       {error ? (
-        <p className="mt-2 text-xs text-red-300">{error}</p>
+        <p role="alert" className="mt-2 text-xs text-red-300">
+          {error}
+        </p>
       ) : null}
     </div>
   );

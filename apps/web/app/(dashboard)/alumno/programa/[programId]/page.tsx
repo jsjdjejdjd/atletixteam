@@ -83,7 +83,8 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
     <div className="flex flex-col gap-6">
       <Link
         href="/alumno/programa"
-        className="text-sm font-medium text-zinc-400 transition hover:text-white"
+        prefetch={false}
+        className="w-fit rounded text-sm font-medium text-zinc-400 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
       >
         ← Mis programas
       </Link>
@@ -120,8 +121,8 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
 
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">Semanas</h2>
-          <span className="text-xs text-zinc-500">{weeks.length} semanas</span>
+          <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-400 uppercase">Semanas</h2>
+          <span className="text-xs text-zinc-400">{weeks.length} semanas</span>
         </div>
 
         {weeks.length === 0 ? (
@@ -142,7 +143,7 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
                       : "border-zinc-800 bg-zinc-900/40"
                   }`}
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] [&::-webkit-details-marker]:hidden">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-white">Semana {week.numero}</span>
@@ -167,7 +168,7 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
                           <li key={s.id}>
                             <Link
                               href={`/alumno/entrenamientos/${s.id}`}
-                              className="group/day flex items-center justify-between gap-3 rounded-xl border border-emerald-900/60 bg-emerald-950/20 px-4 py-3 transition hover:border-emerald-600"
+                              className="group/day flex items-center justify-between gap-3 rounded-xl border border-emerald-900/60 bg-emerald-950/20 px-4 py-3 transition hover:border-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
                             >
                               <div className="min-w-0">
                                 <span className="font-semibold text-emerald-200">
@@ -187,7 +188,7 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
                             {editable ? (
                               <Link
                                 href={`/alumno/programa/sesiones/${s.id}`}
-                                className="mt-1.5 inline-flex w-fit rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white"
+                                className="mt-1.5 inline-flex w-fit rounded-full border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
                               >
                                 Editar sesión · armar rutina
                               </Link>

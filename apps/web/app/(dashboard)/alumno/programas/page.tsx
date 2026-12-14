@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
-import { EmptyState, LinkButton } from "@/components/ui";
+import { EmptyState } from "@/components/ui";
+import {
+  ActivationCard,
+  PanelEmptyState,
+  PanelPageHeader,
+  panelPrimaryButtonClass,
+} from "@/components/dashboard/panel-ui";
 import { categoriaLabel, LEVELS, FAMILIA_ASESORIAS } from "@/lib/levels";
 import { EnrollButton } from "./enroll-button";
 import { UnenrollButton } from "./unenroll-button";
@@ -266,44 +272,28 @@ export default async function ProgramasCatalogoPage() {
   };
 
   return (
-    <div className="flex flex-col gap-8">
-      <section className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-zinc-500">Catálogo de entrenamiento</p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight">Programas</h1>
-          <p className="mt-1 text-sm text-zinc-400">
-            Elegí los programas que quieras del catálogo (podés estar en varios a
-            la vez) o creá el tuyo propio con los ejercicios de la biblioteca.
-          </p>
-        </div>
-        <LinkButton href="/alumno/programas/nuevo" variant="primary">
-          + Crear mi programa
-        </LinkButton>
-      </section>
-
-      <section className="rounded-2xl border border-amber-800/60 bg-amber-950/20 p-6">
-        <p className="text-xs font-bold tracking-[0.25em] text-amber-400 uppercase">
-          Antes de entrenar
-        </p>
-        <h2 className="mt-2 text-2xl font-extrabold tracking-tight">
-          Activación / Calentamiento
-        </h2>
-        <p className="mt-2 max-w-xl text-sm text-amber-100/80">
-          Hacé esta rutina antes de empezar cualquier sesión. 1 serie por ejercicio, con video.
-        </p>
-        <a
-          href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`}
-          className="mt-4 inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PanelPageHeader
+        kicker="Catálogo de entrenamiento"
+        title="Programas"
+        description="Elegí los programas que quieras del catálogo (podés estar en varios a la vez) o creá el tuyo propio con los ejercicios de la biblioteca."
+      >
+        <Link
+          href="/alumno/programas/nuevo"
+          prefetch={false}
+          className={panelPrimaryButtonClass}
         >
-          Ver activación →
-        </a>
-      </section>
+          + Crear mi programa
+        </Link>
+      </PanelPageHeader>
+
+      <ActivationCard href={`/alumno/entrenamientos/${ACTIVACION_WORKOUT_ID}`} />
 
       {nuevos.length > 0 ? (
         <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">Nuevos programas</h2>
-            <span className="text-xs text-zinc-500">{nuevos.length} programas</span>
+            <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-400 uppercase">Nuevos programas</h2>
+            <span className="text-xs text-zinc-400">{nuevos.length} programas</span>
           </div>
           <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2 snap-x snap-mandatory">
             {nuevos.map((p) => {
@@ -352,7 +342,7 @@ export default async function ProgramasCatalogoPage() {
 
       {misProgramas.length > 0 ? (
         <section className="flex flex-col gap-3">
-          <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">
+          <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-400 uppercase">
             Mis programas
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -401,16 +391,16 @@ export default async function ProgramasCatalogoPage() {
           </div>
         </section>
       ) : (
-        <section className="flex items-center justify-between gap-4 rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/20 p-6">
-          <div>
-            <h2 className="text-lg font-bold">Armalo a tu gusto</h2>
-            <p className="mt-1 text-sm text-zinc-400">
-              Elegí los días y los ejercicios de la biblioteca que más te sirvan.
-            </p>
-          </div>
-          <LinkButton href="/alumno/programas/nuevo" variant="primary">
-            + Crear mi programa
-          </LinkButton>
+        <section className="flex flex-col gap-3">
+          <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-400 uppercase">
+            Mis programas
+          </h2>
+          <PanelEmptyState
+            title="Armalo a tu gusto"
+            description="Elegí los días y los ejercicios de la biblioteca que más te sirvan."
+            actionHref="/alumno/programas/nuevo"
+            actionLabel="+ Crear mi programa"
+          />
         </section>
       )}
 
@@ -493,7 +483,7 @@ export default async function ProgramasCatalogoPage() {
 
       {familiasAsesorias.length > 0 ? (
         <section className="flex flex-col gap-4">
-          <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">
+          <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-400 uppercase">
             Asesorías online
           </h2>
           {familiasAsesorias.map((fam) => renderFamilia(fam))}

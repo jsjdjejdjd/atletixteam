@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { requireProfile } from "@/lib/auth";
-import { EmptyState } from "@/components/ui";
+import {
+  PanelEmptyState,
+  PanelPageHeader,
+  panelPrimaryButtonClass,
+} from "@/components/dashboard/panel-ui";
 import { estadoPedido, formatearPrecio } from "@/lib/tienda";
 
 export const dynamic = "force-dynamic";
@@ -34,26 +38,21 @@ export default async function MisComprasPage() {
   const pedidos = (data ?? []) as PedidoRow[];
 
   return (
-    <div className="flex flex-col gap-8">
-      <section>
-        <p className="text-sm font-medium text-zinc-500">Tienda</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight">Mis compras</h1>
-        <p className="mt-1 text-sm text-zinc-400">
-          Historial de pedidos de suplementos y su estado de pago.
-        </p>
-      </section>
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PanelPageHeader
+        kicker="Tienda"
+        title="Mis compras"
+        description="Historial de pedidos de suplementos y su estado de pago."
+      />
 
       {pedidos.length === 0 ? (
         <div className="flex flex-col gap-4">
-          <EmptyState
+          <PanelEmptyState
             title="Todavía no hiciste pedidos"
             description="Cuando compres suplementos van a aparecer acá."
           />
           <div>
-            <Link
-              href="/suplementos"
-              className="inline-flex rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
-            >
+            <Link href="/suplementos" className={panelPrimaryButtonClass}>
               Ver suplementos
             </Link>
           </div>
@@ -66,12 +65,12 @@ export default async function MisComprasPage() {
               <Link
                 key={pedido.id}
                 href={`/suplementos/pedido/${pedido.id}`}
-                className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5 transition hover:border-zinc-600"
+                className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5 transition hover:border-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-base font-bold">Pedido #{pedido.numero}</p>
-                    <p className="mt-0.5 text-xs text-zinc-500">
+                    <p className="mt-0.5 text-xs text-zinc-400">
                       {new Date(pedido.created_at).toLocaleDateString("es-AR", {
                         day: "2-digit",
                         month: "short",

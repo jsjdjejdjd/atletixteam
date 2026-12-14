@@ -1,6 +1,7 @@
 import { requireProfile } from "@/lib/auth";
 import { buildAnalytics, type WorkLogRaw, type ExerciseMeta } from "@/lib/analytics";
 import { LoadAnalysis } from "@/components/load-analysis";
+import { PanelPageHeader } from "@/components/dashboard/panel-ui";
 
 export const dynamic = "force-dynamic";
 
@@ -69,16 +70,12 @@ export default async function CargaAlumnoPage() {
   const { filters, rowsByFilter } = buildAnalytics(logs, metas);
 
   return (
-    <div className="flex flex-col gap-8">
-      <section>
-        <p className="text-sm font-medium text-zinc-500">Tu evolución</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight">
-          Análisis de carga
-        </h1>
-        <p className="mt-1 text-sm text-zinc-400">
-          Volumen, intensidad y carga semanal según tus sesiones registradas.
-        </p>
-      </section>
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PanelPageHeader
+        kicker="Tu evolución"
+        title="Análisis de carga"
+        description="Volumen, intensidad y carga semanal según tus sesiones registradas."
+      />
 
       <LoadAnalysis filters={filters} rowsByFilter={rowsByFilter} />
     </div>

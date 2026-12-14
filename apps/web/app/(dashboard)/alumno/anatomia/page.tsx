@@ -1,4 +1,5 @@
 import { requireProfile } from "@/lib/auth";
+import { PanelPageHeader } from "@/components/dashboard/panel-ui";
 import { AnatomiaViewer, type ExerciseItem } from "./anatomia-viewer";
 
 export const dynamic = "force-dynamic";
@@ -16,14 +17,12 @@ export default async function AnatomiaPage() {
   const exercises = (data ?? []) as ExerciseItem[];
 
   return (
-    <div className="flex flex-col gap-6">
-      <section>
-        <p className="text-sm font-medium text-zinc-500">Exploración</p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight">Anatomía 3D</h1>
-        <p className="mt-1 max-w-2xl text-sm text-zinc-400">
-          Inspeccioná el cuerpo en 3D, seleccioná un grupo muscular y descubrí ejercicios de ATLETIX relacionados.
-        </p>
-      </section>
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <PanelPageHeader
+        kicker="Exploración"
+        title="Anatomía 3D"
+        description="Inspeccioná el cuerpo en 3D, seleccioná un grupo muscular y descubrí ejercicios de ATLETIX relacionados."
+      />
       <AnatomiaViewer exercises={exercises} />
     </div>
   );
