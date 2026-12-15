@@ -64,7 +64,7 @@ export default function Home() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(255,90,31,0.14),transparent_55%)]"
           />
-          <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-5 pt-16 pb-16 text-center sm:px-6 sm:pt-24 sm:pb-20">
+          <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 pt-16 pb-16 text-center sm:px-6 sm:pt-24 sm:pb-20">
             <p className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/60 px-4 py-2 text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
               Calistenia · Street workout · Power free · Musculación
             </p>
@@ -113,6 +113,27 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+
+            <div className="relative mt-12 aspect-[3/2] w-full overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900">
+              <Image
+                src="/quien-soy/gonza-hero.webp"
+                alt="Gonzalo Casalis, coach de ATLETIX, de espaldas mostrando espalda y brazos"
+                fill
+                sizes="(min-width: 1024px) 896px, 100vw"
+                className="object-cover object-center"
+                preload
+                fetchPriority="high"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent" />
+              <div className="absolute inset-x-4 bottom-4 text-left sm:inset-x-6 sm:bottom-5">
+                <p className="text-sm font-bold text-white sm:text-base">
+                  Gonzalo Casalis
+                </p>
+                <p className="mt-0.5 text-xs text-zinc-300">
+                  Coach de ATLETIX · Reconquista
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
