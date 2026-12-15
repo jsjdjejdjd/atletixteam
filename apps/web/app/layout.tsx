@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { siteConfig, absoluteUrl } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -84,6 +86,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100">
         {children}
+        {/* Analítica sin cookies y Core Web Vitals reales (se activan desde Vercel). */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
