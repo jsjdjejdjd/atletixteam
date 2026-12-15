@@ -136,7 +136,7 @@ export function QuienSoySection({ full = false }: { full?: boolean }) {
         rel="noopener noreferrer"
         className="mt-3 block w-full rounded-full bg-white px-4 py-2.5 text-center text-xs font-bold text-zinc-950 transition hover:bg-zinc-200"
       >
-        Escribime por WhatsApp
+        Contame tu objetivo
       </a>
     </div>
   );

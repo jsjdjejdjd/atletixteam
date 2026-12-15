@@ -52,7 +52,7 @@ export function CtaBand({
               rel="noopener noreferrer"
               className="w-full rounded-full border border-zinc-700 px-8 py-4 text-base font-semibold text-zinc-200 transition hover:border-zinc-500 hover:text-white sm:w-auto"
             >
-              Escribime por WhatsApp
+              Hablemos antes de arrancar
             </a>
           </div>
         </div>

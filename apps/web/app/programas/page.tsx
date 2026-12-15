@@ -48,7 +48,7 @@ export default function ProgramasPage() {
                 rel="noopener noreferrer"
                 className="shrink-0 rounded-full bg-white px-6 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
               >
-                Escribime por WhatsApp
+                Te oriento por WhatsApp
               </a>
             </div>
 

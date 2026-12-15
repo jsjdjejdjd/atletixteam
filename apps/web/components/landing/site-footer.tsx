@@ -31,9 +31,9 @@ export function SiteFooter() {
               <span className="font-extrabold tracking-widest">ATLETIX</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-              Calistenia, street workout, power free y musculación con un plan
-              claro. Programas online desde {siteConfig.city}, {siteConfig.region},
-              para entrenar donde estés.
+              ATLETIX nació en {siteConfig.city} para que dejes de improvisar:
+              calistenia, street workout, power free y musculación con un plan
+              claro y seguimiento real, online donde estés.
             </p>
             <a
               href={siteConfig.whatsappUrl}
@@ -41,7 +41,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               className="mt-5 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
             >
-              Escribime por WhatsApp
+              Contame tu objetivo →
             </a>
           </div>
 

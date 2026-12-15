@@ -86,7 +86,7 @@ export default function SobreMiPage() {
                     rel="noopener noreferrer"
                     className="mt-4 block w-full rounded-full bg-white px-5 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
                   >
-                    Escribime por WhatsApp
+                    Contame tu objetivo
                   </a>
                   <Link
                     href="/programas"

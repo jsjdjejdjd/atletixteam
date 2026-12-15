@@ -119,11 +119,11 @@ export default function Home() {
             <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-zinc-800 bg-zinc-900">
                 <Image
-                  src="/quien-soy/gonza-01.webp"
-                  alt="Gonzalo Casalis, coach de ATLETIX"
+                  src="/quien-soy/gonza-02.webp"
+                  alt="Gonzalo Casalis, coach de ATLETIX, haciendo una plancha en barras"
                   fill
                   sizes="(min-width: 1024px) 420px, 90vw"
-                  className="object-cover"
+                  className="object-cover object-[center_35%]"
                   preload
                   fetchPriority="high"
                 />

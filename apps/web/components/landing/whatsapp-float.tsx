@@ -4,7 +4,7 @@ export function WhatsAppFloat() {
       href="https://wa.me/5493482651550?text=Hola!%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Atletix."
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Escribime por WhatsApp"
+      aria-label="Abrir chat de WhatsApp con ATLETIX"
       className="fixed right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg transition hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
       style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 1rem)" }}
     >

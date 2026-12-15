@@ -124,7 +124,7 @@ export default function AuthLayout({
               rel="noopener noreferrer"
               className={`font-semibold text-zinc-300 hover:text-white ${linkFoco}`}
             >
-              ¿Dudas? Escribime por WhatsApp
+              ¿Dudas? Hablemos por WhatsApp
             </a>
           </p>
         </main>
