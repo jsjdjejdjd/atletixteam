@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { crearEjercicioEnBiblioteca } from "@/lib/ejercicios/crear";
 import { Button, Field, SectionCard, Select, TextInput } from "@/components/ui";
 import { DISCIPLINAS, LEVELS, categoriasDe } from "@/lib/levels";
 
@@ -229,28 +230,22 @@ function AddExerciseForm({
         return;
       }
       setLoading(true);
-      const { data, error: errEj } = await supabase
-        .from("exercises")
-        .insert({
-          nombre,
-          disciplina: nuevoDisciplina,
-          categoria: nuevoCategoria,
-          dificultad: nuevoDificultad,
-          tipo: nuevoDisciplina,
-          activo: true,
-        })
-        .select("id")
-        .single();
-      if (errEj) {
+      const creadoRes = await crearEjercicioEnBiblioteca(supabase, {
+        nombre,
+        disciplina: nuevoDisciplina,
+        categoria: nuevoCategoria,
+        dificultad: nuevoDificultad,
+      });
+      if (!creadoRes.ok) {
         setError(
-          errEj.code === "23505"
+          creadoRes.code === "23505"
             ? "Ya existe un ejercicio con ese nombre en la biblioteca. Buscalo arriba."
-            : errEj.message
+            : creadoRes.message
         );
         setLoading(false);
         return;
       }
-      exId = data?.id ?? null;
+      exId = creadoRes.id;
     } else if (!exerciseId) {
       setError("Elegí un ejercicio de la biblioteca o creá uno nuevo.");
       return;

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { esColumnaFaltante } from "@/lib/ejercicios/crear";
 import {
   Button,
   Field,
@@ -93,7 +94,7 @@ export default function NuevoEjercicioPage() {
     setError(null);
     setLoading(true);
 
-    const { error } = await supabase.from("exercises").insert({
+    const { error: errorCompleto } = await supabase.from("exercises").insert({
       nombre: form.nombre.trim(),
       nombre_en: form.nombre_en.trim() || null,
       aliases: form.aliases.trim() || null,
@@ -130,6 +131,24 @@ export default function NuevoEjercicioPage() {
       video_url: form.video_url.trim() || null,
       activo: true,
     });
+
+    let error = errorCompleto;
+
+    if (error && esColumnaFaltante(error)) {
+      // Base sin las columnas de clasificación (migración 0082 pendiente):
+      // guardamos los datos básicos para que el alta no falle.
+      const basico = await supabase.from("exercises").insert({
+        nombre: form.nombre.trim(),
+        categoria: form.categoria,
+        descripcion: form.descripcion.trim() || null,
+        instrucciones: form.instrucciones.trim() || null,
+        dificultad: form.dificultad,
+        equipamiento: form.equipamiento.trim() || null,
+        video_url: form.video_url.trim() || null,
+        activo: true,
+      });
+      error = basico.error;
+    }
 
     if (error) {
       setError(error.message);

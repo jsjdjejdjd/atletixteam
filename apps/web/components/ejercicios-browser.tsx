@@ -59,7 +59,15 @@ export default function EjerciciosBrowser({
   const router = useRouter();
   const supabase = createClient();
 
-  const [pestana, setPestana] = useState<Pestaña>("Musculación");
+  // Si la biblioteca todavía no tiene ejercicios clasificados por disciplina,
+  // arrancamos en "Todas" para que el entrenador los vea de entrada.
+  const hayClasificacion = useMemo(
+    () => exercises.some((e) => !!e.disciplina),
+    [exercises]
+  );
+  const [pestana, setPestana] = useState<Pestaña>(() =>
+    exercises.some((e) => !!e.disciplina) ? "Musculación" : "todas"
+  );
   const [q, setQ] = useState("");
   const [categoria, setCategoria] = useState(ALL);
   const [subcategoria, setSubcategoria] = useState(ALL);
@@ -273,6 +281,12 @@ export default function EjerciciosBrowser({
 
   return (
     <div className="flex flex-col gap-5">
+      {exercises.length > 0 && !hayClasificacion ? (
+        <p className="rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-xs leading-relaxed text-zinc-400">
+          Todavía no hay ejercicios clasificados por disciplina. Se muestran
+          todos en la pestaña «Todas».
+        </p>
+      ) : null}
       <div className="flex flex-wrap gap-2 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-2">
         {pestanas.map((p) => {
           const activa = pestana === p;

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { crearEjercicioEnBiblioteca } from "@/lib/ejercicios/crear";
 import { Button, Field } from "@/components/ui";
 import { panelPrimaryButtonClass } from "@/components/dashboard/panel-ui";
 import { NuevoEjercicioForm } from "@/components/nuevo-ejercicio-form";
@@ -372,22 +373,17 @@ export function LiveWorkout({
     dificultad: string
   ) {
     setError(null);
-    const { data: creado, error: insErr } = await supabase
-      .from("exercises")
-      .insert({
-        nombre: name.trim(),
-        disciplina,
-        categoria,
-        tipo: disciplina,
-        dificultad,
-        activo: true,
-      })
-      .select("id")
-      .single();
-    if (insErr || !creado) {
-      setError(insErr?.message ?? "No se pudo crear el ejercicio.");
+    const creadoRes = await crearEjercicioEnBiblioteca(supabase, {
+      nombre: name,
+      disciplina,
+      categoria,
+      dificultad,
+    });
+    if (!creadoRes.ok) {
+      setError(creadoRes.message);
       return;
     }
+    const creado = { id: creadoRes.id };
     const nextOrden = Math.max(0, ...items.map((i) => i.orden)) + 1;
     const { data: weRow, error: weErr } = await supabase
       .from("workout_exercises")

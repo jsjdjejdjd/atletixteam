@@ -12,29 +12,29 @@ export const dynamic = "force-dynamic";
 const CAMPOS_COMPLETOS =
   "id, nombre, nombre_en, aliases, categoria, subcategoria, dificultad, tipo, disciplina, tipo_ejercicio, tipo_resistencia, equipamiento, patron, musculos_primarios, musculos_secundarios, objetivo, unilateral, movement_type, skill, muscle_group, estado_clasificacion, duplicado_de, video_url";
 
+// Columnas que existen desde el inicio (antes de la clasificación de la
+// biblioteca). Si la base todavía no tiene las columnas nuevas, la biblioteca
+// igual muestra los ejercicios con estos datos básicos.
 const CAMPOS_BASE =
-  "id, nombre, categoria, dificultad, tipo, video_url";
+  "id, nombre, categoria, dificultad, equipamiento, video_url";
 
 export default async function EjerciciosPage() {
   const { supabase } = await requireProfile();
 
-  let data: Exercise[] | null = (
-    await supabase
+  const completo = await supabase
+    .from("exercises")
+    .select(CAMPOS_COMPLETOS)
+    .order("nombre", { ascending: true });
+
+  let list: Exercise[] = (completo.data as Exercise[] | null) ?? [];
+
+  if (completo.error) {
+    const base = await supabase
       .from("exercises")
-      .select(CAMPOS_COMPLETOS)
-      .order("nombre", { ascending: true })
-  ).data as Exercise[] | null;
-
-  if (!data) {
-    data = (
-      await supabase
-        .from("exercises")
-        .select(CAMPOS_BASE)
-        .order("nombre", { ascending: true })
-    ).data as Exercise[] | null;
+      .select(CAMPOS_BASE)
+      .order("nombre", { ascending: true });
+    list = (base.data as Exercise[] | null) ?? [];
   }
-
-  const list = data ?? [];
 
   return (
     <div className="flex flex-col gap-6 sm:gap-8">

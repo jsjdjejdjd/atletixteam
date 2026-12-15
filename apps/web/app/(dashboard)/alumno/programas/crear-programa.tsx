@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { crearEjercicioEnBiblioteca } from "@/lib/ejercicios/crear";
 import { Button, Field, LinkButton, Select, TextInput } from "@/components/ui";
 import { NuevoEjercicioForm } from "@/components/nuevo-ejercicio-form";
 import {
@@ -102,24 +103,18 @@ export function CrearProgramaForm({ exercises }: { exercises: LibraryExercise[] 
     dificultad: string
   ) {
     setError(null);
-    const { data: creado, error: insErr } = await supabase
-      .from("exercises")
-      .insert({
-        nombre: name.trim(),
-        disciplina,
-        categoria,
-        tipo: disciplina,
-        dificultad,
-        activo: true,
-      })
-      .select("id")
-      .single();
-    if (insErr || !creado) {
-      setError(insErr?.message ?? "No se pudo crear el ejercicio.");
+    const creadoRes = await crearEjercicioEnBiblioteca(supabase, {
+      nombre: name,
+      disciplina,
+      categoria,
+      dificultad,
+    });
+    if (!creadoRes.ok) {
+      setError(creadoRes.message);
       return;
     }
     addExerciseToDay(idx, {
-      id: creado.id,
+      id: creadoRes.id,
       nombre: name.trim(),
       categoria,
       dificultad,
