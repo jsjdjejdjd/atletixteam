@@ -30,16 +30,11 @@ export function SiteFooter() {
               <LogoMark />
               <span className="font-extrabold tracking-widest">ATLETIX</span>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-              ATLETIX nació en {siteConfig.city} para que dejes de improvisar:
-              calistenia, street workout, power free y musculación con un plan
-              claro y seguimiento real, online donde estés.
-            </p>
             <a
               href={siteConfig.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+              className="mt-4 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
             >
               Contame tu objetivo →
             </a>

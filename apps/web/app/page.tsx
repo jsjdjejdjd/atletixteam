@@ -64,86 +64,55 @@ export default function Home() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(255,90,31,0.14),transparent_55%)]"
           />
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-14 pb-16 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pt-24 lg:pb-24">
-            <div className="text-center lg:text-left">
-              <p className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/60 px-4 py-2 text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
-                Calistenia · Street workout · Power free · Musculación
-              </p>
-              <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-black tracking-tight text-balance sm:text-6xl sm:leading-tight">
-                DEJÁ DE ENTRENAR{" "}
-                <span className="text-gradient-brand">A CIEGAS</span>.
-              </h1>
-              <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-zinc-300 sm:mt-8 lg:mx-0">
-                Un plan claro, tus sesiones registradas y progreso que{" "}
-                <span className="font-bold text-white">se ve semana a semana</span>.
-              </p>
-              <p className="mx-auto mt-4 max-w-xl text-pretty text-zinc-400 lg:mx-0">
-                Programas para empezar de cero, volver después de un parate o
-                preparar tu próxima competencia. Todo cargado en la app: qué
-                entrenar, cuánto y cómo venís.
-              </p>
+          <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-5 pt-16 pb-16 text-center sm:px-6 sm:pt-24 sm:pb-20">
+            <p className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/60 px-4 py-2 text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
+              Calistenia · Street workout · Power free · Musculación
+            </p>
+            <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-black tracking-tight text-balance sm:text-6xl sm:leading-tight">
+              DEJÁ DE ENTRENAR{" "}
+              <span className="text-gradient-brand">A CIEGAS</span>.
+            </h1>
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-zinc-300 sm:mt-8">
+              Un plan claro, tus sesiones registradas y progreso que{" "}
+              <span className="font-bold text-white">se ve semana a semana</span>.
+            </p>
+            <p className="mx-auto mt-4 max-w-xl text-pretty text-zinc-400">
+              Programas para empezar de cero, volver después de un parate o
+              preparar tu próxima competencia. Todo cargado en la app: qué
+              entrenar, cuánto y cómo venís.
+            </p>
 
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start">
-                <Link
-                  href="/register"
-                  prefetch={false}
-                  className="w-full rounded-full bg-white px-8 py-4 text-base font-bold text-zinc-950 transition hover:bg-zinc-200 sm:w-auto"
-                >
-                  Crear mi cuenta
-                </Link>
-                <Link
-                  href="/programas"
-                  prefetch={false}
-                  className="w-full rounded-full border border-zinc-700 px-8 py-4 text-base font-semibold text-zinc-200 transition hover:border-zinc-500 hover:text-white sm:w-auto"
-                >
-                  Ver programas
-                </Link>
-              </div>
-
-              <p className="mt-5 text-sm text-zinc-400">
-                Reconquista, Santa Fe · Programas online
-              </p>
-
-              <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-zinc-300 lg:justify-start">
-                {["Plan según tu nivel", "Series, cargas y RIR", "Seguimiento por WhatsApp"].map((item) => (
-                  <li key={item} className="flex items-center gap-1.5">
-                    <span aria-hidden="true" className="text-emerald-400">
-                      ✓
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+              <Link
+                href="/register"
+                prefetch={false}
+                className="w-full rounded-full bg-white px-8 py-4 text-base font-bold text-zinc-950 transition hover:bg-zinc-200 sm:w-auto"
+              >
+                Crear mi cuenta
+              </Link>
+              <Link
+                href="/programas"
+                prefetch={false}
+                className="w-full rounded-full border border-zinc-700 px-8 py-4 text-base font-semibold text-zinc-200 transition hover:border-zinc-500 hover:text-white sm:w-auto"
+              >
+                Ver programas
+              </Link>
             </div>
 
-            <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-zinc-800 bg-zinc-900">
-                <Image
-                  src="/quien-soy/gonza-02.webp"
-                  alt="Gonzalo Casalis, coach de ATLETIX, haciendo una plancha en barras"
-                  fill
-                  sizes="(min-width: 1024px) 420px, 90vw"
-                  className="object-cover object-[center_35%]"
-                  preload
-                  fetchPriority="high"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/10 to-transparent" />
-                <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-zinc-950/85 p-4">
-                  <p className="text-sm font-bold text-white">
-                    Gonzalo Casalis
-                  </p>
-                  <p className="mt-0.5 text-xs text-zinc-300">
-                    Coach de ATLETIX · Reconquista
-                  </p>
-                </div>
-              </div>
-              <div className="absolute -top-3 -right-3 hidden rounded-2xl border border-zinc-700 bg-zinc-900/90 px-4 py-3 text-center shadow-lg backdrop-blur sm:block">
-                <p className="text-lg font-black text-white">Online</p>
-                <p className="text-[10px] font-bold tracking-[0.15em] text-zinc-400 uppercase">
-                  Coaching
-                </p>
-              </div>
-            </div>
+            <p className="mt-5 text-sm text-zinc-400">
+              Reconquista, Santa Fe · Programas online
+            </p>
+
+            <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-zinc-300">
+              {["Plan según tu nivel", "Series, cargas y RIR", "Seguimiento por WhatsApp"].map((item) => (
+                <li key={item} className="flex items-center gap-1.5">
+                  <span aria-hidden="true" className="text-emerald-400">
+                    ✓
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
