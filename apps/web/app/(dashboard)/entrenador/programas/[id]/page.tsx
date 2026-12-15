@@ -25,7 +25,7 @@ export default async function ProgramaPage({
     supabase.from("programs").select(selectFields).eq("id", id).maybeSingle(),
     supabase
       .from("weeks")
-      .select("id, numero, bloque, objetivo, es_descarga, notas")
+      .select("id, numero, bloque, objetivo, es_descarga, notas, workouts(id)")
       .eq("program_id", id)
       .order("numero", { ascending: true }),
   ]);
@@ -56,21 +56,22 @@ export default async function ProgramaPage({
   const esComboAllowed = esProgramaCombo(program.categoria, program.nombre);
   const weeks = weeksRes.data;
 
-  const list = (weeks ?? []) as {
+  const list = ((weeks ?? []) as unknown as {
     id: string;
     numero: number;
     bloque: number | null;
     objetivo: string | null;
     es_descarga: boolean;
     notas: string | null;
-  }[];
+    workouts: { id: string }[] | null;
+  }[]);
 
-  // Agrupar por bloque
-  const bloques = new Map<number, typeof list>();
+  // Agrupar por mes (4 semanas por mes): Mes 1 = semanas 1–4, Mes 2 = 5–8, etc.
+  const meses = new Map<number, typeof list>();
   for (const w of list) {
-    const b = w.bloque ?? 1;
-    if (!bloques.has(b)) bloques.set(b, []);
-    bloques.get(b)!.push(w);
+    const mes = Math.max(1, Math.ceil(w.numero / 4));
+    if (!meses.has(mes)) meses.set(mes, []);
+    meses.get(mes)!.push(w);
   }
 
   return (
@@ -206,13 +207,20 @@ export default async function ProgramaPage({
         />
       ) : (
         <div className="flex flex-col gap-6">
-          {[...bloques.entries()].map(([bloque, semanas]) => (
-            <section key={bloque}>
-              <h2 className="mb-3 text-sm font-bold tracking-[0.2em] text-zinc-500 uppercase">
-                Bloque {bloque}
-              </h2>
+          {[...meses.entries()].map(([mes, semanas]) => (
+            <section key={mes}>
+              <div className="mb-3 flex items-baseline justify-between gap-3">
+                <h2 className="text-sm font-bold tracking-[0.2em] text-zinc-400 uppercase">
+                  Mes {mes}
+                </h2>
+                <span className="text-xs text-zinc-400">
+                  Semanas {semanas[0].numero}–{semanas[semanas.length - 1].numero}
+                </span>
+              </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {semanas.map((w) => (
+                {semanas.map((w) => {
+                  const dias = (w.workouts ?? []).length;
+                  return (
                   <div
                     key={w.id}
                     className={`flex flex-col rounded-2xl border p-5 transition hover:border-zinc-600 ${
@@ -225,18 +233,20 @@ export default async function ProgramaPage({
                       href={`/entrenador/programas/${id}/semanas/${w.id}`}
                       className="flex flex-1 flex-col"
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <p className="text-2xl font-black">Semana {w.numero}</p>
-                        {w.es_descarga ? (
-                          <span className="rounded-full bg-amber-950 px-3 py-1 text-xs font-semibold text-amber-300">
-                            Descarga
+                        <div className="flex items-center gap-1.5">
+                          <span className="rounded-full border border-zinc-700 px-2.5 py-1 text-[11px] font-semibold text-zinc-300">
+                            {dias} día{dias === 1 ? "" : "s"}
                           </span>
-                        ) : null}
+                          {w.es_descarga ? (
+                            <span className="rounded-full bg-amber-950 px-3 py-1 text-xs font-semibold text-amber-300">
+                              Descarga
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
-                      {w.objetivo ? (
-                        <p className="mt-1 text-sm text-zinc-400">{w.objetivo}</p>
-                      ) : null}
-                      <p className="mt-3 text-xs font-medium text-zinc-500 transition group-hover:text-zinc-300">
+                      <p className="mt-3 text-xs font-medium text-zinc-400 transition group-hover:text-zinc-200">
                         Ver sesiones →
                       </p>
                     </Link>
@@ -249,7 +259,8 @@ export default async function ProgramaPage({
                       />
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           ))}

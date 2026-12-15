@@ -23,7 +23,6 @@ type WorkoutSemana = {
 type SemanaConDias = {
   id: string;
   numero: number;
-  objetivo: string | null;
   es_descarga: boolean;
   workouts: WorkoutSemana[] | null;
 };
@@ -49,7 +48,7 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
     supabase
       .from("weeks")
       .select(
-        "id, numero, objetivo, es_descarga, workouts(id, week_id, nombre, dia, descripcion, es_combo, orden)",
+        "id, numero, es_descarga, workouts(id, week_id, nombre, dia, descripcion, es_combo, orden)",
       )
       .eq("program_id", programId)
       .order("numero", { ascending: true }),
@@ -77,6 +76,14 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
       (a, b) => (a.orden ?? 0) - (b.orden ?? 0),
     ),
   }));
+
+  // Agrupar por mes (4 semanas por mes): Mes 1 = semanas 1–4, Mes 2 = 5–8, etc.
+  const meses = new Map<number, typeof weeks>();
+  for (const w of weeks) {
+    const mes = Math.max(1, Math.ceil(w.numero / 4));
+    if (!meses.has(mes)) meses.set(mes, []);
+    meses.get(mes)!.push(w);
+  }
 
   const editable = esProgramaPlanificable(program.nombre, program.categoria);
   const imagenUrl = (program as { imagen_url?: string | null }).imagen_url;
@@ -146,47 +153,52 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
             description="Tu entrenador está armando la planificación."
           />
         ) : (
-          <div className="flex flex-col gap-2">
-            {weeks.map((week) => {
-              const sesiones = week.workouts ?? [];
-              return (
-                <details
-                  key={week.id}
-                  className={`group rounded-2xl border ${
-                    week.es_descarga
-                      ? "border-amber-900/70 bg-amber-950/20"
-                      : "border-zinc-800 bg-zinc-900/40"
-                  }`}
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] [&::-webkit-details-marker]:hidden">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-white">
-                          Semana {week.numero}
-                        </span>
-                        {week.es_descarga ? (
-                          <span className="rounded-full bg-amber-950 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
-                            Descarga
-                          </span>
-                        ) : null}
-                        <span className="text-xs text-zinc-400">
-                          {sesiones.length} día
-                          {sesiones.length === 1 ? "" : "s"}
-                        </span>
-                      </div>
-                      {week.objetivo ? (
-                        <p className="mt-0.5 truncate text-xs text-zinc-400">
-                          {week.objetivo}
-                        </p>
-                      ) : null}
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="shrink-0 text-zinc-400 transition group-open:rotate-90"
+          <div className="flex flex-col gap-5">
+            {[...meses.entries()].map(([mes, semanas]) => (
+              <section key={mes} className="flex flex-col gap-2">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-xs font-bold tracking-[0.2em] text-zinc-300 uppercase">
+                    Mes {mes}
+                  </h3>
+                  <span className="text-xs text-zinc-400">
+                    Semanas {semanas[0].numero}–{semanas[semanas.length - 1].numero}
+                  </span>
+                </div>
+                {semanas.map((week) => {
+                  const sesiones = week.workouts ?? [];
+                  return (
+                    <details
+                      key={week.id}
+                      className={`group rounded-2xl border ${
+                        week.es_descarga
+                          ? "border-amber-900/70 bg-amber-950/20"
+                          : "border-zinc-800 bg-zinc-900/40"
+                      }`}
                     >
-                      ›
-                    </span>
-                  </summary>
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] [&::-webkit-details-marker]:hidden">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <span className="font-bold text-white">
+                            Semana {week.numero}
+                          </span>
+                          {week.es_descarga ? (
+                            <span className="rounded-full bg-amber-950 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                              Descarga
+                            </span>
+                          ) : null}
+                        </div>
+                        <div className="flex shrink-0 items-center gap-3">
+                          <span className="text-xs text-zinc-400">
+                            {sesiones.length} día
+                            {sesiones.length === 1 ? "" : "s"}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="text-zinc-400 transition group-open:rotate-90"
+                          >
+                            ›
+                          </span>
+                        </div>
+                      </summary>
 
                   <div className="border-t border-zinc-800/80 px-4 py-3">
                     {sesiones.length === 0 ? (
@@ -233,9 +245,11 @@ export default async function ProgramaDetalleAlumnoPage({ params }: PageProps) {
                       </ul>
                     )}
                   </div>
-                </details>
-              );
-            })}
+                    </details>
+                  );
+                })}
+              </section>
+            ))}
           </div>
         )}
       </section>
