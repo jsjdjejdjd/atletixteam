@@ -79,6 +79,7 @@ export async function crearPedido(
     const nombre = limpiar(input.nombre, 120);
     const telefono = limpiar(input.telefono, 40);
     const email = limpiar(input.email, 160) || ctx.profile.email || "";
+    const dni = limpiar(input.dni, 20).replace(/\D/g, "");
     const metodoEntrega =
       input.metodoEntrega === "envio" ? "envio" : "retiro";
     const metodoPago: MetodoPago =
@@ -92,22 +93,48 @@ export async function crearPedido(
         ? limpiar(input.puntoEntrega, 120) || "Reconquista"
         : null;
     const direccion =
-      metodoEntrega === "envio" ? limpiar(input.direccion, 200) : null;
+      metodoEntrega === "envio" ? limpiar(input.direccion, 200) || null : null;
+    const barrio =
+      metodoEntrega === "envio" ? limpiar(input.barrio, 120) || null : null;
     const localidad =
-      metodoEntrega === "envio" ? limpiar(input.localidad, 120) : null;
+      metodoEntrega === "envio" ? limpiar(input.localidad, 120) || null : null;
+    const provincia =
+      metodoEntrega === "envio" ? limpiar(input.provincia, 80) || null : null;
+    const codigoPostalRaw =
+      metodoEntrega === "envio" ? limpiar(input.codigoPostal, 12) : "";
+    const codigoPostal = codigoPostalRaw.replace(/\D/g, "") || null;
+    const comoNosConocio = limpiar(input.comoNosConocio, 80) || null;
     const notas = limpiar(input.notas, 500) || null;
 
-    if (nombre.length < 2) {
-      return { ok: false, error: "Ingresá tu nombre completo." };
+    if (nombre.length < 3) {
+      return { ok: false, error: "Ingresá tu nombre y apellido." };
     }
-    if (telefono.length < 6) {
-      return { ok: false, error: "Ingresá un teléfono de contacto." };
-    }
-    if (metodoEntrega === "envio" && (!direccion || !localidad)) {
+    if (!/^\d{6,9}$/.test(dni)) {
       return {
         ok: false,
-        error: "Para envío a domicilio necesitamos dirección y localidad.",
+        error: "Ingresá un DNI válido (solo números, sin puntos).",
       };
+    }
+    if (telefono.replace(/\D/g, "").length < 6) {
+      return { ok: false, error: "Ingresá un teléfono de contacto." };
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return { ok: false, error: "Ingresá un email válido." };
+    }
+    if (metodoEntrega === "envio") {
+      if (!direccion || !localidad || !provincia) {
+        return {
+          ok: false,
+          error:
+            "Para envío a domicilio necesitamos dirección, localidad y provincia.",
+        };
+      }
+      if (!codigoPostal || !/^\d{4,8}$/.test(codigoPostal)) {
+        return {
+          ok: false,
+          error: "Ingresá un código postal válido (solo números).",
+        };
+      }
     }
 
     let cuponId: string | null = null;
@@ -142,8 +169,13 @@ export async function crearPedido(
         nombre_contacto: nombre,
         telefono,
         email: email || null,
+        dni,
         direccion,
+        barrio,
         localidad,
+        provincia,
+        codigo_postal: codigoPostal,
+        como_nos_conocio: comoNosConocio,
         notas,
       })
       .select("id, numero")

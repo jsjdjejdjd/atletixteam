@@ -40,8 +40,13 @@ type PedidoRow = {
   nombre_contacto: string;
   telefono: string;
   email: string | null;
+  dni: string | null;
   direccion: string | null;
+  barrio: string | null;
   localidad: string | null;
+  provincia: string | null;
+  codigo_postal: string | null;
+  como_nos_conocio: string | null;
   notas: string | null;
   mp_init_point: string | null;
   mp_status: string | null;
@@ -128,9 +133,19 @@ export default async function PedidoPage({
     timeStyle: "short",
   });
 
+  const direccionCompleta = [
+    pedido.direccion,
+    pedido.barrio,
+    pedido.localidad,
+    pedido.provincia,
+    pedido.codigo_postal ? `CP ${pedido.codigo_postal}` : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
   const entregaTexto =
     pedido.metodo_entrega === "envio"
-      ? `Envío a ${pedido.direccion ?? ""}${pedido.localidad ? `, ${pedido.localidad}` : ""}`
+      ? `Envío a ${direccionCompleta}`
       : `Retiro en ${pedido.punto_entrega ?? "Reconquista"}`;
 
   const pagoTexto = PAGO_LABEL[pedido.metodo_pago] ?? pedido.metodo_pago;
@@ -150,7 +165,16 @@ export default async function PedidoPage({
     `Pago: ${pagoTexto}`,
   ].join("\n");
 
+  const comprobanteTexto = [
+    `Hola! Te envío el comprobante de la transferencia del pedido #${pedido.numero} en ATLETIX.`,
+    `A nombre de: ${pedido.nombre_contacto}`,
+    `Total: ${formatearPrecio(Number(pedido.total))}`,
+  ].join("\n");
+
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(whatsappTexto)}`;
+  const whatsappComprobanteUrl = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(comprobanteTexto)}`;
+  const esperaComprobante =
+    pedido.estado === "pendiente_pago" && pedido.metodo_pago === "transferencia";
   const esAdmin = ctx.profile.rol === "admin";
 
   return (
@@ -234,36 +258,59 @@ export default async function PedidoPage({
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
                 <p className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
-                  Entrega
+                  Comprador
+                </p>
+                <p className="mt-2 text-sm font-semibold">
+                  {pedido.nombre_contacto}
+                </p>
+                <p className="mt-1 text-xs text-zinc-400">
+                  {pedido.dni ? `DNI ${pedido.dni} · ` : ""}
+                  {pedido.telefono}
+                </p>
+                {pedido.email ? (
+                  <p className="text-xs text-zinc-400">{pedido.email}</p>
+                ) : null}
+                {pedido.como_nos_conocio ? (
+                  <p className="mt-1 text-xs text-zinc-400">
+                    Nos conoció por: {pedido.como_nos_conocio}
+                  </p>
+                ) : null}
+              </div>
+              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
+                <p className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
+                  Entrega y pago
                 </p>
                 <p className="mt-2 text-sm font-semibold">{entregaTexto}</p>
+                <p className="mt-1 text-xs text-zinc-400">{pagoTexto}</p>
                 {pedido.notas ? (
                   <p className="mt-1 text-xs text-zinc-400">
                     Nota: {pedido.notas}
                   </p>
                 ) : null}
               </div>
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5">
-                <p className="text-xs font-bold tracking-widest text-zinc-400 uppercase">
-                  Pago
-                </p>
-                <p className="mt-2 text-sm font-semibold">{pagoTexto}</p>
-                <p className="mt-1 text-xs text-zinc-400">
-                  Contacto: {pedido.nombre_contacto} · {pedido.telefono}
-                </p>
-              </div>
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-3">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-zinc-950 transition hover:bg-emerald-400"
-                >
-                  Consultar por WhatsApp
-                </a>
+                {esperaComprobante ? (
+                  <a
+                    href={whatsappComprobanteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-zinc-950 transition hover:bg-emerald-400"
+                  >
+                    Enviar comprobante por WhatsApp
+                  </a>
+                ) : (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full bg-emerald-500 px-5 py-3 text-sm font-bold text-zinc-950 transition hover:bg-emerald-400"
+                  >
+                    Consultar por WhatsApp
+                  </a>
+                )}
                 <Link
                   href="/suplementos"
                   className="rounded-full border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-300 transition hover:border-zinc-500 hover:text-white"
@@ -371,7 +418,11 @@ function EstadoHero({
       <div className="mt-8 rounded-3xl border border-sky-500/30 bg-sky-500/10 p-6">
         <p className="text-lg font-black text-sky-300">Pedido reservado</p>
         <p className="mt-1 text-sm text-sky-100/80">
-          Transferí el total y enviá el comprobante por WhatsApp para confirmar.
+          Transferí{" "}
+          <strong className="font-bold text-white">
+            {formatearPrecio(Number(pedido.total))}
+          </strong>{" "}
+          y enviá el comprobante por WhatsApp para confirmar el pedido.
         </p>
         <ul className="mt-3 space-y-1 text-sm text-sky-100/90">
           <li>
@@ -398,10 +449,15 @@ function EstadoHero({
           ) : null}
           {!INFO_TRANSFERENCIA.alias && !INFO_TRANSFERENCIA.cbu ? (
             <li className="text-xs text-sky-200/70">
-              Escribinos por WhatsApp y te pasamos los datos bancarios.
+              Tocá “Enviar comprobante por WhatsApp” o escribinos y te pasamos
+              los datos bancarios.
             </li>
           ) : null}
         </ul>
+        <p className="mt-3 text-xs text-sky-200/70">
+          Adjuntá la foto o el PDF del comprobante en el chat. Apenas lo
+          verificamos, marcamos el pedido como pagado.
+        </p>
       </div>
     );
   }

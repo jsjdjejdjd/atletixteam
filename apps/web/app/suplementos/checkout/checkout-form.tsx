@@ -6,10 +6,14 @@ import { useState } from "react";
 import { useCarrito } from "@/components/shop/cart-provider";
 import {
   CARRITO_KEY,
+  COMO_NOS_CONOCIO,
   COSTO_ENVIO_TEXTO,
+  INFO_TRANSFERENCIA,
+  PROVINCIAS_ARG,
   PUNTOS_ENTREGA,
   formatearPrecio,
   totalUnidades,
+  transferenciaConfigurada,
   type MetodoEntrega,
   type MetodoPago,
 } from "@/lib/tienda";
@@ -22,7 +26,7 @@ type Props = {
 };
 
 const campo =
-  "w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-zinc-500";
+  "w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition focus:border-zinc-500 focus-visible:ring-2 focus-visible:ring-[#ff5a1f]/50";
 
 export function CheckoutForm({
   nombreInicial,
@@ -33,14 +37,19 @@ export function CheckoutForm({
   const { lineas, resumen, cupon, listo, vaciar } = useCarrito();
 
   const [nombre, setNombre] = useState(nombreInicial);
+  const [dni, setDni] = useState("");
   const [telefono, setTelefono] = useState(telefonoInicial);
   const [email, setEmail] = useState(emailInicial);
   const [entrega, setEntrega] = useState<MetodoEntrega>("retiro");
   const [punto, setPunto] = useState<string>(PUNTOS_ENTREGA[0]?.id ?? "");
   const [direccion, setDireccion] = useState("");
+  const [barrio, setBarrio] = useState("");
   const [localidad, setLocalidad] = useState("");
+  const [provincia, setProvincia] = useState("");
+  const [codigoPostal, setCodigoPostal] = useState("");
+  const [comoNosConocio, setComoNosConocio] = useState("");
   const [notas, setNotas] = useState("");
-  const [pago, setPago] = useState<MetodoPago>("mercadopago");
+  const [pago, setPago] = useState<"transferencia" | "efectivo">("transferencia");
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
 
@@ -70,41 +79,71 @@ export function CheckoutForm({
     );
   }
 
+  function elegirEntrega(valor: MetodoEntrega) {
+    setEntrega(valor);
+    // El efectivo solo se ofrece cuando se retira en el punto de entrega.
+    if (valor === "envio" && pago === "efectivo") setPago("transferencia");
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (enviando) return;
     setError(null);
 
-    if (nombre.trim().length < 2) {
-      setError("Ingresá tu nombre completo.");
+    const dniLimpio = dni.replace(/\D/g, "");
+    const telLimpio = telefono.replace(/\D/g, "");
+    const cpLimpio = codigoPostal.replace(/\D/g, "");
+
+    if (nombre.trim().length < 3) {
+      setError("Ingresá tu nombre y apellido.");
       return;
     }
-    if (telefono.trim().length < 6) {
+    if (!/^\d{6,9}$/.test(dniLimpio)) {
+      setError("Ingresá un DNI válido (solo números, sin puntos).");
+      return;
+    }
+    if (telLimpio.length < 6) {
       setError("Ingresá un teléfono de contacto.");
       return;
     }
-    if (entrega === "envio" && (!direccion.trim() || !localidad.trim())) {
-      setError("Para envío a domicilio completá dirección y localidad.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Ingresá un email válido.");
       return;
+    }
+    if (entrega === "envio") {
+      if (!direccion.trim() || !localidad.trim() || !provincia) {
+        setError("Para envío a domicilio completá dirección, localidad y provincia.");
+        return;
+      }
+      if (!/^\d{4,8}$/.test(cpLimpio)) {
+        setError("Ingresá un código postal válido (solo números).");
+        return;
+      }
     }
 
     setEnviando(true);
     try {
+      const metodoPago: MetodoPago = pago;
       const res = await crearPedido({
         items: lineas,
         cuponCodigo: cupon?.codigo ?? null,
         nombre,
         telefono,
         email,
+        dni: dniLimpio,
         metodoEntrega: entrega,
         puntoEntrega:
           entrega === "retiro"
             ? (PUNTOS_ENTREGA.find((p) => p.id === punto)?.nombre ?? punto)
             : null,
         direccion: entrega === "envio" ? direccion : null,
+        barrio: entrega === "envio" ? barrio || null : null,
         localidad: entrega === "envio" ? localidad : null,
+        provincia: entrega === "envio" ? provincia : null,
+        codigoPostal: entrega === "envio" ? cpLimpio : null,
+        comoNosConocio: comoNosConocio || null,
         notas: notas || null,
-        metodoPago: pago,
+        metodoPago,
       });
 
       if (!res.ok) {
@@ -134,6 +173,7 @@ export function CheckoutForm({
   }
 
   const unidades = totalUnidades(lineas);
+  const hayDatosTransferencia = transferenciaConfigurada();
 
   return (
     <form
@@ -155,7 +195,20 @@ export function CheckoutForm({
                 onChange={(e) => setNombre(e.target.value)}
                 autoComplete="name"
                 className={campo}
-                placeholder="Nombre completo"
+                placeholder="Nombre y apellido"
+              />
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="text-sm font-medium text-zinc-300">DNI</span>
+              <input
+                required
+                value={dni}
+                onChange={(e) => setDni(e.target.value)}
+                inputMode="numeric"
+                autoComplete="off"
+                maxLength={12}
+                className={campo}
+                placeholder="Sin puntos"
               />
             </label>
             <label className="flex flex-col gap-1.5">
@@ -176,12 +229,30 @@ export function CheckoutForm({
               <span className="text-sm font-medium text-zinc-300">Email</span>
               <input
                 type="email"
+                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
                 className={campo}
                 placeholder="tu@email.com"
               />
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="text-sm font-medium text-zinc-300">
+                ¿Cómo nos conociste? (opcional)
+              </span>
+              <select
+                value={comoNosConocio}
+                onChange={(e) => setComoNosConocio(e.target.value)}
+                className={campo}
+              >
+                <option value="">Elegí una opción</option>
+                {COMO_NOS_CONOCIO.map((opcion) => (
+                  <option key={opcion} value={opcion}>
+                    {opcion}
+                  </option>
+                ))}
+              </select>
             </label>
           </div>
         </section>
@@ -203,7 +274,7 @@ export function CheckoutForm({
                 name="entrega"
                 className="sr-only"
                 checked={entrega === "retiro"}
-                onChange={() => setEntrega("retiro")}
+                onChange={() => elegirEntrega("retiro")}
               />
               <p className="text-sm font-bold">Retiro en punto de entrega</p>
               <p className="mt-1 text-xs text-zinc-400">
@@ -223,7 +294,7 @@ export function CheckoutForm({
                 name="entrega"
                 className="sr-only"
                 checked={entrega === "envio"}
-                onChange={() => setEntrega("envio")}
+                onChange={() => elegirEntrega("envio")}
               />
               <p className="text-sm font-bold">Envío a domicilio</p>
               <p className="mt-1 text-xs text-zinc-400">{COSTO_ENVIO_TEXTO}</p>
@@ -252,9 +323,9 @@ export function CheckoutForm({
             </label>
           ) : (
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-1.5">
+              <label className="flex flex-col gap-1.5 sm:col-span-2">
                 <span className="text-sm font-medium text-zinc-300">
-                  Dirección
+                  Dirección (calle y número)
                 </span>
                 <input
                   required={entrega === "envio"}
@@ -262,7 +333,33 @@ export function CheckoutForm({
                   onChange={(e) => setDireccion(e.target.value)}
                   autoComplete="street-address"
                   className={campo}
-                  placeholder="Calle y número"
+                  placeholder="Ej: San Martín 1234"
+                />
+              </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-zinc-300">
+                  Barrio (opcional)
+                </span>
+                <input
+                  value={barrio}
+                  onChange={(e) => setBarrio(e.target.value)}
+                  className={campo}
+                  placeholder="Ej: Centro"
+                />
+              </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-zinc-300">
+                  Código postal
+                </span>
+                <input
+                  required={entrega === "envio"}
+                  value={codigoPostal}
+                  onChange={(e) => setCodigoPostal(e.target.value)}
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  maxLength={8}
+                  className={campo}
+                  placeholder="Ej: 3560"
                 />
               </label>
               <label className="flex flex-col gap-1.5">
@@ -277,6 +374,25 @@ export function CheckoutForm({
                   className={campo}
                   placeholder="Reconquista"
                 />
+              </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-zinc-300">
+                  Provincia
+                </span>
+                <select
+                  required={entrega === "envio"}
+                  value={provincia}
+                  onChange={(e) => setProvincia(e.target.value)}
+                  autoComplete="address-level1"
+                  className={campo}
+                >
+                  <option value="">Elegí tu provincia</option>
+                  {PROVINCIAS_ARG.map((p) => (
+                    <option key={p} value={p}>
+                      {p}
+                    </option>
+                  ))}
+                </select>
               </label>
               <p className="text-xs text-zinc-400 sm:col-span-2">
                 {COSTO_ENVIO_TEXTO}
@@ -306,32 +422,6 @@ export function CheckoutForm({
           <div className="mt-4 flex flex-col gap-3">
             <label
               className={`cursor-pointer rounded-2xl border p-4 transition ${
-                pago === "mercadopago"
-                  ? "border-emerald-400/60 bg-emerald-400/10"
-                  : "border-zinc-800 hover:border-zinc-600"
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                <input
-                  type="radio"
-                  name="pago"
-                  className="mt-1"
-                  checked={pago === "mercadopago"}
-                  onChange={() => setPago("mercadopago")}
-                />
-                <div>
-                  <p className="text-sm font-bold">
-                    MercadoPago (tarjeta, débito o dinero en cuenta)
-                  </p>
-                  <p className="mt-1 text-xs text-zinc-400">
-                    Te llevamos a MercadoPago para pagar online de forma segura.
-                  </p>
-                </div>
-              </div>
-            </label>
-
-            <label
-              className={`cursor-pointer rounded-2xl border p-4 transition ${
                 pago === "transferencia"
                   ? "border-emerald-400/60 bg-emerald-400/10"
                   : "border-zinc-800 hover:border-zinc-600"
@@ -348,35 +438,64 @@ export function CheckoutForm({
                 <div>
                   <p className="text-sm font-bold">Transferencia bancaria</p>
                   <p className="mt-1 text-xs text-zinc-400">
-                    Al confirmar te pasamos los datos y coordinamos por WhatsApp.
+                    Al confirmar el pedido te mostramos los datos para transferir
+                    y el botón para enviarnos el comprobante por WhatsApp.
                   </p>
+                  {hayDatosTransferencia ? (
+                    <ul className="mt-3 space-y-1 rounded-xl border border-sky-500/20 bg-sky-500/10 p-3 text-xs text-sky-100">
+                      <li>
+                        <span className="text-sky-200/70">Titular:</span>{" "}
+                        {INFO_TRANSFERENCIA.titular}
+                      </li>
+                      {INFO_TRANSFERENCIA.alias ? (
+                        <li>
+                          <span className="text-sky-200/70">Alias:</span>{" "}
+                          {INFO_TRANSFERENCIA.alias}
+                        </li>
+                      ) : null}
+                      {INFO_TRANSFERENCIA.cbu ? (
+                        <li>
+                          <span className="text-sky-200/70">CBU:</span>{" "}
+                          {INFO_TRANSFERENCIA.cbu}
+                        </li>
+                      ) : null}
+                      {INFO_TRANSFERENCIA.banco ? (
+                        <li>
+                          <span className="text-sky-200/70">Banco:</span>{" "}
+                          {INFO_TRANSFERENCIA.banco}
+                        </li>
+                      ) : null}
+                    </ul>
+                  ) : null}
                 </div>
               </div>
             </label>
 
-            <label
-              className={`cursor-pointer rounded-2xl border p-4 transition ${
-                pago === "efectivo"
-                  ? "border-emerald-400/60 bg-emerald-400/10"
-                  : "border-zinc-800 hover:border-zinc-600"
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                <input
-                  type="radio"
-                  name="pago"
-                  className="mt-1"
-                  checked={pago === "efectivo"}
-                  onChange={() => setPago("efectivo")}
-                />
-                <div>
-                  <p className="text-sm font-bold">Efectivo al retirar</p>
-                  <p className="mt-1 text-xs text-zinc-400">
-                    Pagás cuando retirás el pedido en el punto de entrega.
-                  </p>
+            {entrega === "retiro" ? (
+              <label
+                className={`cursor-pointer rounded-2xl border p-4 transition ${
+                  pago === "efectivo"
+                    ? "border-emerald-400/60 bg-emerald-400/10"
+                    : "border-zinc-800 hover:border-zinc-600"
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <input
+                    type="radio"
+                    name="pago"
+                    className="mt-1"
+                    checked={pago === "efectivo"}
+                    onChange={() => setPago("efectivo")}
+                  />
+                  <div>
+                    <p className="text-sm font-bold">Efectivo al retirar</p>
+                    <p className="mt-1 text-xs text-zinc-400">
+                      Pagás cuando retirás el pedido en el punto de entrega.
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </label>
+              </label>
+            ) : null}
           </div>
         </section>
       </div>
@@ -414,9 +533,7 @@ export function CheckoutForm({
           </div>
           {resumen.descuento > 0 ? (
             <div className="flex items-center justify-between text-emerald-300">
-              <dt>
-                Descuento{cupon ? ` (${cupon.codigo})` : ""}
-              </dt>
+              <dt>Descuento{cupon ? ` (${cupon.codigo})` : ""}</dt>
               <dd className="font-semibold">
                 −{formatearPrecio(resumen.descuento)}
               </dd>
@@ -429,7 +546,10 @@ export function CheckoutForm({
         </dl>
 
         {error ? (
-          <p className="mt-4 rounded-xl border border-red-900/60 bg-red-950/40 px-3 py-2.5 text-xs leading-relaxed text-red-300">
+          <p
+            role="alert"
+            className="mt-4 rounded-xl border border-red-900/60 bg-red-950/40 px-3 py-2.5 text-xs leading-relaxed text-red-300"
+          >
             {error}
           </p>
         ) : null}
@@ -437,18 +557,15 @@ export function CheckoutForm({
         <button
           type="submit"
           disabled={enviando}
-          className="mt-5 block w-full rounded-full bg-white px-5 py-3.5 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-5 block w-full rounded-full bg-white px-5 py-3.5 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {enviando
-            ? "Creando pedido…"
-            : pago === "mercadopago"
-              ? `Pagar ${formatearPrecio(resumen.total)}`
-              : `Confirmar pedido`}
+          {enviando ? "Creando pedido…" : "Confirmar pedido"}
         </button>
 
         <p className="mt-3 text-center text-[11px] leading-relaxed text-zinc-400">
-          Al confirmar se registra el pedido a tu nombre. Si elegís MercadoPago
-          te redirigimos al pago; si no, lo coordinamos por WhatsApp.
+          Al confirmar se registra el pedido a tu nombre. Si elegís
+          transferencia, en la pantalla siguiente te mostramos los datos para
+          pagar y el botón para mandarnos el comprobante por WhatsApp.
         </p>
       </aside>
     </form>

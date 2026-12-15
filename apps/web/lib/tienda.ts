@@ -30,10 +30,15 @@ export type CrearPedidoInput = {
   nombre: string;
   telefono: string;
   email?: string | null;
+  dni: string;
   metodoEntrega: MetodoEntrega;
   puntoEntrega?: string | null;
   direccion?: string | null;
+  barrio?: string | null;
   localidad?: string | null;
+  provincia?: string | null;
+  codigoPostal?: string | null;
+  comoNosConocio?: string | null;
   notas?: string | null;
   metodoPago: MetodoPago;
 };
@@ -75,6 +80,57 @@ export const INFO_TRANSFERENCIA = {
   cbu: "",
   banco: "",
 };
+
+/** true cuando hay al menos alias o CBU para mostrar en la web. */
+export function transferenciaConfigurada(): boolean {
+  return Boolean(INFO_TRANSFERENCIA.alias.trim() || INFO_TRANSFERENCIA.cbu.trim());
+}
+
+export const PROVINCIAS_ARG = [
+  "Buenos Aires",
+  "CABA",
+  "Catamarca",
+  "Chaco",
+  "Chubut",
+  "Córdoba",
+  "Corrientes",
+  "Entre Ríos",
+  "Formosa",
+  "Jujuy",
+  "La Pampa",
+  "La Rioja",
+  "Mendoza",
+  "Misiones",
+  "Neuquén",
+  "Río Negro",
+  "Salta",
+  "San Juan",
+  "San Luis",
+  "Santa Cruz",
+  "Santa Fe",
+  "Santiago del Estero",
+  "Tierra del Fuego",
+  "Tucumán",
+] as const;
+
+export const COMO_NOS_CONOCIO = [
+  "Instagram",
+  "TikTok",
+  "YouTube",
+  "Facebook",
+  "Recomendación de un amigo",
+  "Google",
+  "Otro",
+] as const;
+
+/** Link de WhatsApp para escribirle a un teléfono cargado en el pedido. */
+export function whatsappDeTelefono(telefono: string, texto?: string): string {
+  const digitos = telefono.replace(/\D/g, "");
+  let numero = digitos;
+  if (!numero.startsWith("54")) numero = `549${numero}`;
+  const query = texto ? `?text=${encodeURIComponent(texto)}` : "";
+  return `https://wa.me/${numero}${query}`;
+}
 
 export const COSTO_ENVIO_TEXTO =
   "El costo de envío se coordina por WhatsApp según tu localidad.";
