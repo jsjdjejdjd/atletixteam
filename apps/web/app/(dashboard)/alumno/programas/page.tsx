@@ -315,7 +315,7 @@ export default async function ProgramasCatalogoPage() {
                       <OptimizedImage
                         src={p.imagen_url}
                         alt={p.nombre}
-                        sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 92vw"
+                        sizes="(min-width: 640px) 224px, 208px"
                         className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                       />
                     ) : (
@@ -455,11 +455,11 @@ export default async function ProgramasCatalogoPage() {
                           <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
                             {p.imagen_url ? (
                               <OptimizedImage
-                        src={p.imagen_url}
-                        alt={p.nombre}
-                        sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 92vw"
-                        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                      />
+                                src={p.imagen_url}
+                                alt={p.nombre}
+                                sizes="(min-width: 1024px) 560px, (min-width: 640px) 46vw, 92vw"
+                                className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                              />
                             ) : (
                               <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/40">
                                 <span className="text-xs font-semibold tracking-[0.3em] text-zinc-600 uppercase">ATLETIX</span>

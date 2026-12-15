@@ -69,7 +69,7 @@ export function OptimizedImage({
       alt={alt}
       fill
       sizes={sizes}
-      quality={55}
+      quality={80}
       className={className}
       onError={() => setFallo(true)}
     />

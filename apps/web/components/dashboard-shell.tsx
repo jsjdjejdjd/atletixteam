@@ -25,7 +25,6 @@ const ATHLETE_LINKS: NavLink[] = [
   { href: "/alumno", label: "Entrenar" },
   { href: "/alumno/programa", label: "Mi Programa" },
   { href: "/alumno/programas", label: "Programas", badge: "NUEVO" },
-  { href: "/alumno/anatomia", label: "Anatomía", badge: "NUEVO" },
   { href: "/alumno/progreso", label: "Progreso" },
   { href: "/alumno/carga", label: "Análisis de carga" },
   { href: "/alumno/compras", label: "Mis compras" },

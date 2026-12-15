@@ -101,7 +101,7 @@ export default async function ProgramasPage() {
                         <OptimizedImage
                           src={p.imagen_url}
                           alt={p.nombre}
-                          sizes="(min-width: 640px) 380px, 92vw"
+                          sizes="(min-width: 640px) 500px, 92vw"
                           className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                         />
                       ) : (

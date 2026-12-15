@@ -29,7 +29,7 @@ export function ProgramCard({
           alt={programa.imagenAlt}
           fill
           sizes="(min-width: 1280px) 380px, (min-width: 640px) 46vw, 88vw"
-          quality={55}
+          quality={80}
           className="object-cover transition duration-500 group-hover:scale-[1.02]"
           preload={preloadImage}
           fetchPriority={preloadImage ? "high" : undefined}

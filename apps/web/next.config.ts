@@ -26,11 +26,11 @@ const IMAGE_CACHE = [
 const nextConfig: NextConfig = {
   allowedDevOrigins: localIpv4,
   poweredByHeader: false,
-  // 55 para fotos de tarjetas (se ven bien y pesan ~30% menos); 75 por defecto.
+  // Fotos de tarjetas a 80 para que no se vean pixeladas; 75 por defecto.
   // AVIF primero (pesa menos), WebP de respaldo; cache larga de imágenes
   // optimizadas y sin tamaños gigantes que nadie pide en este sitio.
   images: {
-    qualities: [55, 75],
+    qualities: [75, 80],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2678400,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
