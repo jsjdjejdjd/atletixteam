@@ -13,6 +13,7 @@ import {
   authLinkClass,
   authMutedLinkClass,
 } from "@/components/auth/auth-ui";
+import { GoogleAuthButton } from "@/components/auth/google-auth-button";
 import { PasswordInput } from "@/components/auth/password-input";
 
 export default function RegisterPage() {
@@ -81,6 +82,20 @@ export default function RegisterPage() {
         title="Creá tu cuenta"
         subtitle="Entrená con un plan a tu medida, desde donde estés."
       />
+
+      <GoogleAuthButton
+        redirect={redirect}
+        label="Registrarte con Google"
+        loadingLabel="Abriendo Google…"
+      />
+
+      <div className="flex items-center gap-3" aria-hidden="true">
+        <span className="h-px flex-1 bg-zinc-800" />
+        <span className="text-xs font-medium text-zinc-400">
+          o creá tu cuenta con tu email
+        </span>
+        <span className="h-px flex-1 bg-zinc-800" />
+      </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <AuthField id="nombre" label="Nombre">

@@ -86,6 +86,17 @@ test("login tiene un solo h1 y permite mostrar la contraseña", async ({
   ).toHaveAttribute("aria-pressed", "true");
 });
 
+test("login y register ofrecen ingreso con Google", async ({ page }) => {
+  await page.goto("/login", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("button", { name: "Continuar con Google" }),
+  ).toBeVisible();
+  await page.goto("/register", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("button", { name: "Registrarte con Google" }),
+  ).toBeVisible();
+});
+
 test("register y recuperar tienen un solo h1", async ({ page }) => {
   for (const path of ["/register", "/recuperar"]) {
     await page.goto(path, { waitUntil: "domcontentloaded" });

@@ -13,6 +13,7 @@ import {
   authLinkClass,
   authMutedLinkClass,
 } from "@/components/auth/auth-ui";
+import { GoogleAuthButton } from "@/components/auth/google-auth-button";
 import { PasswordInput } from "@/components/auth/password-input";
 
 export default function LoginPage() {
@@ -23,14 +24,30 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [redirect, setRedirect] = useState<string | null>(null);
+  const [urlState, setUrlState] = useState<{
+    redirect: string | null;
+    error: string | null;
+  }>({ redirect: null, error: null });
 
   useEffect(() => {
     // Sincroniza con la URL, que no existe durante el SSR.
-    const r = new URLSearchParams(window.location.search).get("redirect");
+    const params = new URLSearchParams(window.location.search);
+    const r = params.get("redirect");
+    const redirectParam =
+      r && r.startsWith("/") && !r.startsWith("//") ? r : null;
+    const e = params.get("error");
+    const errorParam =
+      e === "oauth"
+        ? "No se pudo completar el ingreso con Google. Probá de nuevo o usá tu email."
+        : e === "google_cancelado"
+          ? "Cancelaste el ingreso con Google."
+          : null;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lectura única del query string del navegador
-    if (r && r.startsWith("/") && !r.startsWith("//")) setRedirect(r);
+    setUrlState({ redirect: redirectParam, error: errorParam });
   }, []);
+
+  const redirect = urlState.redirect;
+  const urlError = urlState.error;
 
   const registerHref = redirect
     ? `/register?redirect=${encodeURIComponent(redirect)}`
@@ -68,6 +85,22 @@ export default function LoginPage() {
         title="Ingresá a tu cuenta"
         subtitle="Volvé a tu plan, tus registros y tu progreso."
       />
+
+      {urlError && <AuthAlert>{urlError}</AuthAlert>}
+
+      <GoogleAuthButton
+        redirect={redirect}
+        label="Continuar con Google"
+        loadingLabel="Abriendo Google…"
+      />
+
+      <div className="flex items-center gap-3" aria-hidden="true">
+        <span className="h-px flex-1 bg-zinc-800" />
+        <span className="text-xs font-medium text-zinc-400">
+          o ingresá con tu email
+        </span>
+        <span className="h-px flex-1 bg-zinc-800" />
+      </div>
 
       <AuthField id="email" label="Email">
         <input
