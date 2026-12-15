@@ -77,8 +77,9 @@ export const PUNTOS_ENTREGA = [
 export const INFO_TRANSFERENCIA = {
   titular: "Gonzalo Nahuel Casalis",
   alias: "gc.suplementos",
+  aliasBanco: "Personal Pay",
   cbu: "5547300028197906",
-  banco: "Personal Pay",
+  cbuBanco: "MercadoPago",
   cuit: "20-45762567-6",
 };
 

@@ -434,6 +434,9 @@ function EstadoHero({
             <li className="flex flex-wrap items-center gap-1">
               <span className="text-sky-200/60">Alias:</span>{" "}
               <span className="font-semibold">{INFO_TRANSFERENCIA.alias}</span>
+              <span className="text-sky-200/60">
+                ({INFO_TRANSFERENCIA.aliasBanco})
+              </span>
               <CopiarDato valor={INFO_TRANSFERENCIA.alias} etiqueta="alias" />
             </li>
           ) : null}
@@ -441,13 +444,10 @@ function EstadoHero({
             <li className="flex flex-wrap items-center gap-1">
               <span className="text-sky-200/60">CBU / CVU:</span>{" "}
               <span className="font-semibold">{INFO_TRANSFERENCIA.cbu}</span>
+              <span className="text-sky-200/60">
+                ({INFO_TRANSFERENCIA.cbuBanco})
+              </span>
               <CopiarDato valor={INFO_TRANSFERENCIA.cbu} etiqueta="CBU" />
-            </li>
-          ) : null}
-          {INFO_TRANSFERENCIA.banco ? (
-            <li>
-              <span className="text-sky-200/60">Banco:</span>{" "}
-              {INFO_TRANSFERENCIA.banco}
             </li>
           ) : null}
           {INFO_TRANSFERENCIA.cuit ? (

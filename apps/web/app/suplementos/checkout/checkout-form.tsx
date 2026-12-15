@@ -454,6 +454,9 @@ export function CheckoutForm({
                           <span className="font-semibold">
                             {INFO_TRANSFERENCIA.alias}
                           </span>
+                          <span className="text-sky-200/70">
+                            ({INFO_TRANSFERENCIA.aliasBanco})
+                          </span>
                           <CopiarDato
                             valor={INFO_TRANSFERENCIA.alias}
                             etiqueta="alias"
@@ -466,16 +469,13 @@ export function CheckoutForm({
                           <span className="font-semibold">
                             {INFO_TRANSFERENCIA.cbu}
                           </span>
+                          <span className="text-sky-200/70">
+                            ({INFO_TRANSFERENCIA.cbuBanco})
+                          </span>
                           <CopiarDato
                             valor={INFO_TRANSFERENCIA.cbu}
                             etiqueta="CBU"
                           />
-                        </li>
-                      ) : null}
-                      {INFO_TRANSFERENCIA.banco ? (
-                        <li>
-                          <span className="text-sky-200/70">Banco:</span>{" "}
-                          {INFO_TRANSFERENCIA.banco}
                         </li>
                       ) : null}
                       {INFO_TRANSFERENCIA.cuit ? (

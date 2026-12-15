@@ -151,6 +151,14 @@ export async function crearPedido(
     }
 
     const total = Math.max(0, subtotal - descuento);
+    if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      console.error("crearPedido: falta SUPABASE_SERVICE_ROLE_KEY en el entorno");
+      return {
+        ok: false,
+        error:
+          "La tienda no puede registrar pedidos en este momento. Escribinos por WhatsApp y lo coordinamos.",
+      };
+    }
     const admin = createAdminClient();
 
     const { data: pedido, error } = await admin
@@ -265,7 +273,10 @@ export async function crearPedido(
       aviso,
     };
   } catch (e) {
-    console.error("crearPedido error", e);
+    console.error(
+      "crearPedido error",
+      e instanceof Error ? `${e.name}: ${e.message}` : String(e),
+    );
     return {
       ok: false,
       error: "Ocurrió un error al crear el pedido. Probá de nuevo.",
