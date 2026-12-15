@@ -13,8 +13,9 @@ export function CtaBand({
     <section className="border-t border-zinc-900 py-16 sm:py-20">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
         <p className="mx-auto mb-8 max-w-2xl text-center text-xs leading-relaxed text-zinc-400">
-          Entrenar implica riesgos. Antes de empezar, consultá con un
-          profesional de la salud y leé el{" "}
+          Entrenar tiene riesgos. Si tenés alguna condición de salud o hace
+          mucho que no entrenás, consultá con tu médico antes de arrancar. Más
+          info en el{" "}
           <Link
             href="/aviso-de-salud"
             className="font-semibold text-zinc-300 underline"

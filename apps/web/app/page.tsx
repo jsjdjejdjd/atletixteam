@@ -12,22 +12,22 @@ import { FAQS } from "@/lib/faqs";
 
 const PILARES = [
   {
-    titulo: "Planificación a tu medida",
-    desc: "Cada programa se adapta a tu nivel, tu objetivo y el equipo que tenés.",
+    titulo: "Un plan según tu nivel",
+    desc: "Elegís tu programa según dónde estás hoy. Adentro tenés semanas, días y ejercicios con series, repeticiones y descansos: abrís la app y ya sabés qué te toca.",
     icon: (
       <path d="M9 6h6M9 12h6M9 18h6M5 4h14a1 1 0 0 1 1 1v15l-3-2-3 2-3-2-3 2V5a1 1 0 0 1 1-1Z" />
     ),
   },
   {
-    titulo: "Seguimiento real",
-    desc: "Registrás cada sesión y recibís ajustes según cómo vas evolucionando.",
+    titulo: "Seguimiento de verdad",
+    desc: "Registrás cada sesión con series, cargas y RIR. Con eso se ajustan las próximas semanas: nada de repetir rutinas de internet a ver si pegan.",
     icon: (
       <path d="M4 19V5m0 14h16M8 16v-5m4 5V8m4 8v-3m4 3V6" />
     ),
   },
   {
-    titulo: "Progreso que se mide",
-    desc: "Series, cargas, RIR y PR en un solo lugar para saber que estás avanzando.",
+    titulo: "Progreso que se ve",
+    desc: "Peso corporal, PRs de dominadas y fondos y tu evolución en skills como planche o front lever, en gráficos simples de leer.",
     icon: (
       <path d="M12 3v3m0 12v3M3 12h3m12 0h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
     ),
@@ -38,17 +38,17 @@ const PASOS = [
   {
     n: "01",
     t: "Creá tu cuenta",
-    d: "Registrate y contanos desde qué nivel arrancás.",
+    d: "Registrate y contanos en qué punto estás: desde cero, retomando después de un parate o buscando rendir más.",
   },
   {
     n: "02",
     t: "Elegí tu programa",
-    d: "Calistenia, gimnasio, rendimiento, competencia o GAP.",
+    d: "Calistenia, musculación, GAP funcional o preparación para competir. Si no sabés cuál, escribime y lo vemos juntos.",
   },
   {
     n: "03",
     t: "Entrená y registrá",
-    d: "Seguí tu plan y anotá series, cargas y videos de tu técnica.",
+    d: "Abrí la sesión del día, marcá cada serie y anotá cargas, RIR y videos. Todo queda guardado para la próxima.",
   },
 ];
 
@@ -67,20 +67,20 @@ export default function Home() {
           <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-14 pb-16 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pt-24 lg:pb-24">
             <div className="text-center lg:text-left">
               <p className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/60 px-4 py-2 text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
-                Calistenia · Gimnasio · Powerlifting
+                Calistenia · Street workout · Power free · Musculación
               </p>
               <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-black tracking-tight text-balance sm:text-6xl sm:leading-tight">
-                ENTRENÁ CON{" "}
-                <span className="text-gradient-brand">PROPÓSITO</span>.
+                DEJÁ DE ENTRENAR{" "}
+                <span className="text-gradient-brand">A CIEGAS</span>.
               </h1>
               <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-zinc-300 sm:mt-8 lg:mx-0">
-                No se trata solamente de entrenar más. Se trata de{" "}
-                <span className="font-bold text-white">entrenar mejor</span>.
+                Un plan claro, tus sesiones registradas y progreso que{" "}
+                <span className="font-bold text-white">se ve semana a semana</span>.
               </p>
               <p className="mx-auto mt-4 max-w-xl text-pretty text-zinc-400 lg:mx-0">
-                Planificación personalizada, seguimiento de tu rendimiento y
-                progresiones diseñadas para que avances de forma estructurada
-                hacia tu próximo nivel.
+                Programas para empezar de cero, volver después de un parate o
+                preparar tu próxima competencia. Todo cargado en la app: qué
+                entrenar, cuánto y cómo venís.
               </p>
 
               <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start">
@@ -101,11 +101,11 @@ export default function Home() {
               </div>
 
               <p className="mt-5 text-sm text-zinc-400">
-                Reconquista, Santa Fe · Coaching online
+                Reconquista, Santa Fe · Programas online
               </p>
 
               <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-zinc-300 lg:justify-start">
-                {["Desde cero", "A tu ritmo", "Con seguimiento"].map((item) => (
+                {["Plan según tu nivel", "Series, cargas y RIR", "Seguimiento por WhatsApp"].map((item) => (
                   <li key={item} className="flex items-center gap-1.5">
                     <span aria-hidden="true" className="text-emerald-400">
                       ✓
@@ -186,8 +186,8 @@ export default function Home() {
           <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
             <SectionTitle
               kicker="Programas"
-              title="Elegí tu punto de partida"
-              sub="Del sedentario al atleta: hay un plan para cada etapa. El programa se adapta a tu nivel y a tu objetivo."
+              title="¿Dónde estás hoy?"
+              sub="Si arrancás de cero tenés Calistenia desde 0. Si ya venís entrenando, hay intermedio, avanzado, musculación, GAP funcional y preparación para competir."
             />
             <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {PROGRAMAS.slice(0, 3).map((programa) => (
@@ -215,8 +215,8 @@ export default function Home() {
           <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
             <SectionTitle
               kicker="Cómo funciona"
-              title="Empezar es más simple de lo que pensás"
-              sub="Creá tu cuenta, elegí tu programa y entrená con un plan claro. Si tenés dudas, escribime."
+              title="Tres pasos y estás entrenando"
+              sub="Sin vueltas: creás tu cuenta, elegís el programa que va con tu nivel y arrancás la primera sesión desde el celular."
             />
             <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
               {PASOS.map((paso) => (
@@ -312,7 +312,7 @@ export default function Home() {
           <div className="mx-auto w-full max-w-3xl px-5 sm:px-6">
             <SectionTitle
               kicker="Preguntas frecuentes"
-              title="Dudas que nos llegan seguido"
+              title="Lo que suelen preguntarme antes de arrancar"
             />
             <div className="mt-10">
               <FaqList items={FAQS.slice(0, 5)} />
@@ -329,7 +329,7 @@ export default function Home() {
           </div>
         </section>
 
-        <CtaBand subtitle="Creá tu cuenta y empezá con el programa que mejor se adapte a tu nivel." />
+        <CtaBand subtitle="Creá tu cuenta, elegí tu programa y hacé la primera sesión hoy. Si no sabés por dónde arrancar, escribime por WhatsApp y lo vemos juntos." />
       </main>
 
       <SiteFooter />

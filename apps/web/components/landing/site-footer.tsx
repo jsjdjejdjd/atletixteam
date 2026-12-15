@@ -31,8 +31,9 @@ export function SiteFooter() {
               <span className="font-extrabold tracking-widest">ATLETIX</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-              Entrenamiento con planificación real. Calistenia, gimnasio,
-              powerlifting y GAP funcional, online desde {siteConfig.city}.
+              Calistenia, street workout, power free y musculación con un plan
+              claro. Programas online desde {siteConfig.city}, {siteConfig.region},
+              para entrenar donde estés.
             </p>
             <a
               href={siteConfig.whatsappUrl}
@@ -90,10 +91,10 @@ export function SiteFooter() {
 
         <div className="mt-10 border-t border-zinc-900 pt-6">
           <p className="text-xs leading-relaxed text-zinc-400">
-            ATLETIX brinda información y programas de entrenamiento con fines
+            ATLETIX ofrece programas e información de entrenamiento con fines
             educativos y de acondicionamiento físico. No reemplaza la consulta,
             el diagnóstico ni el tratamiento de un profesional de la salud.
-            Antes de empezar a entrenar, consultá con tu médico.
+            Antes de empezar, consultá con tu médico.
           </p>
           <div className="mt-4 flex flex-col gap-1 text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
             <p>

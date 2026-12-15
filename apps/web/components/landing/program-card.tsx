@@ -107,7 +107,7 @@ export function ProgramCard({
                 ·{" "}
               </>
             ) : null}
-            Primera consulta sin compromiso
+            Te respondo yo, sin compromiso
           </p>
         </div>
       </div>

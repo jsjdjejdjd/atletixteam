@@ -33,9 +33,9 @@ export const siteConfig = {
   whatsappDisplay: "+54 9 3482 65-1550",
   whatsappUrl: "https://wa.me/5493482651550",
 
-  title: "ATLETIX | Calistenia, gimnasio y powerlifting en Reconquista",
+  title: "ATLETIX | Calistenia, street workout y musculación en Reconquista",
   description:
-    "Programas de calistenia, gimnasio, powerlifting y GAP funcional para mujeres. Entrená con planificación real, seguimiento y coaching online desde Reconquista, Argentina.",
+    "Programas de calistenia, street workout, power free, musculación y GAP funcional. Entrená con un plan claro, registro de sesiones y seguimiento online desde Reconquista, Santa Fe.",
 
   ogImage: "/og.jpg",
   ogImageWidth: 1200,
