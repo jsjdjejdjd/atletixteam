@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { SiteHeader } from "@/components/landing/site-header";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { VaciarCarrito } from "@/components/shop/vaciar-carrito";
+import { CopiarDato } from "@/components/shop/copiar-dato";
 import { getAuthContext } from "@/lib/auth";
 import { privateMetadata } from "@/lib/metadata";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -430,21 +431,29 @@ function EstadoHero({
             {INFO_TRANSFERENCIA.titular}
           </li>
           {INFO_TRANSFERENCIA.alias ? (
-            <li>
+            <li className="flex flex-wrap items-center gap-1">
               <span className="text-sky-200/60">Alias:</span>{" "}
-              {INFO_TRANSFERENCIA.alias}
+              <span className="font-semibold">{INFO_TRANSFERENCIA.alias}</span>
+              <CopiarDato valor={INFO_TRANSFERENCIA.alias} etiqueta="alias" />
             </li>
           ) : null}
           {INFO_TRANSFERENCIA.cbu ? (
-            <li>
-              <span className="text-sky-200/60">CBU:</span>{" "}
-              {INFO_TRANSFERENCIA.cbu}
+            <li className="flex flex-wrap items-center gap-1">
+              <span className="text-sky-200/60">CBU / CVU:</span>{" "}
+              <span className="font-semibold">{INFO_TRANSFERENCIA.cbu}</span>
+              <CopiarDato valor={INFO_TRANSFERENCIA.cbu} etiqueta="CBU" />
             </li>
           ) : null}
           {INFO_TRANSFERENCIA.banco ? (
             <li>
               <span className="text-sky-200/60">Banco:</span>{" "}
               {INFO_TRANSFERENCIA.banco}
+            </li>
+          ) : null}
+          {INFO_TRANSFERENCIA.cuit ? (
+            <li>
+              <span className="text-sky-200/60">CUIT:</span>{" "}
+              {INFO_TRANSFERENCIA.cuit}
             </li>
           ) : null}
           {!INFO_TRANSFERENCIA.alias && !INFO_TRANSFERENCIA.cbu ? (

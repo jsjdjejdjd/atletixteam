@@ -15,10 +15,11 @@ Editar `apps/web/lib/tienda.ts` → `INFO_TRANSFERENCIA`:
 
 ```ts
 export const INFO_TRANSFERENCIA = {
-  titular: "Gonzalo Casalis",
-  alias: "…",
-  cbu: "…",
-  banco: "…",
+  titular: "Gonzalo Nahuel Casalis",
+  alias: "gc.suplementos",
+  cbu: "5547300028197906",
+  banco: "Personal Pay",
+  cuit: "20-45762567-6",
 };
 ```
 

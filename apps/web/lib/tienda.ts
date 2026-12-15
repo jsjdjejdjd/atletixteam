@@ -75,10 +75,11 @@ export const PUNTOS_ENTREGA = [
  * Datos para pagos por transferencia. Completá alias/CBU cuando los tengas.
  */
 export const INFO_TRANSFERENCIA = {
-  titular: "Gonzalo Casalis",
-  alias: "",
-  cbu: "",
-  banco: "",
+  titular: "Gonzalo Nahuel Casalis",
+  alias: "gc.suplementos",
+  cbu: "5547300028197906",
+  banco: "Personal Pay",
+  cuit: "20-45762567-6",
 };
 
 /** true cuando hay al menos alias o CBU para mostrar en la web. */
