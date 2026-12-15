@@ -33,6 +33,9 @@ export const siteConfig = {
   whatsappDisplay: "+54 9 3482 65-1550",
   whatsappUrl: "https://wa.me/5493482651550",
 
+  instagramHandle: "@casalisgonza_",
+  instagramUrl: "https://www.instagram.com/casalisgonza_/",
+
   title: "ATLETIX | Calistenia, street workout y musculación en Reconquista",
   description:
     "Programas de calistenia, street workout, power free, musculación y GAP funcional. Entrená con un plan claro, registro de sesiones y seguimiento online desde Reconquista, Santa Fe.",
@@ -44,7 +47,6 @@ export const siteConfig = {
 
   /** Pendientes de confirmar. No mostrar hasta tener el dato real. */
   email: null as string | null,
-  instagram: null as string | null,
   cuit: null as string | null,
   direccion: null as string | null,
 } as const;

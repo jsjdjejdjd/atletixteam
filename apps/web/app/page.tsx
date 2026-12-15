@@ -65,12 +65,9 @@ export default function Home() {
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(255,90,31,0.14),transparent_55%)]"
           />
           <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 pt-16 pb-16 text-center sm:px-6 sm:pt-24 sm:pb-20">
-            <p className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/60 px-4 py-2 text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
-              Calistenia · Street workout · Power free · Musculación
-            </p>
-            <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-black tracking-tight text-balance sm:text-6xl sm:leading-tight">
-              DEJÁ DE ENTRENAR{" "}
-              <span className="text-gradient-brand">A CIEGAS</span>.
+            <h1 className="text-[2.6rem] leading-[1.05] font-black tracking-tight text-balance sm:text-6xl sm:leading-tight">
+              TU PRÓXIMO NIVEL{" "}
+              <span className="text-gradient-brand">TIENE UN PLAN</span>.
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-pretty text-zinc-300 sm:mt-8">
               Un plan claro, tus sesiones registradas y progreso que{" "}
@@ -99,11 +96,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <p className="mt-5 text-sm text-zinc-400">
-              Reconquista, Santa Fe · Programas online
-            </p>
-
-            <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-zinc-300">
+            <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-zinc-300">
               {["Plan según tu nivel", "Series, cargas y RIR", "Seguimiento por WhatsApp"].map((item) => (
                 <li key={item} className="flex items-center gap-1.5">
                   <span aria-hidden="true" className="text-emerald-400">
@@ -240,15 +233,15 @@ export default function Home() {
         <section className="border-t border-zinc-900 py-16 sm:py-20">
           <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <div className="relative mx-auto w-full max-w-md">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+              <div className="relative aspect-square overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
                 <Image
-                  src="/quien-soy/gonza-04.webp"
-                  alt="Gonzalo Casalis entrenando calistenia"
+                  src="/quien-soy/detras-atletix.webp"
+                  alt="Ilustración de ATLETIX con un atleta haciendo una plancha"
                   fill
                   sizes="(min-width: 1024px) 440px, 90vw"
-                  className="object-cover"
+                  quality={80}
+                  className="object-contain"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 to-transparent" />
               </div>
             </div>
 
@@ -259,18 +252,6 @@ export default function Home() {
               <h2 className="mt-3 text-3xl font-black tracking-tight text-balance sm:text-4xl">
                 Detrás de ATLETIX
               </h2>
-              <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-zinc-300">
-                <p>
-                  Soy Gonzalo Casalis, creador de ATLETIX. Empecé a entrenar en
-                  2022 y convertí la calistenia y el street workout en una forma
-                  de vida.
-                </p>
-                <p>
-                  Hoy ayudo a otras personas a entrenar con un plan claro, desde
-                  su nivel real y sin depender de la suerte. Porque entrenar sin
-                  plan es entrenar a ciegas.
-                </p>
-              </div>
               <div className="mt-5 flex flex-wrap gap-1.5">
                 {["Calistenia", "Street workout", "Power Free", "Coaching online"].map(
                   (tag) => (
@@ -285,9 +266,10 @@ export default function Home() {
               </div>
               <Link
                 href="/sobre-mi"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-white transition hover:text-zinc-300"
+                prefetch={false}
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
               >
-                Conocer mi historia
+                Hacé clic para leer mi historia completa
                 <span aria-hidden="true">→</span>
               </Link>
             </div>

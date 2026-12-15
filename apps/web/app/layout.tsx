@@ -65,7 +65,7 @@ const jsonLd = {
     addressCountry: siteConfig.country,
   },
   areaServed: [siteConfig.city, "Argentina", "Online"],
-  sameAs: [siteConfig.whatsappUrl],
+  sameAs: [siteConfig.whatsappUrl, siteConfig.instagramUrl],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

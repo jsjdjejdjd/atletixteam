@@ -41,7 +41,7 @@ export default function SobreMiPage() {
               as="h1"
               kicker="Sobre mí"
               title="Detrás de ATLETIX"
-              sub="Una historia, un sueño y una forma de vivir el entrenamiento."
+              sub="De arrancar en 2022 a armar mi propia app de entrenamiento."
             />
 
             <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-12">
@@ -87,6 +87,14 @@ export default function SobreMiPage() {
                     className="mt-4 block w-full rounded-full bg-white px-5 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
                   >
                     Contame tu objetivo
+                  </a>
+                  <a
+                    href={siteConfig.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 block w-full rounded-full border border-zinc-700 px-5 py-3 text-center text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
+                  >
+                    Seguime en Instagram {siteConfig.instagramHandle}
                   </a>
                   <Link
                     href="/programas"

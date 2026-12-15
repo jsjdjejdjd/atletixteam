@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { siteConfig } from "@/config/site";
 
 const FOTOS = [
-  { src: "/quien-soy/gonza-01.webp", alt: "Gonza, coach de Atletix" },
-  { src: "/quien-soy/gonza-04.webp", alt: "Gonza, coach de Atletix, en competencia" },
-  { src: "/quien-soy/gonza-05.webp", alt: "Gonza, coach de Atletix, en competencia" },
-  { src: "/quien-soy/gonza-08.webp", alt: "Gonza, coach de Atletix, power free" },
-  { src: "/quien-soy/gonza-02.webp", alt: "Gonza, coach de Atletix, entrenando calistenia" },
+  { src: "/quien-soy/gonza-01.webp", alt: "Gonzalo Casalis, coach de ATLETIX" },
+  { src: "/quien-soy/gonza-04.webp", alt: "Gonzalo Casalis posando frente al espejo" },
+  { src: "/quien-soy/gonza-05.webp", alt: "Gonzalo Casalis entrenando frente al espejo" },
+  { src: "/quien-soy/gonza-08.webp", alt: "Gonzalo Casalis posando de perfil" },
+  { src: "/quien-soy/gonza-02.webp", alt: "Gonzalo Casalis haciendo una plancha en barras" },
 ];
 
 const PILARES = [
@@ -50,7 +51,7 @@ export function QuienSoySection({ full = false }: { full?: boolean }) {
       className={`w-full ${full ? "max-w-2xl" : "max-w-[340px]"} rounded-2xl border border-zinc-800 bg-zinc-900/50 ${full ? "p-6 sm:p-8" : "p-4"} text-left shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur transition-all duration-700 ${visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
     >
       <p className="text-[10px] font-bold tracking-[0.25em] text-zinc-400 uppercase">Detrás de Atletix</p>
-      <p className="mt-2 text-sm font-semibold text-white">Una historia, un sueño y una forma de vivir el entrenamiento.</p>
+      <p className="mt-2 text-sm font-semibold text-white">De arrancar en 2022 a armar mi propia app de entrenamiento.</p>
       <div className="mt-3 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
         <div className="relative aspect-[4/5] w-full">
           <Image
@@ -87,21 +88,19 @@ export function QuienSoySection({ full = false }: { full?: boolean }) {
       </div>
 
       <div className={`mt-3 space-y-3 ${full ? "text-sm sm:text-base" : "text-xs"} leading-relaxed text-zinc-300 ${open ? "" : "max-h-56 overflow-hidden"}`}>
-        <p>Hola, soy Gonzalo, tengo 21 años y soy creador de Atletix.</p>
-        <p>Empecé a entrenar en 2022, sin imaginar todo lo que el entrenamiento iba a cambiar en mi vida. Al principio, como muchos, buscaba ganar fuerza y superar mis propios límites. Pero con el paso del tiempo, la calistenia y el street workout se convirtieron en mucho más que una actividad física. Se transformaron en una pasión, una disciplina y una parte fundamental de quién soy.</p>
-        <p>Cada entrenamiento, cada repetición y cada habilidad me enseñaban algo nuevo. Aprendí que los resultados no llegan de un día para el otro, que el progreso muchas veces es lento y que detrás de cada objetivo alcanzado hay horas de esfuerzo, constancia y dedicación.</p>
-        <p>Con el tiempo, empecé a interesarme cada vez más por la planificación, la técnica y la preparación física. Ya no quería solamente entrenar: quería entender cómo mejorar, cómo organizar los entrenamientos y cómo ayudar a otras personas/alumnos a conseguir sus propios objetivos.</p>
-        <p>Fue ahí donde nació una idea.</p>
-        <p className="font-semibold text-white">¿Por qué no crear un espacio donde otras personas también puedan vivir esta experiencia?</p>
-        <p>Un lugar donde cualquier persona, sin importar su nivel, pudiera comenzar desde cero, desarrollar fuerza, mejorar su físico y descubrir de lo que realmente es capaz.</p>
-        <p>Así comenzó a tomar forma Atletix.</p>
-        <p>Con el tiempo, ese sueño empezó a crecer. Lo que comenzó como una pasión personal se convirtió en un proyecto mucho más grande: un equipo, asesorías, programas de entrenamiento y una comunidad de personas que comparten las mismas ganas de superarse.</p>
-        <p>Pero sentía que todavía faltaba algo.</p>
-        <p>Quería que Atletix pudiera llegar a más personas, que cada atleta tuviera sus entrenamientos organizados, que pudiera seguir su progreso y acceder a sus programas desde cualquier lugar. Quería construir algo que representara mi manera de entender el entrenamiento y que, al mismo tiempo, fuera accesible para todos.</p>
-        <p>Por eso decidí crear mi propia aplicación de entrenamiento.</p>
-        <p><span className="font-semibold text-white">La app de Atletix es una extensión de todo lo que fui construyendo estos años.</span> No nació simplemente para tener una aplicación, sino para ofrecer una herramienta que ayude a las personas a entrenar mejor, con una planificación clara, programas estructurados, videos demostrativos y un espacio donde puedan registrar sus avances.</p>
-        <p>Sé que todavía queda muchísimo por construir. Atletix sigue creciendo, evolucionando y mejorando día a día.</p>
-        <p>Se trata de aprender a ser constante, de superar obstáculos, de confiar en el proceso y de demostrarte que siempre podés ir un poco más allá.</p>
+        <p>Hola, soy Gonzalo, tengo 21 años y soy el creador de Atletix.</p>
+        <p>Arranqué a entrenar en 2022, sin imaginarme todo lo que el entrenamiento iba a cambiar en mi vida. Al principio, como a muchos, me movía la idea de ganar fuerza y superar mis propios límites. Con el tiempo, la calistenia y el street workout se volvieron una disciplina que me ordena el día y me saca de la zona de confort.</p>
+        <p>Cada entrenamiento y cada habilidad nueva me dejaron algo: que el progreso no es de un día para el otro, que las repeticiones que no salen también enseñan y que detrás de cada skill hay meses de constancia.</p>
+        <p>Después empecé a meterme más en la planificación, la técnica y la preparación física. Ya no me alcanzaba con entrenar: quería entender por qué funcionaba lo que hacía y cómo ayudar a otros a conseguir sus propios objetivos.</p>
+        <p>Ahí nació la idea.</p>
+        <p className="font-semibold text-white">¿Por qué no armar un espacio donde cualquier persona, sea cual sea su nivel, pueda empezar de cero, ganar fuerza, mejorar su físico y descubrir de lo que es capaz?</p>
+        <p>Así empezó a tomar forma Atletix.</p>
+        <p>Lo que arrancó como una pasión personal fue creciendo: un equipo, asesorías, programas de entrenamiento y una comunidad de personas que entrenan y se desafían todos los días.</p>
+        <p>Pero me faltaba algo: que Atletix llegara a más gente, que cada atleta tuviera sus entrenamientos ordenados, pudiera seguir su progreso y abrir sus programas desde cualquier lado. Quería algo que representara mi forma de ver el entrenamiento y que fuera simple de usar.</p>
+        <p>Por eso me armé mi propia app de entrenamiento.</p>
+        <p><span className="font-semibold text-white">La app de Atletix es todo lo que vengo construyendo estos años, pero en un solo lugar.</span> No la hice por tener una app, sino para que entrenar sea más simple: planificación clara, programas armados por semanas y días, videos de técnica y un registro de cada serie para ver cómo venís.</p>
+        <p>Sé que falta mucho. Atletix sigue creciendo y cambiando todo el tiempo.</p>
+        <p>Entrenar es aprender a ser constante, bancarse los días que no salen y confiar en el proceso. Se trata de demostrarte que siempre podés ir un poco más allá.</p>
         <p className="font-semibold text-white">Atletix es mi historia, mi pasión y mi sueño hecho realidad.</p>
         <p>Y esto recién empieza.</p>
         <p className="italic text-zinc-400">ATLETIX — Donde los fuertes se crean.</p>
@@ -130,14 +129,24 @@ export function QuienSoySection({ full = false }: { full?: boolean }) {
         ))}
       </div>
 
-      <a
-        href="https://wa.me/5493482651550?text=Hola!%20Vi%20tu%20historia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Atletix."
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 block w-full rounded-full bg-white px-4 py-2.5 text-center text-xs font-bold text-zinc-950 transition hover:bg-zinc-200"
-      >
-        Contame tu objetivo
-      </a>
+      <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+        <a
+          href="https://wa.me/5493482651550?text=Hola!%20Vi%20tu%20historia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Atletix."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block flex-1 rounded-full bg-white px-4 py-2.5 text-center text-xs font-bold text-zinc-950 transition hover:bg-zinc-200"
+        >
+          Contame tu objetivo
+        </a>
+        <a
+          href={siteConfig.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block flex-1 rounded-full border border-zinc-700 px-4 py-2.5 text-center text-xs font-semibold text-zinc-200 transition hover:border-zinc-500 hover:text-white"
+        >
+          Instagram {siteConfig.instagramHandle}
+        </a>
+      </div>
     </div>
   );
 }

@@ -30,14 +30,25 @@ export function SiteFooter() {
               <LogoMark />
               <span className="font-extrabold tracking-widest">ATLETIX</span>
             </div>
-            <a
-              href={siteConfig.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
-            >
-              Contame tu objetivo →
-            </a>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-zinc-200"
+              >
+                Contame tu objetivo →
+              </a>
+              <a
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Seguime en Instagram ${siteConfig.instagramHandle}`}
+                className="inline-flex rounded-full border border-zinc-700 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:text-white"
+              >
+                Instagram {siteConfig.instagramHandle}
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3">
