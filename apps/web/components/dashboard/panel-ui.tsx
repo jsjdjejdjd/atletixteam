@@ -119,7 +119,7 @@ export function ProgramCardMini({
       href={href}
       className="group flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-3 transition hover:border-zinc-700 hover:bg-zinc-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f]"
     >
-      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
         {imagenUrl ? (
           <OptimizedImage
             src={imagenUrl}
