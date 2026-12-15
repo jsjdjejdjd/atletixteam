@@ -78,9 +78,6 @@ export default async function SemanaPage({
         <h1 className="mt-2 text-3xl font-black tracking-tight">
           Semana {week.numero}
         </h1>
-        {week.objetivo ? (
-          <p className="mt-1 text-sm text-zinc-400">{week.objetivo}</p>
-        ) : null}
       </section>
 
       <SectionCard
