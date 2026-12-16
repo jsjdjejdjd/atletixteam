@@ -17,10 +17,14 @@ export function UnlinkAthleteButton({ athleteId }: { athleteId: string }) {
     setLoading(true);
     setError(null);
 
+    // Primero cerramos sus programas activos y después desvinculamos al
+    // alumno. El check de athlete_programs solo admite 'activo' o
+    // 'finalizado' (no existe 'inactivo'), por eso antes fallaba.
     const { error: e1 } = await supabase
-      .from("athletes")
-      .update({ entrenador_id: null })
-      .eq("id", athleteId);
+      .from("athlete_programs")
+      .update({ estado: "finalizado" })
+      .eq("athlete_id", athleteId)
+      .eq("estado", "activo");
     if (e1) {
       setError(e1.message);
       setLoading(false);
@@ -28,10 +32,9 @@ export function UnlinkAthleteButton({ athleteId }: { athleteId: string }) {
     }
 
     const { error: e2 } = await supabase
-      .from("athlete_programs")
-      .update({ estado: "inactivo" })
-      .eq("athlete_id", athleteId)
-      .eq("estado", "activo");
+      .from("athletes")
+      .update({ entrenador_id: null })
+      .eq("id", athleteId);
     if (e2) {
       setError(e2.message);
       setLoading(false);
