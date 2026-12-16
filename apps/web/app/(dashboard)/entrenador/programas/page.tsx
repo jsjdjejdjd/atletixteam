@@ -22,29 +22,35 @@ type Program = {
   imagen_url?: string | null;
 };
 
-const ORDER = ["general", "power_free", "planche", "front_lever"];
+const ORDER = ["general", "musculacion", "power_free", "planche", "front_lever"];
 
 const ACTIVACION_CALENTAMIENTO_ID = "22218928-ee7a-4666-9d5e-55f0d82240c5";
 
 export default async function ProgramasPage() {
-  const { supabase, user } = await requireProfile();
+  const { supabase, user, profile } = await requireProfile();
+  // Los admin (Gonzalo y Bruno) ven todo el catálogo oficial de Atletix, aunque
+  // el programa tenga otro entrenador o entrenador_id null (cargados por catálogo).
+  const esAdmin = profile.rol === "admin";
+  const propiasFilter = `entrenador_id.eq.${user.id},id.eq.${ACTIVACION_CALENTAMIENTO_ID}`;
 
-  const res = await supabase
+  const query = supabase
     .from("programs")
     .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, activo, imagen_url")
-    .or(`entrenador_id.eq.${user.id},id.eq.${ACTIVACION_CALENTAMIENTO_ID}`)
     .order("created_at", { ascending: false });
+  const res = await (esAdmin ? query : query.or(propiasFilter));
   let programs = res.data;
   if (res.error) {
-    const fb = await supabase
+    const fbQuery = supabase
       .from("programs")
       .select("id, nombre, objetivo, descripcion, nivel, categoria, duracion_semanas, activo")
-      .or(`entrenador_id.eq.${user.id},id.eq.${ACTIVACION_CALENTAMIENTO_ID}`)
       .order("created_at", { ascending: false });
+    const fb = await (esAdmin ? fbQuery : fbQuery.or(propiasFilter));
     programs = fb.data as typeof programs;
   }
 
-  const list = (programs ?? []) as Program[];
+  // Los programas ARCHIVO son respaldos internos de semanas reemplazadas: no se
+  // listan en el panel, pero siguen existiendo en Supabase para conservar historiales.
+  const list = ((programs ?? []) as Program[]).filter((p) => !p.nombre.startsWith("ARCHIVO"));
   const listAsesorias = list.filter((p) => (p.categoria ?? "general") === "asesoria_online");
   const visibles = list
     .filter((p) => (p.categoria ?? "general") !== "asesoria_online")
